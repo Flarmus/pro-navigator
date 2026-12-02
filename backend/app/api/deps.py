@@ -3,11 +3,11 @@ from collections.abc import Callable
 from typing import Annotated
 
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.core.security import decode_access_token
+from app.core.security import API_SCOPE, decode_access_token
 from app.db.session import get_db
 from app.models.user import Role, User
 
@@ -16,6 +16,7 @@ bearer = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
+    request: Request,
     db: DbSession,
     creds: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
 ) -> User:
@@ -27,6 +28,11 @@ def get_current_user(
         user_id = uuid.UUID(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise unauthorized from None
+    # Ключ интеграции партнёра открывает только API партнёра
+    if payload.get("scope") == API_SCOPE and not request.url.path.startswith("/api/partner/"):
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN, "Ключ интеграции действует только для API партнёра"
+        )
     user = db.get(User, user_id)
     if user is None:
         raise unauthorized

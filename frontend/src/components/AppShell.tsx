@@ -1,7 +1,9 @@
 import { clsx } from 'clsx'
 import {
   Building2,
+  ClipboardCheck,
   Compass,
+  FileUp,
   LogOut,
   Map,
   MessageSquareText,
@@ -25,11 +27,13 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof Compass }[]> =
     { to: '/app/graph', label: 'Граф', icon: Network },
   ],
   partner: [
-    { to: '/app', label: 'Возможности', icon: Building2 },
+    { to: '/app', label: 'События', icon: Building2 },
+    { to: '/app/import', label: 'Импорт', icon: FileUp },
     { to: '/app/graph', label: 'Граф', icon: Network },
   ],
   admin: [
     { to: '/app', label: 'Качество', icon: ShieldCheck },
+    { to: '/app/moderation', label: 'Модерация', icon: ClipboardCheck },
     { to: '/app/graph', label: 'Граф', icon: Network },
   ],
 }

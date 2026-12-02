@@ -5,11 +5,14 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import AppShell from './components/AppShell'
 import { useAuth } from './lib/auth'
 import GraphQuality from './pages/admin/GraphQuality'
+import Moderation from './pages/admin/Moderation'
 import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
 import StudentDetail from './pages/counselor/StudentDetail'
 import Students from './pages/counselor/Students'
-import Placeholder from './pages/Placeholder'
+import PartnerDashboard from './pages/partner/Dashboard'
+import PartnerImport from './pages/partner/Import'
+import OpportunityForm from './pages/partner/OpportunityForm'
 import Assistant from './pages/student/Assistant'
 import Hypotheses from './pages/student/Hypotheses'
 import StudentRoutes from './pages/student/Routes'
@@ -33,7 +36,7 @@ function RoleHome() {
     case 'counselor':
       return <Students />
     case 'partner':
-      return <Placeholder title="Возможности организации" stage="6" />
+      return <PartnerDashboard />
     default:
       return <GraphQuality />
   }
@@ -57,6 +60,10 @@ export default function App() {
         <Route path="assistant" element={<Assistant />} />
         <Route path="graph" element={<GraphExplorer />} />
         <Route path="students/:id" element={<StudentDetail />} />
+        <Route path="opportunities/new" element={<OpportunityForm />} />
+        <Route path="opportunities/:id" element={<OpportunityForm />} />
+        <Route path="import" element={<PartnerImport />} />
+        <Route path="moderation" element={<Moderation />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

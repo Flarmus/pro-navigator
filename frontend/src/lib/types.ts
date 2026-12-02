@@ -321,3 +321,75 @@ export interface OpportunityOption {
   organization: { id: string; short_name: string }
   starts_on: string | null
 }
+
+// ---------- партнёры и модерация ----------
+
+export type PublicationStatus = 'draft' | 'pending' | 'published' | 'rejected' | 'archived'
+export type Freshness = 'fresh' | 'expiring' | 'stale'
+
+export const PUBLICATION_LABEL: Record<PublicationStatus, string> = {
+  draft: 'Черновик',
+  pending: 'На модерации',
+  published: 'Опубликовано',
+  rejected: 'Отклонено',
+  archived: 'В архиве',
+}
+
+export const FORMAT_LABEL: Record<string, string> = {
+  excursion: 'Экскурсия',
+  lecture: 'Лекция',
+  trial: 'Профпроба',
+  club: 'Кружок',
+  project: 'Проект',
+  olympiad: 'Олимпиада',
+  open_day: 'День открытых дверей',
+  course: 'Курс',
+  internship: 'Стажировка',
+  target_training: 'Целевое обучение',
+}
+
+export interface PartnerOpportunity {
+  id: string
+  title: string
+  description: string
+  format: string
+  stage: Stage
+  grade_min: number
+  grade_max: number
+  municipality: MunicipalityRef
+  online: boolean
+  starts_on: string | null
+  ends_on: string | null
+  schedule: string | null
+  seats: number | null
+  valid_until: string
+  status: PublicationStatus
+  is_demo: boolean
+  professions: ProfessionBrief[]
+  skills: { id: string; name: string; category: string }[]
+  freshness: Freshness
+  in_routes: number
+  moderation_comment: string | null
+  organization: string
+}
+
+export interface PartnerDashboard {
+  organization: OrganizationCard
+  counts: Record<string, number>
+}
+
+export interface Suggestion {
+  professions: { id: string; name: string; similarity: number }[]
+  skills: { id: string; name: string; similarity: number }[]
+  duplicates: { id: string; title: string; organization: string; similarity: number }[]
+}
+
+export interface ImportRow {
+  line: number
+  title: string
+  status: 'ok' | 'error' | 'duplicate'
+  message: string | null
+  professions: string[]
+  auto_linked: boolean
+  opportunity_id: string | null
+}

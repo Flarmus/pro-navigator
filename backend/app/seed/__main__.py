@@ -7,6 +7,7 @@ from app.graph.loader import load_graph
 from app.graph.quality import check_graph
 from app.models.user import Role
 from app.seed.journeys import seed_demo_students
+from app.seed.partner import seed_partner_submission
 from app.seed.users import seed_users
 
 
@@ -19,6 +20,8 @@ def main() -> None:
         users = seed_users(db)
         demo = seed_demo_students(db, users[Role.COUNSELOR])
         print(f"Демо-подопечных создано: {demo}")
+        if seed_partner_submission(db):
+            print("Демо-заявка партнёра ждёт модерации")
         db.commit()
         report = check_graph(db)
     print(f"Граф загружен: {report.counts}")

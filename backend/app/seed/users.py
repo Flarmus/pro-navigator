@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.api.routes.auth import DEMO_ACCOUNTS
 from app.core.security import hash_password
+from app.models.graph import Organization
 from app.models.user import Role, User
 
 DEMO_PASSWORD = "demo12345"
@@ -20,7 +21,10 @@ def seed_users(db: Session) -> dict[Role, User]:
             "municipality": "Екатеринбург",
             "school": "МАОУ СОШ № 1 (демо)",
         },
-        Role.PARTNER: {"full_name": "Представитель партнёра (демо)"},
+        Role.PARTNER: {
+            "full_name": "Елена Викторовна Орлова",
+            "organization_id": "kvant-ekb",  # Кванториум Екатеринбург
+        },
         Role.ADMIN: {"full_name": "Администратор графа"},
     }
     users: dict[Role, User] = {}
@@ -31,6 +35,8 @@ def seed_users(db: Session) -> dict[Role, User]:
             user = User(email=email, password_hash=hash_password(DEMO_PASSWORD), role=role)
             db.add(user)
         for key, value in fields.items():
+            if key == "organization_id" and db.get(Organization, value) is None:
+                continue  # граф ещё не загружен — привяжем при следующем сиде
             setattr(user, key, value)
         users[role] = user
     db.flush()
