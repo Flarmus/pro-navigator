@@ -22,6 +22,7 @@ from app.models.graph import (
     profession_skills,
     program_professions,
 )
+from app.models.journey import Diagnostic, Hypothesis
 
 LONG_FORMATS = {OpportunityFormat.CLUB, OpportunityFormat.COURSE}
 
@@ -46,9 +47,17 @@ def demo_dates(opp: OpportunityIn, today: date) -> tuple[date, date, date]:
 
 
 def load_graph(db: Session, data: GraphData | None = None, today: date | None = None) -> None:
+    """Полная перезагрузка графа (демо-сид).
+
+    Гипотезы ссылаются на профессии графа, поэтому пользовательские диагностики
+    сбрасываются вместе с ним. В рабочем режиме граф меняется точечно — через кабинет
+    партнёра и модерацию, а не перезагрузкой.
+    """
     data = data or load_graph_data()
     today = today or date.today()
 
+    db.execute(delete(Hypothesis))
+    db.execute(delete(Diagnostic))
     for table in (
         opportunity_skills,
         opportunity_professions,

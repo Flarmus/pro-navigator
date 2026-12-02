@@ -135,6 +135,7 @@ class Skill(Base):
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     name: Mapped[str] = mapped_column(String(120), unique=True)
     category: Mapped[str] = mapped_column(String(32))  # subject | hard | soft
+    keywords: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
     embedding: Mapped[list[float] | None] = mapped_column(Vector(EMBEDDING_DIM))
 
 

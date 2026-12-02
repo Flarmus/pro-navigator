@@ -1,6 +1,9 @@
 import os
 from collections.abc import Iterator
 
+os.environ["EMBEDDINGS_BACKEND"] = "hashing"
+os.environ["OPENROUTER_API_KEY"] = ""
+
 os.environ.setdefault(
     "DATABASE_URL", "postgresql+psycopg://navigator:navigator@localhost:5432/navigator_test"
 )

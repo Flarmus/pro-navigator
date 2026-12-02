@@ -39,6 +39,7 @@ class SkillIn(BaseModel):
     id: str
     name: str
     category: str = Field(pattern="^(subject|hard|soft)$")
+    keywords: list[str] = []
 
 
 class ProfessionIn(BaseModel):

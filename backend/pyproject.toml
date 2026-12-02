@@ -17,6 +17,7 @@ dependencies = [
     "httpx>=0.28",
     "email-validator>=2.2",
     "pyyaml>=6.0.4",
+    "fastembed>=0.9.1",
 ]
 
 [dependency-groups]
@@ -41,7 +42,8 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "N", "RUF"]
-ignore = ["RUF001", "RUF002", "RUF003", "B008"]
+# E501: длину кода контролирует ruff format, а длинные русские строки (промпты, сообщения) не переносим
+ignore = ["RUF001", "RUF002", "RUF003", "B008", "E501"]
 
 [tool.mypy]
 python_version = "3.12"

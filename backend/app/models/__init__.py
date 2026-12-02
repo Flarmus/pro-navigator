@@ -1,5 +1,6 @@
 """Все модели импортируются здесь, чтобы Alembic видел полную схему."""
 
+from app.models.ai import LLMCache
 from app.models.graph import (
     EducationProgram,
     Municipality,
@@ -13,10 +14,16 @@ from app.models.graph import (
     Skill,
     Stage,
 )
+from app.models.journey import Diagnostic, DiagnosticSource, Hypothesis, HypothesisStatus
 from app.models.user import Role, User
 
 __all__ = [
+    "Diagnostic",
+    "DiagnosticSource",
     "EducationProgram",
+    "Hypothesis",
+    "HypothesisStatus",
+    "LLMCache",
     "Municipality",
     "Opportunity",
     "OpportunityFormat",

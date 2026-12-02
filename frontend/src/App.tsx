@@ -8,6 +8,7 @@ import GraphQuality from './pages/admin/GraphQuality'
 import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
 import Placeholder from './pages/Placeholder'
+import Hypotheses from './pages/student/Hypotheses'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -24,7 +25,7 @@ function RoleHome() {
   const { user } = useAuth()
   switch (user?.role) {
     case 'student':
-      return <Placeholder title="Мои профессиональные гипотезы" stage="2" />
+      return <Hypotheses />
     case 'counselor':
       return <Placeholder title="Мои подопечные" stage="5" />
     case 'partner':

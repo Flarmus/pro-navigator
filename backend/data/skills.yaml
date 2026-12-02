@@ -1,47 +1,48 @@
+# keywords — словарь синонимов и разговорных формулировок для NLP-сопоставления текста школьника.
 # category: subject — школьный предмет, hard — профессиональный навык, soft — надпрофессиональный
-- {id: math, name: Математика, category: subject}
-- {id: physics, name: Физика, category: subject}
-- {id: chemistry, name: Химия, category: subject}
-- {id: biology, name: Биология, category: subject}
-- {id: informatics, name: Информатика, category: subject}
-- {id: russian, name: Русский язык, category: subject}
-- {id: literature, name: Литература, category: subject}
-- {id: english, name: Английский язык, category: subject}
-- {id: history, name: История, category: subject}
-- {id: social, name: Обществознание, category: subject}
-- {id: geography, name: География, category: subject}
-- {id: art, name: Изобразительное искусство, category: subject}
-- {id: drawing, name: Черчение и инженерная графика, category: hard}
-- {id: programming, name: Программирование, category: hard}
-- {id: data_analysis, name: Анализ данных, category: hard}
-- {id: ai_ml, name: Машинное обучение и ИИ, category: hard}
-- {id: networks, name: Компьютерные сети, category: hard}
-- {id: cybersecurity, name: Информационная безопасность, category: hard}
-- {id: electronics, name: Электроника и электротехника, category: hard}
-- {id: robotics, name: Робототехника, category: hard}
-- {id: cad, name: Проектирование в САПР, category: hard}
-- {id: modeling_3d, name: 3D-моделирование и прототипирование, category: hard}
-- {id: design, name: Дизайн и визуальная композиция, category: hard}
-- {id: metal_tech, name: Металловедение и обработка металлов, category: hard}
-- {id: mechanics, name: Механика и устройство машин, category: hard}
-- {id: chemistry_lab, name: Лабораторный химический анализ, category: hard}
-- {id: geology, name: Геология и минералогия, category: hard}
-- {id: energy, name: Энергетика, category: hard}
-- {id: aviation, name: Авиационная техника, category: hard}
-- {id: construction, name: Строительные технологии, category: hard}
-- {id: logistics, name: Логистика и транспорт, category: hard}
-- {id: ecology, name: Экология и природопользование, category: hard}
-- {id: first_aid, name: Первая помощь и уход за пациентом, category: hard}
-- {id: economics, name: Экономика и финансы, category: hard}
-- {id: law, name: Право, category: hard}
-- {id: writing, name: Создание текстов, category: hard}
-- {id: research, name: Исследовательская работа, category: soft}
-- {id: manual_work, name: Работа руками с инструментом, category: soft}
-- {id: attention_detail, name: Внимательность и точность, category: soft}
-- {id: spatial, name: Пространственное мышление, category: soft}
-- {id: communication, name: Общение и работа с людьми, category: soft}
-- {id: teamwork, name: Работа в команде, category: soft}
-- {id: care, name: Забота о людях, category: soft}
-- {id: leadership, name: Лидерство и организация, category: soft}
-- {id: public_speaking, name: Публичные выступления, category: soft}
-- {id: teaching, name: Объяснять и обучать, category: soft}
+- {id: math, name: Математика, category: subject, keywords: [алгебра, геометрия, задачи, вычисления, формулы, олимпиады по математике]}
+- {id: physics, name: Физика, category: subject, keywords: [механика, электричество, опыты по физике, законы природы, энергия]}
+- {id: chemistry, name: Химия, category: subject, keywords: [реакции, вещества, опыты, лаборатория, химические элементы]}
+- {id: biology, name: Биология, category: subject, keywords: [анатомия, организм, животные, растения, клетки, здоровье, медицина, генетика]}
+- {id: informatics, name: Информатика, category: subject, keywords: [компьютеры, алгоритмы, информатика, гаджеты]}
+- {id: russian, name: Русский язык, category: subject, keywords: [грамотность, правила, язык]}
+- {id: literature, name: Литература, category: subject, keywords: [книги, чтение, сочинения, стихи, писатели]}
+- {id: english, name: Английский язык, category: subject, keywords: [иностранные языки, английский, перевод]}
+- {id: history, name: История, category: subject, keywords: [прошлое, исторические события, музеи]}
+- {id: social, name: Обществознание, category: subject, keywords: [общество, политика, право, экономика, люди и общество]}
+- {id: geography, name: География, category: subject, keywords: [карты, страны, путешествия, природа земли, климат]}
+- {id: art, name: Изобразительное искусство, category: subject, keywords: [рисование, живопись, рисую, скетчи, графика, творчество]}
+- {id: drawing, name: Черчение и инженерная графика, category: hard, keywords: [чертежи, чертить, техническое черчение]}
+- {id: programming, name: Программирование, category: hard, keywords: [код, кодить, кодинг, разработка программ, python, питон, java, сайты, приложения, боты, игры делать]}
+- {id: data_analysis, name: Анализ данных, category: hard, keywords: [данные, таблицы, статистика, графики, excel]}
+- {id: ai_ml, name: Машинное обучение и ИИ, category: hard, keywords: [нейросети, искусственный интеллект, машинное обучение, chatgpt]}
+- {id: networks, name: Компьютерные сети, category: hard, keywords: [сети, интернет, роутеры, серверы, администрирование]}
+- {id: cybersecurity, name: Информационная безопасность, category: hard, keywords: [кибербезопасность, хакеры, взлом, защита данных, вирусы]}
+- {id: electronics, name: Электроника и электротехника, category: hard, keywords: [электроника, схемы, пайка, микросхемы, провода, ардуино, arduino]}
+- {id: robotics, name: Робототехника, category: hard, keywords: [роботы, роботов, робототехника, ардуино, arduino, lego, конструкторы, дроны]}
+- {id: cad, name: Проектирование в САПР, category: hard, keywords: [компас, autocad, solidworks, проектирование деталей]}
+- {id: modeling_3d, name: 3D-моделирование и прототипирование, category: hard, keywords: [3d, 3d-модели, моделирование, blender, 3d-печать, прототипы]}
+- {id: design, name: Дизайн и визуальная композиция, category: hard, keywords: [дизайн, интерфейсы, оформление, визуал, figma, макеты]}
+- {id: metal_tech, name: Металловедение и обработка металлов, category: hard, keywords: [металл, металлы, сталь, сплавы, завод, плавка]}
+- {id: mechanics, name: Механика и устройство машин, category: hard, keywords: [механизмы, машины, двигатели, техника, ремонт, автомобили, мотоциклы]}
+- {id: chemistry_lab, name: Лабораторный химический анализ, category: hard, keywords: [анализы, пробирки, микроскоп, лаборатория]}
+- {id: geology, name: Геология и минералогия, category: hard, keywords: [камни, минералы, горы, недра, полезные ископаемые]}
+- {id: energy, name: Энергетика, category: hard, keywords: [электростанции, энергия, атом, реакторы]}
+- {id: aviation, name: Авиационная техника, category: hard, keywords: [самолёты, самолеты, авиация, полёты, небо, вертолёты]}
+- {id: construction, name: Строительные технологии, category: hard, keywords: [стройка, строить, здания, дома, мосты]}
+- {id: logistics, name: Логистика и транспорт, category: hard, keywords: [доставка, грузы, склады, транспорт, перевозки]}
+- {id: ecology, name: Экология и природопользование, category: hard, keywords: [экология, природа, лес, животные, охрана природы, походы]}
+- {id: first_aid, name: Первая помощь и уход за пациентом, category: hard, keywords: [медицина, лечить, больные, больница, кровь, здоровье, врачи]}
+- {id: economics, name: Экономика и финансы, category: hard, keywords: [деньги, бизнес, финансы, инвестиции, экономика, торговля]}
+- {id: law, name: Право, category: hard, keywords: [законы, суд, права, юриспруденция, справедливость]}
+- {id: writing, name: Создание текстов, category: hard, keywords: [писать тексты, статьи, блог, сценарии, журналистика, видео, снимаю видео, монтаж]}
+- {id: research, name: Исследовательская работа, category: soft, keywords: [исследования, эксперименты, наука, открытия, проекты]}
+- {id: manual_work, name: Работа руками с инструментом, category: soft, keywords: [руками, мастерить, чинить, собирать, инструменты, рукоделие]}
+- {id: attention_detail, name: Внимательность и точность, category: soft, keywords: [внимательность, точность, аккуратность, порядок]}
+- {id: spatial, name: Пространственное мышление, category: soft, keywords: [пространство, объём, конструирование, макеты]}
+- {id: communication, name: Общение и работа с людьми, category: soft, keywords: [общаться, общение, люди, людям, друзья, знакомиться]}
+- {id: teamwork, name: Работа в команде, category: soft, keywords: [команда, командные игры, вместе, коллектив]}
+- {id: care, name: Забота о людях, category: soft, keywords: [помогать людям, помогать, заботиться, поддерживать, дети, пожилые, волонтёр, волонтерство]}
+- {id: leadership, name: Лидерство и организация, category: soft, keywords: [руководить, лидер, организовывать, капитан, староста]}
+- {id: public_speaking, name: Публичные выступления, category: soft, keywords: [выступать, выступления, сцена, дебаты, публика]}
+- {id: teaching, name: Объяснять и обучать, category: soft, keywords: [объяснять, учить, обучать, репетитор, дети, вожатый]}

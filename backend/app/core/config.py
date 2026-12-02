@@ -22,6 +22,9 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
+    # Эмбеддинги: auto (модель, при недоступности — hashing), fastembed или hashing.
+    embeddings_backend: str = "auto"
+
     # LLM через OpenRouter. Пустой ключ = офлайн-режим с шаблонными объяснениями.
     openrouter_api_key: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
@@ -30,6 +33,7 @@ class Settings(BaseSettings):
         "deepseek/deepseek-chat-v3-0324:free",
         "qwen/qwen-2.5-72b-instruct:free",
     ]
+    llm_timeout_seconds: float = 25.0
 
 
 @lru_cache
