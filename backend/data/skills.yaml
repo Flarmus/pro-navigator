@@ -1,0 +1,47 @@
+# category: subject — школьный предмет, hard — профессиональный навык, soft — надпрофессиональный
+- {id: math, name: Математика, category: subject}
+- {id: physics, name: Физика, category: subject}
+- {id: chemistry, name: Химия, category: subject}
+- {id: biology, name: Биология, category: subject}
+- {id: informatics, name: Информатика, category: subject}
+- {id: russian, name: Русский язык, category: subject}
+- {id: literature, name: Литература, category: subject}
+- {id: english, name: Английский язык, category: subject}
+- {id: history, name: История, category: subject}
+- {id: social, name: Обществознание, category: subject}
+- {id: geography, name: География, category: subject}
+- {id: art, name: Изобразительное искусство, category: subject}
+- {id: drawing, name: Черчение и инженерная графика, category: hard}
+- {id: programming, name: Программирование, category: hard}
+- {id: data_analysis, name: Анализ данных, category: hard}
+- {id: ai_ml, name: Машинное обучение и ИИ, category: hard}
+- {id: networks, name: Компьютерные сети, category: hard}
+- {id: cybersecurity, name: Информационная безопасность, category: hard}
+- {id: electronics, name: Электроника и электротехника, category: hard}
+- {id: robotics, name: Робототехника, category: hard}
+- {id: cad, name: Проектирование в САПР, category: hard}
+- {id: modeling_3d, name: 3D-моделирование и прототипирование, category: hard}
+- {id: design, name: Дизайн и визуальная композиция, category: hard}
+- {id: metal_tech, name: Металловедение и обработка металлов, category: hard}
+- {id: mechanics, name: Механика и устройство машин, category: hard}
+- {id: chemistry_lab, name: Лабораторный химический анализ, category: hard}
+- {id: geology, name: Геология и минералогия, category: hard}
+- {id: energy, name: Энергетика, category: hard}
+- {id: aviation, name: Авиационная техника, category: hard}
+- {id: construction, name: Строительные технологии, category: hard}
+- {id: logistics, name: Логистика и транспорт, category: hard}
+- {id: ecology, name: Экология и природопользование, category: hard}
+- {id: first_aid, name: Первая помощь и уход за пациентом, category: hard}
+- {id: economics, name: Экономика и финансы, category: hard}
+- {id: law, name: Право, category: hard}
+- {id: writing, name: Создание текстов, category: hard}
+- {id: research, name: Исследовательская работа, category: soft}
+- {id: manual_work, name: Работа руками с инструментом, category: soft}
+- {id: attention_detail, name: Внимательность и точность, category: soft}
+- {id: spatial, name: Пространственное мышление, category: soft}
+- {id: communication, name: Общение и работа с людьми, category: soft}
+- {id: teamwork, name: Работа в команде, category: soft}
+- {id: care, name: Забота о людях, category: soft}
+- {id: leadership, name: Лидерство и организация, category: soft}
+- {id: public_speaking, name: Публичные выступления, category: soft}
+- {id: teaching, name: Объяснять и обучать, category: soft}

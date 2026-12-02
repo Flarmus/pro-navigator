@@ -1,0 +1,404 @@
+# Профессии с профилями интересов.
+# riasec: [R реалистический, I исследовательский, A артистический, S социальный, E предприимчивый, C конвенциональный]
+# klimov: [П человек–природа, Т человек–техника, Ч человек–человек, З человек–знак, Х человек–худ. образ]
+# demand — экспертная оценка востребованности в регионе (0..1), salary — ориентир в рублях (демо).
+
+# --- Металлургия и горное дело ---
+- id: metallurgist
+  name: Инженер-металлург
+  sector: Металлургия
+  description: Управляет процессами выплавки и обработки металлов, отвечает за качество сплавов и внедряет новые технологии на заводе.
+  riasec: [0.8, 0.7, 0.1, 0.2, 0.3, 0.5]
+  klimov: [0.3, 0.9, 0.2, 0.5, 0.1]
+  subjects: [chemistry, physics, math]
+  skills: {chemistry: 1.0, physics: 0.8, metal_tech: 1.0, attention_detail: 0.6, teamwork: 0.4}
+  demand: 0.85
+  salary: [60000, 120000]
+- id: steelworker
+  name: Сталевар
+  sector: Металлургия
+  description: Ведёт плавку стали в печи, следит за температурой и составом металла, работает в слаженной бригаде.
+  riasec: [0.9, 0.3, 0.1, 0.3, 0.2, 0.4]
+  klimov: [0.2, 0.9, 0.3, 0.2, 0.1]
+  subjects: [physics, chemistry]
+  skills: {manual_work: 1.0, metal_tech: 0.8, teamwork: 0.8, attention_detail: 0.6}
+  demand: 0.7
+  salary: [70000, 130000]
+- id: lab_chemist
+  name: Лаборант химического анализа
+  sector: Металлургия
+  description: Проводит анализ проб сырья и продукции в заводской лаборатории, работает с точными приборами.
+  riasec: [0.6, 0.7, 0.1, 0.2, 0.1, 0.8]
+  klimov: [0.5, 0.6, 0.1, 0.6, 0.1]
+  subjects: [chemistry, biology]
+  skills: {chemistry: 1.0, chemistry_lab: 1.0, attention_detail: 1.0}
+  demand: 0.6
+  salary: [40000, 65000]
+- id: mining_engineer
+  name: Горный инженер
+  sector: Горное дело
+  description: Проектирует и организует добычу полезных ископаемых, отвечает за безопасность и технику на карьере или в шахте.
+  riasec: [0.8, 0.7, 0.1, 0.2, 0.5, 0.4]
+  klimov: [0.5, 0.8, 0.3, 0.4, 0.1]
+  subjects: [math, physics, chemistry]
+  skills: {geology: 0.8, mechanics: 0.8, physics: 0.6, leadership: 0.5}
+  demand: 0.8
+  salary: [70000, 150000]
+- id: geologist
+  name: Геолог
+  sector: Горное дело
+  description: Исследует недра, ищет месторождения, работает в экспедициях и с образцами пород в лаборатории.
+  riasec: [0.7, 0.8, 0.2, 0.2, 0.2, 0.4]
+  klimov: [0.8, 0.4, 0.2, 0.4, 0.2]
+  subjects: [geography, chemistry, physics]
+  skills: {geology: 1.0, research: 0.8, geography: 0.7}
+  demand: 0.6
+  salary: [60000, 130000]
+
+# --- Машиностроение и производство ---
+- id: cnc_operator
+  name: Оператор станков с ЧПУ
+  sector: Машиностроение
+  description: Настраивает станки с числовым программным управлением и изготавливает точные детали по чертежам.
+  riasec: [0.9, 0.4, 0.1, 0.1, 0.1, 0.6]
+  klimov: [0.1, 1.0, 0.1, 0.5, 0.1]
+  subjects: [math, informatics, physics]
+  skills: {drawing: 0.8, manual_work: 0.8, attention_detail: 1.0, cad: 0.5}
+  demand: 0.9
+  salary: [60000, 110000]
+- id: welder
+  name: Сварщик
+  sector: Машиностроение
+  description: Соединяет металлические конструкции разными видами сварки, от трубопроводов до вагонов.
+  riasec: [0.9, 0.3, 0.2, 0.1, 0.1, 0.4]
+  klimov: [0.1, 1.0, 0.1, 0.2, 0.2]
+  subjects: [physics]
+  skills: {manual_work: 1.0, metal_tech: 0.8, attention_detail: 0.7}
+  demand: 0.85
+  salary: [60000, 120000]
+- id: design_engineer
+  name: Инженер-конструктор
+  sector: Машиностроение
+  description: Создаёт новые машины и механизмы в системах автоматизированного проектирования, от идеи до чертежей.
+  riasec: [0.7, 0.8, 0.4, 0.1, 0.2, 0.5]
+  klimov: [0.1, 0.9, 0.1, 0.6, 0.4]
+  subjects: [math, physics, informatics]
+  skills: {cad: 1.0, modeling_3d: 0.8, mechanics: 0.8, spatial: 1.0, drawing: 0.8}
+  demand: 0.85
+  salary: [70000, 140000]
+- id: production_technologist
+  name: Технолог машиностроительного производства
+  sector: Машиностроение
+  description: Разрабатывает технологию изготовления изделий и организует производство так, чтобы оно было быстрым и качественным.
+  riasec: [0.6, 0.7, 0.1, 0.2, 0.4, 0.7]
+  klimov: [0.1, 0.9, 0.3, 0.6, 0.1]
+  subjects: [math, physics]
+  skills: {metal_tech: 0.7, mechanics: 0.7, attention_detail: 0.7, teamwork: 0.5}
+  demand: 0.8
+  salary: [60000, 120000]
+- id: mechatronics_engineer
+  name: Инженер по мехатронике и робототехнике
+  sector: Машиностроение
+  description: Проектирует и программирует роботов и автоматизированные линии для современных заводов.
+  riasec: [0.8, 0.8, 0.3, 0.1, 0.2, 0.5]
+  klimov: [0.1, 1.0, 0.1, 0.6, 0.2]
+  subjects: [math, physics, informatics]
+  skills: {robotics: 1.0, electronics: 0.8, programming: 0.7, mechanics: 0.6}
+  demand: 0.8
+  salary: [70000, 150000]
+- id: electronics_engineer
+  name: Инженер-электроник
+  sector: Приборостроение
+  description: Разрабатывает и испытывает электронные устройства, от плат до оптико-электронных систем.
+  riasec: [0.7, 0.8, 0.2, 0.1, 0.1, 0.5]
+  klimov: [0.1, 0.9, 0.1, 0.6, 0.1]
+  subjects: [physics, math, informatics]
+  skills: {electronics: 1.0, physics: 0.8, programming: 0.4, attention_detail: 0.6}
+  demand: 0.75
+  salary: [65000, 130000]
+- id: aircraft_technician
+  name: Авиатехник
+  sector: Авиация
+  description: Обслуживает и ремонтирует самолёты и двигатели, отвечает за безопасность каждого вылета.
+  riasec: [0.9, 0.5, 0.1, 0.2, 0.1, 0.6]
+  klimov: [0.1, 1.0, 0.2, 0.4, 0.1]
+  subjects: [physics, math]
+  skills: {aviation: 1.0, mechanics: 0.8, attention_detail: 1.0}
+  demand: 0.7
+  salary: [60000, 110000]
+
+# --- IT ---
+- id: software_developer
+  name: Разработчик программного обеспечения
+  sector: IT
+  description: Пишет и поддерживает программы и сервисы, которыми пользуются люди и компании.
+  riasec: [0.3, 0.9, 0.4, 0.2, 0.3, 0.6]
+  klimov: [0.0, 0.5, 0.2, 1.0, 0.3]
+  subjects: [informatics, math, english]
+  skills: {programming: 1.0, math: 0.7, english: 0.5, teamwork: 0.5}
+  demand: 0.95
+  salary: [90000, 250000]
+- id: data_scientist
+  name: Аналитик данных и специалист по машинному обучению
+  sector: IT
+  description: Находит закономерности в данных и обучает модели искусственного интеллекта для бизнеса и науки.
+  riasec: [0.2, 1.0, 0.3, 0.2, 0.3, 0.7]
+  klimov: [0.1, 0.3, 0.2, 1.0, 0.2]
+  subjects: [math, informatics, english]
+  skills: {data_analysis: 1.0, ai_ml: 1.0, programming: 0.8, math: 1.0, research: 0.6}
+  demand: 0.9
+  salary: [100000, 250000]
+- id: sysadmin
+  name: Системный администратор и сетевой инженер
+  sector: IT
+  description: Настраивает серверы и сети, чтобы всё работало быстро и без сбоев.
+  riasec: [0.6, 0.7, 0.1, 0.2, 0.1, 0.7]
+  klimov: [0.0, 0.7, 0.2, 0.8, 0.1]
+  subjects: [informatics, physics]
+  skills: {networks: 1.0, programming: 0.4, attention_detail: 0.6}
+  demand: 0.8
+  salary: [60000, 130000]
+- id: infosec_specialist
+  name: Специалист по информационной безопасности
+  sector: IT
+  description: Защищает данные и системы от атак, ищет уязвимости и расследует инциденты.
+  riasec: [0.4, 0.8, 0.2, 0.1, 0.2, 0.8]
+  klimov: [0.0, 0.5, 0.2, 1.0, 0.1]
+  subjects: [informatics, math]
+  skills: {cybersecurity: 1.0, networks: 0.8, programming: 0.6, attention_detail: 0.8}
+  demand: 0.85
+  salary: [90000, 200000]
+- id: ux_designer
+  name: UX/UI-дизайнер
+  sector: IT
+  description: Проектирует удобные и красивые интерфейсы приложений, изучая, как люди ими пользуются.
+  riasec: [0.2, 0.5, 0.9, 0.5, 0.4, 0.3]
+  klimov: [0.0, 0.3, 0.5, 0.5, 1.0]
+  subjects: [art, informatics]
+  skills: {design: 1.0, communication: 0.6, research: 0.5, art: 0.7}
+  demand: 0.7
+  salary: [70000, 180000]
+- id: qa_engineer
+  name: Тестировщик программного обеспечения
+  sector: IT
+  description: Проверяет программы на ошибки, пишет автотесты и следит за качеством продукта.
+  riasec: [0.3, 0.7, 0.1, 0.2, 0.2, 0.8]
+  klimov: [0.0, 0.4, 0.2, 0.9, 0.1]
+  subjects: [informatics, math]
+  skills: {attention_detail: 1.0, programming: 0.6, communication: 0.4}
+  demand: 0.8
+  salary: [60000, 150000]
+
+# --- Энергетика ---
+- id: npp_engineer
+  name: Инженер атомной электростанции
+  sector: Энергетика
+  description: Управляет оборудованием энергоблока АЭС и следит за безопасной выработкой энергии.
+  riasec: [0.7, 0.8, 0.1, 0.1, 0.2, 0.7]
+  klimov: [0.2, 1.0, 0.1, 0.6, 0.1]
+  subjects: [physics, math]
+  skills: {energy: 1.0, physics: 1.0, attention_detail: 1.0, teamwork: 0.6}
+  demand: 0.8
+  salary: [80000, 160000]
+- id: electrician
+  name: Электромонтёр и энергетик
+  sector: Энергетика
+  description: Монтирует и обслуживает электрооборудование на предприятиях, в сетях и на подстанциях.
+  riasec: [0.9, 0.4, 0.1, 0.2, 0.1, 0.5]
+  klimov: [0.1, 1.0, 0.1, 0.3, 0.1]
+  subjects: [physics]
+  skills: {electronics: 0.8, manual_work: 0.8, energy: 0.6, attention_detail: 0.6}
+  demand: 0.85
+  salary: [55000, 100000]
+
+# --- Транспорт ---
+- id: railway_engineer
+  name: Инженер путей сообщения
+  sector: Транспорт
+  description: Обеспечивает работу железной дороги — подвижного состава, путей и систем управления движением.
+  riasec: [0.7, 0.6, 0.1, 0.2, 0.3, 0.6]
+  klimov: [0.1, 0.9, 0.3, 0.5, 0.1]
+  subjects: [math, physics]
+  skills: {mechanics: 0.8, logistics: 0.6, physics: 0.6}
+  demand: 0.8
+  salary: [60000, 120000]
+- id: train_driver
+  name: Машинист локомотива
+  sector: Транспорт
+  description: Ведёт поезда, отвечает за безопасность движения и техническое состояние локомотива.
+  riasec: [0.9, 0.3, 0.1, 0.2, 0.2, 0.6]
+  klimov: [0.1, 1.0, 0.2, 0.3, 0.1]
+  subjects: [physics]
+  skills: {mechanics: 0.8, attention_detail: 1.0}
+  demand: 0.75
+  salary: [80000, 140000]
+- id: pilot
+  name: Пилот гражданской авиации
+  sector: Авиация
+  description: Управляет пассажирским самолётом, принимает решения в сложных условиях и работает в экипаже.
+  riasec: [0.8, 0.6, 0.1, 0.3, 0.5, 0.6]
+  klimov: [0.1, 0.9, 0.3, 0.4, 0.1]
+  subjects: [physics, math, english]
+  skills: {aviation: 1.0, english: 0.8, attention_detail: 1.0, teamwork: 0.6}
+  demand: 0.6
+  salary: [150000, 400000]
+- id: logistician
+  name: Логист
+  sector: Транспорт
+  description: Планирует перевозки и склады так, чтобы грузы приходили вовремя и с минимальными затратами.
+  riasec: [0.3, 0.5, 0.1, 0.4, 0.7, 0.8]
+  klimov: [0.0, 0.3, 0.5, 0.8, 0.1]
+  subjects: [math, geography]
+  skills: {logistics: 1.0, data_analysis: 0.6, communication: 0.6}
+  demand: 0.75
+  salary: [55000, 110000]
+
+# --- Медицина и биотехнологии ---
+- id: doctor
+  name: Врач
+  sector: Медицина
+  description: Диагностирует и лечит заболевания, помогает людям сохранить здоровье.
+  riasec: [0.4, 0.8, 0.1, 0.9, 0.3, 0.4]
+  klimov: [0.7, 0.2, 1.0, 0.3, 0.1]
+  subjects: [biology, chemistry]
+  skills: {biology: 1.0, chemistry: 0.8, care: 1.0, first_aid: 0.8, research: 0.5}
+  demand: 0.9
+  salary: [70000, 200000]
+- id: nurse
+  name: Медицинская сестра и медбрат
+  sector: Медицина
+  description: Ухаживает за пациентами, выполняет назначения врача и помогает при процедурах.
+  riasec: [0.5, 0.3, 0.1, 0.9, 0.2, 0.6]
+  klimov: [0.5, 0.2, 1.0, 0.2, 0.1]
+  subjects: [biology, chemistry]
+  skills: {care: 1.0, first_aid: 1.0, communication: 0.7}
+  demand: 0.9
+  salary: [40000, 80000]
+- id: pharmacist
+  name: Фармацевт
+  sector: Медицина
+  description: Готовит и отпускает лекарства, консультирует покупателей и контролирует качество препаратов.
+  riasec: [0.3, 0.7, 0.1, 0.6, 0.3, 0.8]
+  klimov: [0.6, 0.2, 0.6, 0.5, 0.1]
+  subjects: [chemistry, biology]
+  skills: {chemistry_lab: 0.8, chemistry: 0.8, communication: 0.6}
+  demand: 0.7
+  salary: [45000, 80000]
+- id: biotechnologist
+  name: Биотехнолог
+  sector: Наука и биотехнологии
+  description: Применяет живые организмы и биологические процессы в медицине, пищевой промышленности и экологии.
+  riasec: [0.6, 0.9, 0.2, 0.2, 0.2, 0.5]
+  klimov: [1.0, 0.4, 0.1, 0.5, 0.1]
+  subjects: [biology, chemistry]
+  skills: {research: 1.0, chemistry_lab: 0.8, biology: 1.0}
+  demand: 0.6
+  salary: [55000, 110000]
+
+# --- Образование и социальная сфера ---
+- id: teacher
+  name: Учитель
+  sector: Образование
+  description: Обучает и воспитывает школьников, придумывает уроки и помогает каждому найти своё.
+  riasec: [0.2, 0.5, 0.5, 1.0, 0.5, 0.4]
+  klimov: [0.1, 0.1, 1.0, 0.4, 0.4]
+  subjects: [russian, social]
+  skills: {teaching: 1.0, communication: 1.0, public_speaking: 0.8}
+  demand: 0.9
+  salary: [40000, 80000]
+- id: psychologist
+  name: Психолог
+  sector: Социальная сфера
+  description: Помогает людям разобраться в себе, справиться с трудностями и выстроить отношения.
+  riasec: [0.1, 0.7, 0.4, 1.0, 0.3, 0.3]
+  klimov: [0.2, 0.0, 1.0, 0.4, 0.3]
+  subjects: [biology, social]
+  skills: {communication: 1.0, care: 0.8, research: 0.6}
+  demand: 0.65
+  salary: [45000, 100000]
+- id: hr_manager
+  name: Менеджер по персоналу
+  sector: Социальная сфера
+  description: Ищет и развивает сотрудников, организует обучение и командную жизнь компании.
+  riasec: [0.1, 0.3, 0.2, 0.8, 0.8, 0.6]
+  klimov: [0.0, 0.1, 1.0, 0.5, 0.2]
+  subjects: [social, russian]
+  skills: {communication: 1.0, leadership: 0.8, teamwork: 0.6}
+  demand: 0.65
+  salary: [50000, 100000]
+
+# --- Строительство и архитектура ---
+- id: architect
+  name: Архитектор
+  sector: Строительство
+  description: Проектирует здания и городские пространства, соединяя красоту, удобство и инженерию.
+  riasec: [0.5, 0.6, 0.9, 0.3, 0.4, 0.3]
+  klimov: [0.2, 0.5, 0.3, 0.4, 1.0]
+  subjects: [math, art]
+  skills: {design: 1.0, spatial: 1.0, cad: 0.7, drawing: 0.8, art: 0.8}
+  demand: 0.6
+  salary: [70000, 160000]
+- id: civil_engineer
+  name: Инженер-строитель
+  sector: Строительство
+  description: Рассчитывает и возводит здания и сооружения, управляет стройкой.
+  riasec: [0.8, 0.6, 0.2, 0.2, 0.4, 0.6]
+  klimov: [0.2, 0.9, 0.3, 0.5, 0.2]
+  subjects: [math, physics]
+  skills: {construction: 1.0, cad: 0.7, spatial: 0.8, leadership: 0.4}
+  demand: 0.85
+  salary: [70000, 150000]
+
+# --- Природа и экология ---
+- id: ecologist
+  name: Эколог
+  sector: Экология
+  description: Оценивает влияние предприятий на природу и разрабатывает меры по её защите.
+  riasec: [0.6, 0.8, 0.2, 0.4, 0.2, 0.4]
+  klimov: [1.0, 0.3, 0.3, 0.4, 0.1]
+  subjects: [biology, chemistry, geography]
+  skills: {ecology: 1.0, research: 0.8, biology: 0.6}
+  demand: 0.6
+  salary: [50000, 100000]
+- id: forester
+  name: Инженер лесного хозяйства
+  sector: Экология
+  description: Ухаживает за лесами, планирует посадки и защищает лес от пожаров и вредителей.
+  riasec: [0.8, 0.6, 0.2, 0.2, 0.2, 0.4]
+  klimov: [1.0, 0.4, 0.1, 0.2, 0.2]
+  subjects: [biology, geography]
+  skills: {ecology: 1.0, manual_work: 0.6, biology: 0.6}
+  demand: 0.5
+  salary: [40000, 80000]
+
+# --- Экономика, право, медиа ---
+- id: economist
+  name: Экономист и финансовый аналитик
+  sector: Финансы
+  description: Анализирует финансы компаний и рынков, строит прогнозы и помогает принимать решения.
+  riasec: [0.1, 0.7, 0.1, 0.2, 0.7, 0.9]
+  klimov: [0.0, 0.1, 0.3, 1.0, 0.1]
+  subjects: [math, social]
+  skills: {economics: 1.0, data_analysis: 0.8, math: 0.8}
+  demand: 0.7
+  salary: [60000, 150000]
+- id: lawyer
+  name: Юрист
+  sector: Право
+  description: Консультирует по закону, готовит документы и защищает интересы людей и организаций.
+  riasec: [0.1, 0.6, 0.2, 0.6, 0.8, 0.7]
+  klimov: [0.0, 0.0, 0.7, 0.8, 0.1]
+  subjects: [social, history, russian]
+  skills: {law: 1.0, public_speaking: 0.7, writing: 0.7}
+  demand: 0.6
+  salary: [50000, 150000]
+- id: journalist
+  name: Журналист и медиаспециалист
+  sector: Медиа
+  description: Находит истории, пишет тексты, снимает видео и ведёт медиа в соцсетях.
+  riasec: [0.1, 0.5, 0.8, 0.7, 0.6, 0.2]
+  klimov: [0.1, 0.1, 0.7, 0.6, 0.8]
+  subjects: [literature, russian, social]
+  skills: {writing: 1.0, communication: 0.8, public_speaking: 0.6}
+  demand: 0.5
+  salary: [45000, 100000]

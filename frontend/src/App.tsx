@@ -4,6 +4,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 
 import AppShell from './components/AppShell'
 import { useAuth } from './lib/auth'
+import GraphQuality from './pages/admin/GraphQuality'
+import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
 import Placeholder from './pages/Placeholder'
 
@@ -28,7 +30,7 @@ function RoleHome() {
     case 'partner':
       return <Placeholder title="Возможности организации" stage="6" />
     default:
-      return <Placeholder title="Качество графа возможностей" stage="1" />
+      return <GraphQuality />
   }
 }
 
@@ -48,7 +50,7 @@ export default function App() {
         <Route index element={<RoleHome />} />
         <Route path="routes" element={<Placeholder title="Маршруты" stage="3" />} />
         <Route path="assistant" element={<Placeholder title="Спроси про профессию" stage="3" />} />
-        <Route path="graph" element={<Placeholder title="Граф возможностей" stage="1" />} />
+        <Route path="graph" element={<GraphExplorer />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

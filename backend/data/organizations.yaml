@@ -1,0 +1,641 @@
+# Организации Свердловской области: вузы, колледжи, дополнительное образование, работодатели.
+# Названия — по открытым источникам. Конкретные события (возможности), их даты и места — демонстрационные.
+#
+# Стадии маршрута: discover (узнать) → try (попробовать) → deepen (углубиться) →
+#                  choose (выбрать обучение) → employer (выйти к работодателю)
+
+# ===================== Вузы =====================
+- id: urfu
+  name: Уральский федеральный университет имени первого Президента России Б. Н. Ельцина
+  short_name: УрФУ
+  kind: university
+  municipality: ekb
+  website: https://urfu.ru
+  is_partner: true
+  description: Крупнейший вуз Урала, инженерные, IT, естественнонаучные и гуманитарные направления.
+  programs:
+    - {id: urfu-se, name: "Программная инженерия", code: 09.03.04, level: bachelor, exams: [math, informatics, russian], after_grade: 11, professions: [software_developer, qa_engineer]}
+    - {id: urfu-ami, name: "Прикладная математика и информатика", code: 01.03.02, level: bachelor, exams: [math, informatics, russian], after_grade: 11, professions: [data_scientist, software_developer]}
+    - {id: urfu-is, name: "Информационная безопасность", code: 10.03.01, level: bachelor, exams: [math, informatics, russian], after_grade: 11, professions: [infosec_specialist]}
+    - {id: urfu-met, name: "Металлургия", code: 22.03.02, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [metallurgist]}
+    - {id: urfu-mech, name: "Мехатроника и робототехника", code: 15.03.06, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [mechatronics_engineer]}
+    - {id: urfu-npp, name: "Атомные станции — проектирование, эксплуатация и инжиниринг", code: 14.05.02, level: specialist, exams: [math, physics, russian], after_grade: 11, professions: [npp_engineer]}
+    - {id: urfu-me, name: "Машиностроение", code: 15.03.01, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [design_engineer, production_technologist]}
+    - {id: urfu-el, name: "Электроника и наноэлектроника", code: 11.03.04, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [electronics_engineer]}
+    - {id: urfu-ce, name: "Строительство", code: 08.03.01, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [civil_engineer]}
+    - {id: urfu-des, name: "Дизайн", code: 54.03.01, level: bachelor, exams: [russian, literature, creative], after_grade: 11, professions: [ux_designer]}
+    - {id: urfu-jour, name: "Журналистика", code: 42.03.02, level: bachelor, exams: [russian, literature, creative], after_grade: 11, professions: [journalist]}
+    - {id: urfu-hr, name: "Управление персоналом", code: 38.03.03, level: bachelor, exams: [math, social, russian], after_grade: 11, professions: [hr_manager]}
+    - {id: urfu-eco, name: "Экология и природопользование", code: 05.03.06, level: bachelor, exams: [biology, math, russian], after_grade: 11, professions: [ecologist]}
+    - {id: urfu-psy, name: "Психология", code: 37.03.01, level: bachelor, exams: [biology, math, russian], after_grade: 11, professions: [psychologist]}
+  opportunities:
+    - {id: urfu-ai-school, title: "Школа анализа данных и ИИ для старшеклассников", format: course, stage: deepen, professions: [data_scientist, software_developer], skills: [ai_ml, data_analysis, programming], grades: [9, 11], schedule: "по субботам, 12 занятий", description: "Курс по Python, анализу данных и основам машинного обучения с итоговым мини-проектом."}
+    - {id: urfu-open-day, title: "День открытых дверей УрФУ", format: open_day, stage: choose, professions: [software_developer, data_scientist, metallurgist, mechatronics_engineer, npp_engineer, civil_engineer, design_engineer, electronics_engineer, ux_designer, journalist, psychologist, ecologist], skills: [], grades: [9, 11], description: "Знакомство с институтами и направлениями, встречи с приёмной комиссией и студентами."}
+    - {id: urfu-robot-trial, title: "Профпроба «Собери и запрограммируй манипулятор»", format: trial, stage: try, professions: [mechatronics_engineer], skills: [robotics, programming, electronics], grades: [8, 11], seats: 15, description: "Три часа в лаборатории робототехники — сборка и программирование учебного манипулятора."}
+    - {id: urfu-met-lab, title: "Профпроба в лаборатории металлургии", format: trial, stage: try, professions: [metallurgist, lab_chemist], skills: [chemistry, metal_tech, chemistry_lab], grades: [8, 11], seats: 12, description: "Исследование микроструктуры сплавов под микроскопом и плавка в учебной печи."}
+    - {id: urfu-npp-lecture, title: "Лекция «Как работает атомная станция»", format: lecture, stage: discover, professions: [npp_engineer], skills: [energy, physics], grades: [7, 11], online: true, description: "Популярная лекция преподавателей физтеха с виртуальным туром по энергоблоку."}
+    - {id: urfu-eco-trial, title: "Профпроба «Экологический мониторинг воды»", format: trial, stage: try, professions: [ecologist], skills: [ecology, chemistry_lab, research], grades: [8, 11], seats: 15, description: "Отбор проб воды из городского пруда и анализ показателей в учебной лаборатории."}
+    - {id: urfu-olymp, title: "Олимпиада «Изумруд»", format: olympiad, stage: deepen, professions: [software_developer, data_scientist, metallurgist, civil_engineer, design_engineer], skills: [math, physics, informatics, chemistry], grades: [9, 11], online: true, description: "Олимпиада УрФУ по профильным предметам, призёры получают льготы при поступлении."}
+
+- id: usmu
+  name: Уральский государственный медицинский университет
+  short_name: УГМУ
+  kind: university
+  municipality: ekb
+  website: https://usma.ru
+  description: Медицинский вуз региона, готовит врачей, фармацевтов и специалистов здравоохранения.
+  programs:
+    - {id: usmu-med, name: "Лечебное дело", code: 31.05.01, level: specialist, exams: [chemistry, biology, russian], after_grade: 11, professions: [doctor]}
+    - {id: usmu-pharm, name: "Фармация", code: 33.05.01, level: specialist, exams: [chemistry, biology, russian], after_grade: 11, professions: [pharmacist]}
+  opportunities:
+    - {id: usmu-anatomy, title: "Профпроба «Первая помощь и симуляционный центр»", format: trial, stage: try, professions: [doctor, nurse], skills: [first_aid, care, biology], grades: [8, 11], seats: 20, description: "Отработка навыков первой помощи на манекенах-симуляторах под руководством преподавателей."}
+    - {id: usmu-medclass, title: "Медицинский предуниверсарий для 10–11 классов", format: course, stage: deepen, professions: [doctor, pharmacist], skills: [biology, chemistry, research], grades: [10, 11], schedule: "два раза в неделю", description: "Углублённая подготовка по химии и биологии и знакомство с клиническими дисциплинами."}
+    - {id: usmu-pharm-lecture, title: "Лекция «Профессия фармацевт: наука о лекарствах»", format: lecture, stage: discover, professions: [pharmacist, biotechnologist], skills: [chemistry], grades: [7, 11], online: true, description: "Как создают и проверяют лекарства и где работают фармацевты."}
+    - {id: usmu-open-day, title: "День открытых дверей УГМУ", format: open_day, stage: choose, professions: [doctor, pharmacist], skills: [], grades: [9, 11], description: "Экскурсия по кафедрам, рассказ о специальностях и правилах приёма."}
+
+- id: usue
+  name: Уральский государственный экономический университет
+  short_name: УрГЭУ
+  kind: university
+  municipality: ekb
+  website: https://usue.ru
+  description: Экономика, финансы, менеджмент, бизнес-информатика.
+  programs:
+    - {id: usue-econ, name: "Экономика", code: 38.03.01, level: bachelor, exams: [math, social, russian], after_grade: 11, professions: [economist]}
+  opportunities:
+    - {id: usue-fin-game, title: "Деловая игра «Управляй компанией»", format: trial, stage: try, professions: [economist, hr_manager], skills: [economics, leadership, teamwork], grades: [8, 11], seats: 30, description: "Команды управляют виртуальной компанией и защищают финансовые решения перед экспертами."}
+    - {id: usue-open-day, title: "День открытых дверей УрГЭУ", format: open_day, stage: choose, professions: [economist], skills: [], grades: [9, 11], description: "Знакомство с направлениями подготовки и студенческой жизнью."}
+
+- id: ursmu
+  name: Уральский государственный горный университет
+  short_name: УГГУ
+  kind: university
+  municipality: ekb
+  website: https://ursmu.ru
+  description: Горное дело, геология, горные машины.
+  programs:
+    - {id: ursmu-mining, name: "Горное дело", code: 21.05.04, level: specialist, exams: [math, physics, russian], after_grade: 11, professions: [mining_engineer]}
+    - {id: ursmu-geo, name: "Прикладная геология", code: 21.05.02, level: specialist, exams: [math, physics, russian], after_grade: 11, professions: [geologist]}
+  opportunities:
+    - {id: ursmu-museum, title: "Экскурсия в Уральский геологический музей", format: excursion, stage: discover, professions: [geologist, mining_engineer], skills: [geology], grades: [5, 11], description: "Коллекция минералов Урала и рассказ о работе геолога в экспедиции."}
+    - {id: ursmu-field, title: "Профпроба «Геолог в поле»", format: trial, stage: try, professions: [geologist], skills: [geology, research], grades: [8, 11], seats: 15, description: "Определение минералов, работа с картой и компасом, описание керна."}
+    - {id: ursmu-mine-trial, title: "Профпроба «Проектирование карьера на 3D-модели»", format: trial, stage: try, professions: [mining_engineer], skills: [geology, spatial, mechanics], grades: [8, 11], seats: 15, description: "Работа с цифровой моделью месторождения: выбор места карьера и расчёт объёма добычи."}
+
+- id: uspu
+  name: Уральский государственный педагогический университет
+  short_name: УрГПУ
+  kind: university
+  municipality: ekb
+  website: https://uspu.ru
+  description: Подготовка учителей, психологов и специалистов образования.
+  programs:
+    - {id: uspu-ped, name: "Педагогическое образование", code: 44.03.01, level: bachelor, exams: [social, russian, math], after_grade: 11, professions: [teacher]}
+    - {id: uspu-psy, name: "Психолого-педагогическое образование", code: 44.03.02, level: bachelor, exams: [biology, russian, social], after_grade: 11, professions: [psychologist]}
+  opportunities:
+    - {id: uspu-teacher-trial, title: "Профпроба «Проведи урок»", format: trial, stage: try, professions: [teacher], skills: [teaching, public_speaking, communication], grades: [8, 11], seats: 20, description: "Подготовка и проведение 15-минутного фрагмента урока для младших школьников с разбором."}
+    - {id: uspu-psy-trial, title: "Профпроба «Психолог-консультант»", format: trial, stage: try, professions: [psychologist], skills: [communication, care], grades: [8, 11], seats: 16, description: "Ролевая консультация и разбор техник активного слушания с преподавателями-психологами."}
+    - {id: uspu-ped-class, title: "Психолого-педагогический класс", format: course, stage: deepen, professions: [teacher, psychologist], skills: [teaching, communication, research], grades: [10, 11], schedule: "раз в неделю", description: "Занятия по педагогике и психологии, вожатская практика."}
+
+- id: usurt
+  name: Уральский государственный университет путей сообщения
+  short_name: УрГУПС
+  kind: university
+  municipality: ekb
+  website: https://usurt.ru
+  description: Транспортный вуз — подвижной состав, логистика, автоматика.
+  programs:
+    - {id: usurt-rs, name: "Подвижной состав железных дорог", code: 23.05.03, level: specialist, exams: [math, physics, russian], after_grade: 11, professions: [railway_engineer, train_driver]}
+    - {id: usurt-log, name: "Технология транспортных процессов", code: 23.03.01, level: bachelor, exams: [math, informatics, russian], after_grade: 11, professions: [logistician]}
+  opportunities:
+    - {id: usurt-simulator, title: "Профпроба на тренажёре машиниста", format: trial, stage: try, professions: [train_driver, railway_engineer], skills: [mechanics, attention_detail], grades: [8, 11], seats: 10, description: "Управление поездом на учебном тренажёре кабины локомотива."}
+    - {id: usurt-log-trial, title: "Профпроба «Логист: доставь груз вовремя»", format: trial, stage: try, professions: [logistician], skills: [logistics, data_analysis], grades: [8, 11], seats: 20, description: "Планирование маршрута доставки на учебной логистической платформе с ограничениями по времени и бюджету."}
+    - {id: usurt-logistics-case, title: "Кейс-чемпионат по логистике", format: project, stage: deepen, professions: [logistician], skills: [logistics, data_analysis, teamwork], grades: [9, 11], description: "Командное решение реальной задачи по маршрутизации грузов."}
+
+- id: usfeu
+  name: Уральский государственный лесотехнический университет
+  short_name: УГЛТУ
+  kind: university
+  municipality: ekb
+  website: https://usfeu.ru
+  description: Лесное хозяйство, биотехнологии, химическая технология.
+  programs:
+    - {id: usfeu-forest, name: "Лесное дело", code: 35.03.01, level: bachelor, exams: [biology, math, russian], after_grade: 11, professions: [forester]}
+    - {id: usfeu-bio, name: "Биотехнология", code: 19.03.01, level: bachelor, exams: [chemistry, math, russian], after_grade: 11, professions: [biotechnologist]}
+  opportunities:
+    - {id: usfeu-dendro, title: "Экскурсия в дендрарий и лабораторию биотехнологий", format: excursion, stage: discover, professions: [forester, biotechnologist, ecologist], skills: [biology, ecology], grades: [6, 11], description: "Знакомство с растениями Урала и работой биотехнологической лаборатории."}
+    - {id: usfeu-biolab, title: "Профпроба «Микроклональное размножение растений»", format: trial, stage: try, professions: [biotechnologist], skills: [chemistry_lab, biology, research], grades: [8, 11], seats: 12, description: "Работа в стерильном боксе — пересадка растений в пробирки."}
+    - {id: usfeu-forest-trial, title: "Профпроба «Лесная таксация»", format: trial, stage: try, professions: [forester, ecologist], skills: [ecology, biology, manual_work], grades: [8, 11], seats: 15, description: "Измерение деревьев и оценка состояния участка леса в учебно-опытном лесхозе."}
+
+- id: usla
+  name: Уральский государственный юридический университет имени В. Ф. Яковлева
+  short_name: УрГЮУ
+  kind: university
+  municipality: ekb
+  website: https://usla.ru
+  description: Юридический вуз.
+  programs:
+    - {id: usla-law, name: "Юриспруденция", code: 40.03.01, level: bachelor, exams: [social, history, russian], after_grade: 11, professions: [lawyer]}
+  opportunities:
+    - {id: usla-moot, title: "Профпроба «Учебный судебный процесс»", format: trial, stage: try, professions: [lawyer], skills: [law, public_speaking, writing], grades: [8, 11], seats: 25, description: "Ролевая игра — школьники выступают сторонами в учебном судебном заседании."}
+
+- id: usaaa
+  name: Уральский государственный архитектурно-художественный университет имени Н. С. Алфёрова
+  short_name: УрГАХУ
+  kind: university
+  municipality: ekb
+  website: https://usaaa.ru
+  description: Архитектура, дизайн, градостроительство.
+  programs:
+    - {id: usaaa-arch, name: "Архитектура", code: 07.03.01, level: bachelor, exams: [math, russian, creative], after_grade: 11, professions: [architect]}
+  opportunities:
+    - {id: usaaa-maket, title: "Профпроба «Макет городского пространства»", format: trial, stage: try, professions: [architect], skills: [design, spatial, drawing], grades: [8, 11], seats: 15, description: "Разработка и сборка макета небольшого городского сквера в мастерской."}
+    - {id: usaaa-prep, title: "Подготовительные курсы по рисунку и композиции", format: course, stage: deepen, professions: [architect, ux_designer], skills: [art, design], grades: [9, 11], schedule: "два раза в неделю", description: "Академический рисунок и композиция для подготовки к творческому испытанию."}
+
+- id: nti-urfu
+  name: Нижнетагильский технологический институт (филиал) УрФУ
+  short_name: НТИ УрФУ
+  kind: university
+  municipality: ntagil
+  description: Инженерный вуз Горнозаводского округа — металлургия и машиностроение.
+  programs:
+    - {id: nti-met, name: "Металлургия", code: 22.03.02, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [metallurgist]}
+    - {id: nti-me, name: "Машиностроение", code: 15.03.01, level: bachelor, exams: [math, physics, russian], after_grade: 11, professions: [design_engineer, production_technologist]}
+  opportunities:
+    - {id: nti-open-day, title: "День открытых дверей НТИ УрФУ", format: open_day, stage: choose, professions: [metallurgist, design_engineer, production_technologist], skills: [], grades: [9, 11], description: "Знакомство с инженерными направлениями и лабораториями института."}
+    - {id: nti-cad-trial, title: "Профпроба «Деталь в САПР за два часа»", format: trial, stage: try, professions: [design_engineer, production_technologist], skills: [cad, modeling_3d, spatial], grades: [8, 11], seats: 12, description: "Создание 3D-модели детали по эскизу и печать на 3D-принтере."}
+
+# ===================== Колледжи =====================
+- id: urtk
+  name: Уральский радиотехнический колледж им. А. С. Попова
+  short_name: УРТК им. Попова
+  kind: college
+  municipality: ekb
+  is_partner: true
+  description: IT, радиоэлектроника и связь — подготовка после 9 и 11 класса.
+  programs:
+    - {id: urtk-isp, name: "Информационные системы и программирование", code: 09.02.07, level: spo, exams: [], after_grade: 9, professions: [software_developer, qa_engineer]}
+    - {id: urtk-net, name: "Сетевое и системное администрирование", code: 09.02.06, level: spo, exams: [], after_grade: 9, professions: [sysadmin]}
+    - {id: urtk-sec, name: "Обеспечение информационной безопасности автоматизированных систем", code: 10.02.05, level: spo, exams: [], after_grade: 9, professions: [infosec_specialist]}
+  opportunities:
+    - {id: urtk-net-trial, title: "Профпроба «Собери локальную сеть»", format: trial, stage: try, professions: [sysadmin], skills: [networks, attention_detail], grades: [8, 11], seats: 12, description: "Обжим кабеля, настройка коммутатора и проверка связи между компьютерами."}
+    - {id: urtk-ctf, title: "Профпроба «Capture the flag для начинающих»", format: trial, stage: try, professions: [infosec_specialist], skills: [cybersecurity, networks], grades: [8, 11], seats: 20, description: "Командные соревнования по поиску уязвимостей на учебном стенде."}
+    - {id: urtk-solder, title: "Профпроба «Пайка электронной платы»", format: trial, stage: try, professions: [electronics_engineer, electrician], skills: [electronics, manual_work, attention_detail], grades: [8, 11], seats: 12, description: "Сборка и пайка простого электронного устройства с проверкой работы мультиметром."}
+    - {id: urtk-open-day, title: "День открытых дверей УРТК", format: open_day, stage: choose, professions: [software_developer, qa_engineer, sysadmin, infosec_specialist], skills: [], grades: [8, 11], description: "Мастер-классы преподавателей и экскурсия по лабораториям колледжа."}
+
+- id: upk-mck
+  name: Уральский политехнический колледж — Межрегиональный центр компетенций
+  short_name: УПК — МЦК
+  kind: college
+  municipality: ekb
+  description: Машиностроение, металлообработка, мехатроника, сварка.
+  programs:
+    - {id: upk-cnc, name: "Технология металлообрабатывающего производства", code: 15.02.16, level: spo, exams: [], after_grade: 9, professions: [cnc_operator, production_technologist]}
+    - {id: upk-mech, name: "Мехатроника и робототехника", code: 15.02.10, level: spo, exams: [], after_grade: 9, professions: [mechatronics_engineer]}
+    - {id: upk-weld, name: "Сварочное производство", code: 22.02.06, level: spo, exams: [], after_grade: 9, professions: [welder]}
+  opportunities:
+    - {id: upk-cnc-trial, title: "Профпроба «Оператор станка с ЧПУ»", format: trial, stage: try, professions: [cnc_operator, production_technologist], skills: [drawing, manual_work, attention_detail], grades: [8, 11], seats: 10, description: "Чтение чертежа, запуск управляющей программы и изготовление детали на учебном станке."}
+    - {id: upk-weld-trial, title: "Профпроба на сварочном тренажёре", format: trial, stage: try, professions: [welder], skills: [manual_work, metal_tech], grades: [8, 11], seats: 10, description: "Сварка на виртуальном тренажёре, затем первый шов под присмотром мастера."}
+    - {id: upk-open-day, title: "День открытых дверей УПК — МЦК", format: open_day, stage: choose, professions: [cnc_operator, welder, mechatronics_engineer, production_technologist], skills: [], grades: [8, 11], description: "Мастерские колледжа, демонстрационный экзамен глазами студентов."}
+
+- id: ekts
+  name: Екатеринбургский колледж транспортного строительства
+  short_name: ЕКТС
+  kind: college
+  municipality: ekb
+  description: Строительство, транспорт, эксплуатация подвижного состава.
+  programs:
+    - {id: ekts-build, name: "Строительство и эксплуатация зданий и сооружений", code: 08.02.01, level: spo, exams: [], after_grade: 9, professions: [civil_engineer]}
+    - {id: ekts-rolling, name: "Техническая эксплуатация подвижного состава железных дорог", code: 23.02.06, level: spo, exams: [], after_grade: 9, professions: [train_driver]}
+  opportunities:
+    - {id: ekts-geodesy, title: "Профпроба «Геодезист на стройплощадке»", format: trial, stage: try, professions: [civil_engineer], skills: [construction, math, spatial], grades: [8, 11], seats: 12, description: "Работа с нивелиром и разбивка осей здания на учебном полигоне."}
+
+- id: somk
+  name: Свердловский областной медицинский колледж
+  short_name: СОМК
+  kind: college
+  municipality: ekb
+  description: Сестринское дело, лабораторная диагностика, фармация.
+  programs:
+    - {id: somk-nurse, name: "Сестринское дело", code: 34.02.01, level: spo, exams: [], after_grade: 9, professions: [nurse]}
+    - {id: somk-lab, name: "Лабораторная диагностика", code: 31.02.03, level: spo, exams: [], after_grade: 11, professions: [lab_chemist]}
+    - {id: somk-pharm, name: "Фармация", code: 33.02.01, level: spo, exams: [], after_grade: 9, professions: [pharmacist]}
+  opportunities:
+    - {id: somk-nurse-trial, title: "Профпроба «Один день медсестры»", format: trial, stage: try, professions: [nurse], skills: [care, first_aid, communication], grades: [8, 11], seats: 15, description: "Измерение давления, перевязка и уход за пациентом в симуляционном кабинете."}
+    - {id: somk-pharm-trial, title: "Профпроба «Фармацевт: от рецепта до лекарства»", format: trial, stage: try, professions: [pharmacist], skills: [chemistry_lab, attention_detail], grades: [8, 11], seats: 12, description: "Изготовление мази в учебной аптеке и консультирование «покупателя» в ролевой игре."}
+    - {id: somk-volunteer, title: "Волонтёры-медики", format: club, stage: deepen, professions: [nurse, doctor], skills: [care, communication, teamwork], grades: [8, 11], schedule: "по выходным", description: "Участие в акциях здоровья и сопровождение пациентов вместе со студентами колледжа."}
+
+- id: uksap
+  name: Уральский колледж строительства, архитектуры и предпринимательства
+  short_name: УКСАП
+  kind: college
+  municipality: ekb
+  description: Архитектура, строительство, дизайн среды.
+  programs:
+    - {id: uksap-arch, name: "Архитектура", code: 07.02.01, level: spo, exams: [], after_grade: 9, professions: [architect]}
+    - {id: uksap-build, name: "Строительство и эксплуатация зданий и сооружений", code: 08.02.01, level: spo, exams: [], after_grade: 9, professions: [civil_engineer]}
+  opportunities:
+    - {id: uksap-open-day, title: "День открытых дверей УКСАП", format: open_day, stage: choose, professions: [architect, civil_engineer], skills: [], grades: [8, 11], description: "Выставка студенческих проектов и мастер-класс по архитектурной графике."}
+
+- id: ntgmk
+  name: Нижнетагильский горно-металлургический колледж имени Е. А. и М. Е. Черепановых
+  short_name: НТГМК
+  kind: college
+  municipality: ntagil
+  description: Металлургия, сварка, химический анализ — для предприятий Нижнего Тагила.
+  programs:
+    - {id: ntgmk-met, name: "Металлургия чёрных металлов", code: 22.02.01, level: spo, exams: [], after_grade: 9, professions: [steelworker, metallurgist]}
+    - {id: ntgmk-weld, name: "Сварочное производство", code: 22.02.06, level: spo, exams: [], after_grade: 9, professions: [welder]}
+    - {id: ntgmk-chem, name: "Аналитический контроль химических соединений", code: 18.02.12, level: spo, exams: [], after_grade: 9, professions: [lab_chemist]}
+  opportunities:
+    - {id: ntgmk-chem-trial, title: "Профпроба «Лаборант-аналитик»", format: trial, stage: try, professions: [lab_chemist, metallurgist], skills: [chemistry_lab, attention_detail], grades: [8, 11], seats: 12, description: "Титрование и определение состава пробы металла в учебной лаборатории."}
+    - {id: ntgmk-weld-trial, title: "Профпроба «Сварщик»", format: trial, stage: try, professions: [welder], skills: [manual_work, metal_tech], grades: [8, 11], seats: 8, description: "Знакомство с видами сварки и первый шов на тренажёре."}
+    - {id: ntgmk-steel-trial, title: "Профпроба «Сталевар на симуляторе плавки»", format: trial, stage: try, professions: [steelworker, metallurgist], skills: [metal_tech, teamwork], grades: [8, 11], seats: 10, description: "Ведение плавки на компьютерном симуляторе конвертера и разбор ошибок с мастером."}
+    - {id: ntgmk-open-day, title: "День открытых дверей НТГМК", format: open_day, stage: choose, professions: [steelworker, metallurgist, welder, lab_chemist], skills: [], grades: [8, 11], description: "Экскурсия по мастерским и встреча с представителями предприятий-партнёров."}
+
+- id: kupk
+  name: Каменск-Уральский политехнический колледж
+  short_name: КУПК
+  kind: college
+  municipality: kamensk
+  description: Металлообработка, электроснабжение, автоматизация.
+  programs:
+    - {id: kupk-cnc, name: "Технология металлообрабатывающего производства", code: 15.02.16, level: spo, exams: [], after_grade: 9, professions: [cnc_operator]}
+    - {id: kupk-el, name: "Электроснабжение", code: 13.02.07, level: spo, exams: [], after_grade: 9, professions: [electrician]}
+  opportunities:
+    - {id: kupk-el-trial, title: "Профпроба «Собери электрическую цепь»", format: trial, stage: try, professions: [electrician], skills: [electronics, manual_work], grades: [8, 11], seats: 12, description: "Сборка и проверка схемы освещения на учебном стенде с соблюдением техники безопасности."}
+    - {id: kupk-cnc-trial, title: "Профпроба «Токарь-универсал и ЧПУ»", format: trial, stage: try, professions: [cnc_operator], skills: [manual_work, drawing, attention_detail], grades: [8, 11], seats: 8, description: "Изготовление простой детали на токарном станке и знакомство со станком с ЧПУ."}
+
+- id: pmk
+  name: Первоуральский металлургический колледж
+  short_name: ПМК
+  kind: college
+  municipality: pervouralsk
+  description: Металлургия и обработка металлов давлением.
+  programs:
+    - {id: pmk-met, name: "Металлургия чёрных металлов", code: 22.02.01, level: spo, exams: [], after_grade: 9, professions: [steelworker]}
+  opportunities:
+    - {id: pmk-open-day, title: "День открытых дверей ПМК", format: open_day, stage: choose, professions: [steelworker, metallurgist], skills: [], grades: [8, 11], description: "Рассказ о специальностях и целевом обучении для трубных заводов."}
+
+- id: vsamt
+  name: Верхнесалдинский авиаметаллургический техникум
+  short_name: ВСАМТ
+  kind: college
+  municipality: vsalda
+  description: Авиационная техника и металлургия для титановой отрасли.
+  programs:
+    - {id: vsamt-air, name: "Техническая эксплуатация летательных аппаратов и двигателей", code: 25.02.01, level: spo, exams: [], after_grade: 9, professions: [aircraft_technician]}
+    - {id: vsamt-omd, name: "Обработка металлов давлением", code: 22.02.05, level: spo, exams: [], after_grade: 9, professions: [production_technologist, metallurgist]}
+  opportunities:
+    - {id: vsamt-air-trial, title: "Профпроба «Авиатехник»", format: trial, stage: try, professions: [aircraft_technician], skills: [aviation, mechanics, attention_detail], grades: [8, 11], seats: 10, description: "Осмотр учебного самолёта и замена агрегата по технологической карте."}
+
+- id: utk-mifi
+  name: Уральский технологический колледж — филиал НИЯУ МИФИ
+  short_name: УТК НИЯУ МИФИ
+  kind: college
+  municipality: zarechny
+  description: Атомная энергетика и электроснабжение для Белоярской АЭС.
+  programs:
+    - {id: utk-npp, name: "Атомные электрические станции и установки", code: 14.02.01, level: spo, exams: [], after_grade: 9, professions: [npp_engineer]}
+    - {id: utk-el, name: "Электроснабжение", code: 13.02.07, level: spo, exams: [], after_grade: 9, professions: [electrician]}
+  opportunities:
+    - {id: utk-reactor-trial, title: "Профпроба «Оператор энергоблока на симуляторе»", format: trial, stage: try, professions: [npp_engineer], skills: [energy, physics, attention_detail], grades: [8, 11], seats: 10, description: "Пуск и остановка учебной модели реактора на компьютерном симуляторе."}
+
+- id: sopk
+  name: Свердловский областной педагогический колледж
+  short_name: СОПК
+  kind: college
+  municipality: ekb
+  description: Подготовка учителей начальных классов и педагогов дополнительного образования.
+  programs:
+    - {id: sopk-prim, name: "Преподавание в начальных классах", code: 44.02.02, level: spo, exams: [], after_grade: 9, professions: [teacher]}
+  opportunities:
+    - {id: sopk-vozhaty, title: "Школа вожатых", format: course, stage: deepen, professions: [teacher, psychologist], skills: [teaching, communication, leadership], grades: [8, 11], schedule: "раз в неделю", description: "Игры, тренинги и подготовка к работе вожатым в летнем лагере."}
+
+# ===================== Дополнительное образование =====================
+- id: kvant-ekb
+  name: Детский технопарк «Кванториум» (Екатеринбург)
+  short_name: Кванториум Екатеринбург
+  kind: extra_education
+  municipality: ekb
+  is_partner: true
+  description: Инженерные и IT-квантумы — проектная работа на современном оборудовании.
+  opportunities:
+    - {id: kvant-ekb-robo, title: "Робоквантум", format: club, stage: deepen, professions: [mechatronics_engineer, electronics_engineer], skills: [robotics, programming, electronics], grades: [5, 11], schedule: "два раза в неделю", description: "Конструирование и программирование роботов, участие в соревнованиях."}
+    - {id: kvant-ekb-aero, title: "Аэроквантум", format: club, stage: deepen, professions: [aircraft_technician, pilot, design_engineer], skills: [aviation, modeling_3d, electronics], grades: [5, 11], schedule: "два раза в неделю", description: "Сборка и пилотирование беспилотников, основы аэродинамики."}
+    - {id: kvant-ekb-hitech, title: "Хайтек-цех «Прототипирование»", format: project, stage: deepen, professions: [design_engineer, production_technologist, cnc_operator], skills: [modeling_3d, cad, manual_work], grades: [7, 11], description: "Проект от 3D-модели до изделия на лазерном станке и 3D-принтере."}
+    - {id: kvant-ekb-bio, title: "Биоквантум", format: club, stage: deepen, professions: [biotechnologist, ecologist, doctor], skills: [biology, chemistry_lab, research], grades: [5, 11], schedule: "два раза в неделю", description: "Исследовательские проекты по микробиологии и генетике."}
+    - {id: kvant-ekb-vr, title: "VR/AR-квантум", format: club, stage: deepen, professions: [ux_designer, software_developer], skills: [modeling_3d, programming, design], grades: [5, 11], schedule: "два раза в неделю", description: "Создание приложений виртуальной и дополненной реальности."}
+
+- id: kvant-nt
+  name: Детский технопарк «Кванториум» (Нижний Тагил)
+  short_name: Кванториум Нижний Тагил
+  kind: extra_education
+  municipality: ntagil
+  description: Инженерные квантумы для школьников Горнозаводского округа.
+  opportunities:
+    - {id: kvant-nt-robo, title: "Робоквантум (Нижний Тагил)", format: club, stage: deepen, professions: [mechatronics_engineer], skills: [robotics, programming], grades: [5, 11], schedule: "два раза в неделю", description: "Конструирование роботов и подготовка к инженерным соревнованиям."}
+    - {id: kvant-nt-prom, title: "Промробоквантум", format: project, stage: deepen, professions: [mechatronics_engineer, production_technologist], skills: [robotics, mechanics], grades: [7, 11], description: "Проекты по автоматизации производственных операций с промышленным роботом."}
+
+- id: itcube-ekb
+  name: Центр цифрового образования детей «IT-куб» (Екатеринбург)
+  short_name: IT-куб Екатеринбург
+  kind: extra_education
+  municipality: ekb
+  description: Программирование, кибербезопасность, системное администрирование для школьников.
+  opportunities:
+    - {id: itcube-ekb-python, title: "Программирование на Python", format: club, stage: deepen, professions: [software_developer, data_scientist, qa_engineer], skills: [programming, math], grades: [6, 11], schedule: "два раза в неделю", description: "От основ языка до собственного проекта — игры или бота."}
+    - {id: itcube-ekb-sec, title: "Основы кибербезопасности", format: club, stage: deepen, professions: [infosec_specialist, sysadmin], skills: [cybersecurity, networks], grades: [7, 11], schedule: "раз в неделю", description: "Как устроены атаки и защита, участие в школьных CTF."}
+    - {id: itcube-ekb-ai, title: "Искусственный интеллект для школьников", format: course, stage: deepen, professions: [data_scientist], skills: [ai_ml, data_analysis, programming], grades: [8, 11], schedule: "раз в неделю", description: "Нейросети на практике — распознавание изображений и обработка текста."}
+    - {id: itcube-ekb-data-trial, title: "Профпроба «Аналитик данных»", format: trial, stage: try, professions: [data_scientist, economist], skills: [data_analysis, math], grades: [8, 11], seats: 15, description: "Анализ открытого набора данных о городе: от таблицы до графика и вывода за одно занятие."}
+
+- id: itcube-kamensk
+  name: Центр цифрового образования детей «IT-куб» (Каменск-Уральский)
+  short_name: IT-куб Каменск-Уральский
+  kind: extra_education
+  municipality: kamensk
+  description: IT-направления для школьников Каменска-Уральского.
+  opportunities:
+    - {id: itcube-kam-python, title: "Программирование на Python (Каменск-Уральский)", format: club, stage: deepen, professions: [software_developer, data_scientist], skills: [programming, math], grades: [6, 11], schedule: "два раза в неделю", description: "Основы программирования и командные проекты."}
+    - {id: itcube-kam-net, title: "Системное администрирование", format: club, stage: deepen, professions: [sysadmin], skills: [networks], grades: [7, 11], schedule: "раз в неделю", description: "Устройство компьютера, сети и серверов на практике."}
+
+- id: dvorets
+  name: Дворец молодёжи
+  short_name: Дворец молодёжи
+  kind: extra_education
+  municipality: ekb
+  is_partner: true
+  description: Региональный центр дополнительного образования и профориентации школьников.
+  opportunities:
+    - {id: dvorets-media, title: "Медиашкола", format: club, stage: deepen, professions: [journalist], skills: [writing, communication, public_speaking], grades: [7, 11], schedule: "раз в неделю", description: "Журналистика, видео и подкасты — выпуск собственного медиа."}
+    - {id: dvorets-news-trial, title: "Профпроба «Сними новостной сюжет»", format: trial, stage: try, professions: [journalist], skills: [writing, communication], grades: [7, 11], seats: 16, description: "За три часа команда находит тему, берёт интервью, снимает и монтирует короткий сюжет."}
+    - {id: dvorets-eco, title: "Экологическая экспедиция", format: project, stage: deepen, professions: [ecologist, forester, geologist], skills: [ecology, research, biology], grades: [7, 11], description: "Летняя полевая экспедиция по исследованию рек и лесов области."}
+    - {id: dvorets-career-fest, title: "Фестиваль профессий", format: excursion, stage: discover, professions: [teacher, psychologist, hr_manager, lawyer, economist, journalist, doctor, architect], skills: [communication], grades: [6, 11], description: "Интерактивные площадки работодателей и вузов, короткие пробы и встречи с профессионалами."}
+    - {id: dvorets-leaders, title: "Школа лидеров и молодых предпринимателей", format: course, stage: deepen, professions: [hr_manager, economist], skills: [leadership, economics, public_speaking], grades: [8, 11], schedule: "раз в неделю", description: "Командные проекты, основы управления и защита идей перед жюри."}
+
+# ===================== Работодатели =====================
+- id: ugmk
+  name: Уральская горно-металлургическая компания
+  short_name: УГМК
+  kind: enterprise
+  municipality: vpyshma
+  is_partner: true
+  description: Горно-металлургический холдинг — добыча и переработка медной руды.
+  hires: [metallurgist, lab_chemist, mining_engineer, electrician, hr_manager, economist]
+  opportunities:
+    - {id: ugmk-museum, title: "Экскурсия в музейный комплекс и на производство УГМК", format: excursion, stage: discover, professions: [metallurgist, mining_engineer, lab_chemist], skills: [metal_tech], grades: [7, 11], description: "Музей военной и гражданской техники и рассказ о профессиях металлургии."}
+    - {id: ugmk-target, title: "Целевое обучение УГМК", format: target_training, stage: employer, professions: [metallurgist, mining_engineer, electrician], skills: [], grades: [10, 11], description: "Договор о целевом обучении в вузе или колледже с гарантией трудоустройства."}
+
+- id: uvz
+  name: Научно-производственная корпорация «Уралвагонзавод»
+  short_name: Уралвагонзавод
+  kind: enterprise
+  municipality: ntagil
+  description: Машиностроительный гигант — вагоны, путевая и специальная техника.
+  hires: [cnc_operator, welder, design_engineer, production_technologist, electronics_engineer, mechatronics_engineer]
+  opportunities:
+    - {id: uvz-excursion, title: "Экскурсия на производство Уралвагонзавода", format: excursion, stage: discover, professions: [welder, cnc_operator, design_engineer, production_technologist, mechatronics_engineer], skills: [mechanics], grades: [7, 11], description: "Цеха сборки вагонов и музей истории завода."}
+    - {id: uvz-practice, title: "Производственная практика и стажировка", format: internship, stage: employer, professions: [welder, cnc_operator, production_technologist], skills: [manual_work], grades: [10, 11], description: "Летняя оплачиваемая практика для старшеклассников и студентов колледжей."}
+
+- id: evraz-ntmk
+  name: ЕВРАЗ Нижнетагильский металлургический комбинат
+  short_name: ЕВРАЗ НТМК
+  kind: enterprise
+  municipality: ntagil
+  description: Металлургический комбинат полного цикла.
+  hires: [metallurgist, steelworker, lab_chemist, electrician]
+  opportunities:
+    - {id: evraz-excursion, title: "Экскурсия в конвертерный цех ЕВРАЗ НТМК", format: excursion, stage: discover, professions: [steelworker, metallurgist], skills: [metal_tech], grades: [8, 11], description: "Как варят сталь — от доменной печи до готового проката."}
+    - {id: evraz-target, title: "Целевое обучение ЕВРАЗ", format: target_training, stage: employer, professions: [metallurgist, steelworker], skills: [], grades: [9, 11], description: "Целевое обучение в колледже или вузе со стипендией от комбината."}
+
+- id: vsmpo
+  name: Корпорация ВСМПО-АВИСМА
+  short_name: ВСМПО-АВИСМА
+  kind: enterprise
+  municipality: vsalda
+  description: Мировой лидер по производству титана для авиации.
+  hires: [metallurgist, cnc_operator, production_technologist, lab_chemist, aircraft_technician]
+  opportunities:
+    - {id: vsmpo-excursion, title: "Экскурсия «Титановая долина»", format: excursion, stage: discover, professions: [metallurgist, production_technologist], skills: [metal_tech], grades: [7, 11], description: "Производство титановых изделий для мировой авиации."}
+    - {id: vsmpo-target, title: "Целевое обучение ВСМПО-АВИСМА", format: target_training, stage: employer, professions: [metallurgist, production_technologist, cnc_operator], skills: [], grades: [9, 11], description: "Обучение в техникуме или вузе с гарантированным местом на предприятии."}
+
+- id: uralmash
+  name: Уралмашзавод
+  short_name: Уралмаш
+  kind: enterprise
+  municipality: ekb
+  description: Тяжёлое машиностроение — оборудование для горной и металлургической отрасли.
+  hires: [welder, cnc_operator, design_engineer, production_technologist]
+  opportunities:
+    - {id: uralmash-excursion, title: "Экскурсия на Уралмаш", format: excursion, stage: discover, professions: [welder, design_engineer, production_technologist], skills: [mechanics], grades: [7, 11], description: "Сборка гигантских экскаваторов и история «завода заводов»."}
+    - {id: uralmash-intern, title: "Стажировка в конструкторском бюро", format: internship, stage: employer, professions: [design_engineer], skills: [cad], grades: [11, 11], description: "Летняя стажировка для выпускников, поступающих на инженерные направления."}
+
+- id: utz
+  name: Уральский турбинный завод
+  short_name: УТЗ
+  kind: enterprise
+  municipality: ekb
+  description: Производство паровых и газовых турбин.
+  hires: [design_engineer, cnc_operator, production_technologist]
+  opportunities:
+    - {id: utz-excursion, title: "Экскурсия «Как рождается турбина»", format: excursion, stage: discover, professions: [design_engineer, cnc_operator], skills: [mechanics], grades: [8, 11], description: "Цех механообработки и сборки турбин."}
+
+- id: uomz
+  name: Уральский оптико-механический завод
+  short_name: УОМЗ
+  kind: enterprise
+  municipality: ekb
+  description: Оптико-электронные системы и медицинская техника.
+  hires: [electronics_engineer, design_engineer, cnc_operator]
+  opportunities:
+    - {id: uomz-excursion, title: "Экскурсия на УОМЗ", format: excursion, stage: discover, professions: [electronics_engineer, design_engineer], skills: [electronics], grades: [8, 11], description: "Производство оптики и электроники, музей предприятия."}
+    - {id: uomz-intern, title: "Инженерная стажировка УОМЗ", format: internship, stage: employer, professions: [electronics_engineer], skills: [electronics], grades: [11, 11], description: "Стажировка для выпускников, планирующих поступление на приборостроение."}
+
+- id: uzga
+  name: Уральский завод гражданской авиации
+  short_name: УЗГА
+  kind: enterprise
+  municipality: ekb
+  description: Производство и ремонт авиационной техники и двигателей.
+  hires: [aircraft_technician, electronics_engineer, design_engineer]
+  opportunities:
+    - {id: uzga-excursion, title: "Экскурсия в цеха УЗГА", format: excursion, stage: discover, professions: [aircraft_technician, design_engineer], skills: [aviation], grades: [8, 11], description: "Как собирают и ремонтируют самолёты и вертолётные двигатели."}
+
+- id: skb-kontur
+  name: СКБ Контур
+  short_name: Контур
+  kind: enterprise
+  municipality: ekb
+  is_partner: true
+  description: Одна из крупнейших IT-компаний России, сервисы для бизнеса.
+  hires: [software_developer, qa_engineer, ux_designer, data_scientist, infosec_specialist]
+  opportunities:
+    - {id: kontur-excursion, title: "Экскурсия в офис разработки", format: excursion, stage: discover, professions: [software_developer, qa_engineer, ux_designer], skills: [programming], grades: [8, 11], description: "Как устроена работа IT-команды, встреча с разработчиками."}
+    - {id: kontur-trial, title: "Профпроба «Один день в IT-команде»", format: trial, stage: try, professions: [software_developer, qa_engineer, ux_designer], skills: [programming, teamwork, design], grades: [8, 11], seats: 24, description: "Школьники проходят мини-спринт: придумывают фичу, рисуют макет, пишут код и тестируют его вместе с наставниками."}
+    - {id: kontur-sec-talk, title: "Лекция «Как компании защищают данные»", format: lecture, stage: discover, professions: [infosec_specialist, sysadmin], skills: [cybersecurity, networks], grades: [8, 11], online: true, description: "Специалисты по безопасности рассказывают о реальных атаках и о том, как устроена защита сервисов."}
+    - {id: kontur-school, title: "Школа программистов для старшеклассников", format: course, stage: deepen, professions: [software_developer, qa_engineer], skills: [programming, teamwork], grades: [9, 11], online: true, description: "Интенсив по программированию с командным проектом и обратной связью от разработчиков."}
+    - {id: kontur-intern, title: "Стажировка для студентов", format: internship, stage: employer, professions: [software_developer, qa_engineer, ux_designer, data_scientist], skills: [programming], grades: [11, 11], description: "Оплачиваемая стажировка в продуктовых командах для студентов старших курсов."}
+
+- id: naumen
+  name: Naumen
+  short_name: Naumen
+  kind: enterprise
+  municipality: ekb
+  description: Разработчик программного обеспечения и решений на основе ИИ.
+  hires: [software_developer, qa_engineer, data_scientist, sysadmin]
+  opportunities:
+    - {id: naumen-ai-talk, title: "Лекция «ИИ в реальных продуктах»", format: lecture, stage: discover, professions: [data_scientist, software_developer], skills: [ai_ml], grades: [8, 11], online: true, description: "Как компании применяют машинное обучение — разбор живых примеров."}
+
+- id: baes
+  name: Белоярская атомная электростанция
+  short_name: Белоярская АЭС
+  kind: enterprise
+  municipality: zarechny
+  is_partner: true
+  description: Единственная в мире АЭС с промышленными реакторами на быстрых нейтронах.
+  hires: [npp_engineer, electrician, lab_chemist]
+  opportunities:
+    - {id: baes-info, title: "Экскурсия в информационный центр Белоярской АЭС", format: excursion, stage: discover, professions: [npp_engineer, electrician], skills: [energy, physics], grades: [7, 11], description: "Интерактивная экспозиция об атомной энергетике и быстрых реакторах."}
+    - {id: baes-target, title: "Целевое обучение Росатома", format: target_training, stage: employer, professions: [npp_engineer, electrician], skills: [], grades: [9, 11], description: "Целевое обучение в колледже или вузе с трудоустройством на станции."}
+
+- id: svzd
+  name: Свердловская железная дорога — филиал ОАО «РЖД»
+  short_name: СвЖД
+  kind: enterprise
+  municipality: ekb
+  description: Одна из самых грузонапряжённых железных дорог страны.
+  hires: [railway_engineer, train_driver, electrician, logistician]
+  opportunities:
+    - {id: svzd-museum, title: "Экскурсия в музей Свердловской железной дороги", format: excursion, stage: discover, professions: [railway_engineer, train_driver, logistician], skills: [logistics], grades: [5, 11], description: "История и современная техника железной дороги, кабина локомотива."}
+    - {id: svzd-target, title: "Целевое обучение РЖД", format: target_training, stage: employer, professions: [railway_engineer, train_driver], skills: [], grades: [9, 11], description: "Обучение в транспортном колледже или вузе по договору с РЖД."}
+
+- id: ural-airlines
+  name: Авиакомпания «Уральские авиалинии»
+  short_name: Уральские авиалинии
+  kind: enterprise
+  municipality: ekb
+  description: Одна из крупнейших авиакомпаний России с базой в Екатеринбурге.
+  hires: [pilot, aircraft_technician, logistician]
+  opportunities:
+    - {id: ua-excursion, title: "Экскурсия в авиационный учебный центр", format: excursion, stage: discover, professions: [pilot, aircraft_technician], skills: [aviation], grades: [8, 11], description: "Тренажёры пилотов и бортпроводников, ангар технического обслуживания."}
+    - {id: ua-sim-trial, title: "Профпроба на тренажёре пилота", format: trial, stage: try, professions: [pilot], skills: [aviation, attention_detail], grades: [9, 11], seats: 8, description: "Взлёт и посадка на процедурном тренажёре кабины под руководством инструктора."}
+    - {id: ua-target, title: "Целевая подготовка пилотов", format: target_training, stage: employer, professions: [pilot], skills: [], grades: [11, 11], description: "Программа целевого обучения пилотов в лётном учебном заведении с трудоустройством в авиакомпанию."}
+
+- id: okb1
+  name: Свердловская областная клиническая больница № 1
+  short_name: ОКБ № 1
+  kind: enterprise
+  municipality: ekb
+  description: Главная многопрофильная больница региона.
+  hires: [doctor, nurse, pharmacist, lab_chemist, psychologist]
+  opportunities:
+    - {id: okb1-shadow, title: "«День в больнице» для медицинских классов", format: excursion, stage: discover, professions: [doctor, nurse], skills: [care, biology], grades: [9, 11], description: "Знакомство с работой отделений и встречи с врачами разных специальностей."}
+
+- id: sber-ural
+  name: Уральский банк ПАО Сбербанк
+  short_name: Сбер, Уральский банк
+  kind: enterprise
+  municipality: ekb
+  description: Крупнейший банк, технологическая экосистема.
+  hires: [economist, data_scientist, software_developer, hr_manager, lawyer]
+  opportunities:
+    - {id: sber-fin-lit, title: "Лекция «Как работает банк изнутри»", format: lecture, stage: discover, professions: [economist, data_scientist], skills: [economics], grades: [8, 11], online: true, description: "Профессии банка — от аналитика данных до финансового консультанта."}
+
+- id: atomstroy
+  name: Группа компаний «Атомстройкомплекс»
+  short_name: Атомстройкомплекс
+  kind: enterprise
+  municipality: ekb
+  description: Девелопер и строительная компания полного цикла.
+  hires: [civil_engineer, architect]
+  opportunities:
+    - {id: atomstroy-site, title: "Экскурсия на строящийся жилой квартал", format: excursion, stage: discover, professions: [civil_engineer, architect], skills: [construction], grades: [8, 11], description: "Стройплощадка глазами инженера — от фундамента до фасада."}
+
+- id: uralasbest
+  name: ПАО «Ураласбест»
+  short_name: Ураласбест
+  kind: enterprise
+  municipality: asbest
+  description: Горнодобывающее предприятие с одним из крупнейших карьеров в мире.
+  hires: [mining_engineer, geologist, electrician]
+  opportunities:
+    - {id: uralasbest-quarry, title: "Экскурсия на смотровую площадку карьера", format: excursion, stage: discover, professions: [mining_engineer, geologist], skills: [geology], grades: [7, 11], description: "Масштаб открытой добычи и рассказ о профессиях горняков."}
+
+- id: tmk-stz
+  name: Синарский трубный завод (ТМК)
+  short_name: СинТЗ
+  kind: enterprise
+  municipality: kamensk
+  description: Производство стальных труб для нефтегазовой отрасли.
+  hires: [metallurgist, welder, cnc_operator, lab_chemist]
+  opportunities:
+    - {id: sintz-excursion, title: "Экскурсия на Синарский трубный завод", format: excursion, stage: discover, professions: [metallurgist, cnc_operator], skills: [metal_tech], grades: [8, 11], description: "Как делают трубы — от заготовки до контроля качества."}
+
+- id: tmk-pntz
+  name: Первоуральский новотрубный завод
+  short_name: ПНТЗ
+  kind: enterprise
+  municipality: pervouralsk
+  description: Один из крупнейших трубных заводов России.
+  hires: [metallurgist, steelworker, production_technologist]
+  opportunities:
+    - {id: pntz-excursion, title: "Экскурсия в цех «Железный озон 32»", format: excursion, stage: discover, professions: [steelworker, metallurgist], skills: [metal_tech], grades: [8, 11], description: "Один из самых современных трубных цехов страны."}
+
+- id: tmk-stz-sev
+  name: Северский трубный завод (ТМК)
+  short_name: СТЗ
+  kind: enterprise
+  municipality: polevskoy
+  description: Трубный завод с современным электросталеплавильным производством.
+  hires: [metallurgist, steelworker]
+  opportunities:
+    - {id: stz-excursion, title: "Экскурсия на Северский трубный завод", format: excursion, stage: discover, professions: [steelworker, metallurgist], skills: [metal_tech], grades: [8, 11], description: "Электросталеплавильный комплекс и профессии металлургов."}
+
+- id: minprirody
+  name: Министерство природных ресурсов и экологии Свердловской области
+  short_name: Минприроды СО
+  kind: enterprise
+  municipality: ekb
+  description: Охрана природы, лесное хозяйство и экологический контроль региона.
+  hires: [ecologist, forester, geologist]
+  opportunities:
+    - {id: minpriroda-forest, title: "Акция «Сохраним лес» с лесничими", format: excursion, stage: discover, professions: [forester, ecologist], skills: [ecology], grades: [6, 11], description: "Посадка деревьев и рассказ о работе лесничества."}
+
+- id: edu-ekb
+  name: Департамент образования Администрации города Екатеринбурга
+  short_name: Департамент образования
+  kind: enterprise
+  municipality: ekb
+  description: Управляет школами и детскими садами Екатеринбурга.
+  hires: [teacher, psychologist]
+  opportunities:
+    - {id: edu-assistant, title: "Педагогическая практика «Помощник учителя»", format: internship, stage: employer, professions: [teacher, psychologist], skills: [teaching, communication], grades: [10, 11], description: "Помощь учителю начальных классов в школе в течение четверти."}
+
+- id: otv
+  name: Областное телевидение
+  short_name: ОТВ
+  kind: enterprise
+  municipality: ekb
+  description: Региональный телеканал и медиахолдинг.
+  hires: [journalist]
+  opportunities:
+    - {id: otv-studio, title: "Экскурсия в телестудию ОТВ", format: excursion, stage: discover, professions: [journalist], skills: [writing], grades: [7, 11], description: "Как делается выпуск новостей — студия, аппаратная, монтаж."}
+
+- id: arbitr-so
+  name: Арбитражный суд Свердловской области
+  short_name: Арбитражный суд СО
+  kind: enterprise
+  municipality: ekb
+  description: Рассматривает экономические споры организаций региона.
+  hires: [lawyer]
+  opportunities:
+    - {id: arbitr-visit, title: "Посещение открытого судебного заседания", format: excursion, stage: discover, professions: [lawyer], skills: [law], grades: [9, 11], description: "Как проходит заседание и чем занимаются юристы в суде."}
+
+- id: eniivi
+  name: Екатеринбургский научно-исследовательский институт вирусных инфекций Роспотребнадзора
+  short_name: ЕНИИВИ
+  kind: enterprise
+  municipality: ekb
+  description: Научный институт — вирусология, биотехнологии и лабораторная диагностика.
+  hires: [biotechnologist, lab_chemist]
+  opportunities:
+    - {id: eniivi-lab-tour, title: "Экскурсия в научные лаборатории института", format: excursion, stage: discover, professions: [biotechnologist, doctor], skills: [biology, research], grades: [9, 11], description: "Как учёные изучают вирусы и создают тест-системы — знакомство с лабораториями и молодыми исследователями."}

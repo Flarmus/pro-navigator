@@ -33,5 +33,10 @@ class User(TimestampMixin, Base):
         ForeignKey("users.id", ondelete="SET NULL")
     )
 
+    # Поле партнёра: организация, от имени которой он публикует данные
+    organization_id: Mapped[str | None] = mapped_column(
+        ForeignKey("organizations.id", ondelete="SET NULL")
+    )
+
     counselor: Mapped["User | None"] = relationship(remote_side=[id], back_populates="students")
     students: Mapped[list["User"]] = relationship(back_populates="counselor")
