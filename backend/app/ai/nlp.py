@@ -12,12 +12,15 @@ from app.ai.embeddings import Embedder, cosine
 
 _SPLIT = re.compile(r"[.!?;,\n]+|\s+(?:но|однако|зато|а)\s+", re.IGNORECASE)
 _NEGATIVE = re.compile(
-    r"\b(не\s+(?:люблю|нравит\w*|хочу|интерес\w*|выношу|переношу|могу|умею|понимаю)"
-    r"|терпеть\s+не\s+могу|ненавижу|скучн\w*|боюсь|страшн\w*|противн\w*|раздража\w*|не\s+моё|не\s+мое)\b",
+    r"\b(не\s+(?:люблю|нравит\w*|понравил\w*|хочу|интерес\w*|выношу|переношу|могу|умею|понимаю"
+    r"|получил\w*|получа\w*|зашло|для\s+меня)"
+    r"|терпеть\s+не\s+могу|ненавижу|скучн\w*|боюсь|страшн\w*|противн\w*|раздража\w*|не\s+моё|не\s+мое"
+    r"|устал\w*|утомительн\w*|тяжел\w*|разочаров\w*)\b",
     re.IGNORECASE,
 )
 _POSITIVE = re.compile(
-    r"\b(люблю|нравит\w*|интерес\w*|увлека\w*|хочу|мечтаю|обожаю|занимаюсь|получается|умею)\b",
+    r"\b(люблю|нравит\w*|понравил\w*|интерес\w*|увлека\w*|хочу|мечтаю|обожаю|занимаюсь|получа\w*"
+    r"|получил\w*|умею|круто|здорово|классн\w*|захватыва\w*|вдохнов\w*)\b",
     re.IGNORECASE,
 )
 
@@ -51,6 +54,14 @@ def split_phrases(text: str) -> list[Phrase]:
             polarity = 0
         phrases.append(Phrase(chunk, polarity))
     return phrases
+
+
+def sentiment(text: str) -> float:
+    """Тональность отзыва от −1 до 1: баланс фраз «понравилось» и «не понравилось»."""
+    phrases = [p for p in split_phrases(text) if p.polarity]
+    if not phrases:
+        return 0.0
+    return sum(p.polarity for p in phrases) / len(phrases)
 
 
 def extract_signals(

@@ -7,16 +7,19 @@ import {
   GraduationCap,
   Loader2,
   MapPin,
+  MessageSquareHeart,
   Sparkles,
   Undo2,
   UserRound,
   X,
 } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
 import { api } from '../../lib/api'
 import type { Route, RouteStep, Stage, StepStatus } from '../../lib/types'
 import { STAGE_HINT, STAGE_LABEL } from '../../lib/types'
+import FeedbackSheet from './FeedbackSheet'
 
 const STAGES: Stage[] = ['discover', 'try', 'deepen', 'choose', 'employer']
 
@@ -31,7 +34,18 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
 }
 
-function StepCard({ step, onStatus, pending }: { step: RouteStep; onStatus: (s: StepStatus) => void; pending: boolean }) {
+function StepCard({
+  step,
+  onStatus,
+  onFeedback,
+  pending,
+}: {
+  step: RouteStep
+  onStatus: (s: StepStatus) => void
+  onFeedback: () => void
+  pending: boolean
+}) {
+  const wantsFeedback = step.kind === 'opportunity' || step.kind === 'custom'
   const Icon = KIND_ICON[step.kind]
   const opp = step.opportunity
   const org = step.organization
@@ -101,10 +115,10 @@ function StepCard({ step, onStatus, pending }: { step: RouteStep; onStatus: (s: 
             <button
               type="button"
               disabled={pending}
-              onClick={() => onStatus('done')}
+              onClick={() => (wantsFeedback ? onFeedback() : onStatus('done'))}
               className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-700 text-sm font-medium text-white disabled:opacity-50"
             >
-              <Check className="size-4" aria-hidden /> Сделано
+              <Check className="size-4" aria-hidden /> {wantsFeedback ? 'Был(а), оставить отзыв' : 'Сделано'}
             </button>
             <button
               type="button"
@@ -115,6 +129,13 @@ function StepCard({ step, onStatus, pending }: { step: RouteStep; onStatus: (s: 
               <X className="size-4" aria-hidden /> Пропустить
             </button>
           </>
+        ) : step.feedback ? (
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            <MessageSquareHeart className="size-4" aria-hidden />
+            <span>интерес {step.feedback.interest}/5</span>
+            <span>получалось {step.feedback.competence}/5</span>
+            <span>вижу себя {step.feedback.future}/5</span>
+          </p>
         ) : (
           <button
             type="button"
@@ -134,6 +155,7 @@ export default function Routes() {
   const queryClient = useQueryClient()
   const [params, setParams] = useSearchParams()
   const routes = useQuery({ queryKey: ['routes'], queryFn: () => api<Route[]>('/routes/me') })
+  const [feedbackFor, setFeedbackFor] = useState<RouteStep | null>(null)
 
   const setStatus = useMutation({
     mutationFn: ({ id, status }: { id: string; status: StepStatus }) =>
@@ -226,6 +248,7 @@ export default function Routes() {
                       step={step}
                       pending={setStatus.isPending && setStatus.variables?.id === step.id}
                       onStatus={(status) => setStatus.mutate({ id: step.id, status })}
+                      onFeedback={() => setFeedbackFor(step)}
                     />
                   ))}
                 </ul>
@@ -238,6 +261,7 @@ export default function Routes() {
           )
         })}
       </ol>
+      {feedbackFor && <FeedbackSheet step={feedbackFor} onClose={() => setFeedbackFor(null)} />}
     </div>
   )
 }

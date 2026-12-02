@@ -8,7 +8,14 @@ from app.diagnostics.explain import explain
 from app.diagnostics.hypotheses import StudentProfile, build_hypotheses
 from app.diagnostics.questionnaire import score_answers
 from app.models.graph import Municipality, Skill
-from app.models.journey import Diagnostic, DiagnosticSource, Hypothesis
+from app.models.journey import (
+    Diagnostic,
+    DiagnosticSource,
+    EventKind,
+    Hypothesis,
+    HypothesisEvent,
+    HypothesisStatus,
+)
 from app.models.user import User
 from app.planning.route import StudentContext, build_route
 from app.schemas.diagnostics import DiagnosticIn
@@ -77,6 +84,16 @@ def create_diagnostic(db: Session, student: User, body: DiagnosticIn) -> Diagnos
             confidence=d.confidence,
             explanation=text,
             explanation_source=src,
+        )
+        hyp.events.append(
+            HypothesisEvent(
+                kind=EventKind.CREATED,
+                confidence_before=d.confidence,
+                confidence_after=d.confidence,
+                status_before=HypothesisStatus.TESTING,
+                status_after=HypothesisStatus.TESTING,
+                reason=f"Гипотеза сформирована по диагностике, место в списке: {d.rank}",
+            )
         )
         db.add(hyp)
         db.flush()

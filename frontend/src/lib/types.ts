@@ -186,6 +186,7 @@ export interface RouteStep {
   opportunity: OpportunityCard | null
   program: ProgramCard | null
   organization: OrganizationCard | null
+  feedback: Feedback | null
 }
 
 export interface Route {
@@ -223,3 +224,46 @@ export interface AssistantAnswer {
   origin: string
   sources: AssistantSource[]
 }
+
+// ---------- обратная связь ----------
+
+export interface FeedbackScales {
+  interest: number
+  competence: number
+  environment: number
+  future: number
+}
+
+export interface Feedback extends FeedbackScales {
+  id: string
+  comment: string | null
+  sentiment: number
+  evidence: number
+  signals: Signal[]
+  created_at: string
+}
+
+export interface HypothesisChange {
+  id: string
+  hypothesis_id: string
+  kind: 'created' | 'feedback' | 'spillover' | 'counselor'
+  confidence_before: number
+  confidence_after: number
+  status_before: HypothesisStatus
+  status_after: HypothesisStatus
+  reason: string
+  created_at: string
+  profession?: string
+}
+
+export interface FeedbackResult {
+  feedback: Feedback
+  changes: HypothesisChange[]
+}
+
+export const SCALE_QUESTIONS: { key: keyof FeedbackScales; question: string; low: string; high: string }[] = [
+  { key: 'interest', question: 'Насколько было интересно?', low: 'скучно', high: 'очень интересно' },
+  { key: 'competence', question: 'Получалось ли у тебя?', low: 'совсем нет', high: 'легко' },
+  { key: 'environment', question: 'Понравились люди и обстановка?', low: 'нет', high: 'очень' },
+  { key: 'future', question: 'Представляешь себя в этой профессии?', low: 'точно нет', high: 'да' },
+]

@@ -1,4 +1,4 @@
-"""Путь школьника: диагностика → гипотезы → маршруты (далее — обратная связь)."""
+"""Путь школьника: диагностика → гипотезы → маршруты → обратная связь и пересчёт."""
 
 import enum
 import uuid
@@ -100,6 +100,11 @@ class Hypothesis(TimestampMixin, Base):
     steps: Mapped[list["RouteStep"]] = relationship(
         back_populates="hypothesis", order_by="RouteStep.position", cascade="all, delete-orphan"
     )
+    events: Mapped[list["HypothesisEvent"]] = relationship(
+        back_populates="hypothesis",
+        order_by="HypothesisEvent.created_at",
+        cascade="all, delete-orphan",
+    )
 
 
 class RouteStep(TimestampMixin, Base):
@@ -139,6 +144,75 @@ class RouteStep(TimestampMixin, Base):
     )
 
     hypothesis: Mapped[Hypothesis] = relationship(back_populates="steps")
+    feedback: Mapped["Feedback | None"] = relationship(back_populates="step", uselist=False)
     opportunity: Mapped[Opportunity | None] = relationship()
     program: Mapped[EducationProgram | None] = relationship()
     organization: Mapped[Organization | None] = relationship()
+
+
+class Feedback(Base):
+    """Отзыв школьника после шага маршрута (профпробы, экскурсии, кружка)."""
+
+    __tablename__ = "feedback"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    step_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("route_steps.id", ondelete="CASCADE"), unique=True
+    )
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    # Шкалы 1..5
+    interest: Mapped[int] = mapped_column(SmallInteger)  # было интересно
+    competence: Mapped[int] = mapped_column(SmallInteger)  # получалось
+    environment: Mapped[int] = mapped_column(SmallInteger)  # понравились люди и обстановка
+    future: Mapped[int] = mapped_column(SmallInteger)  # представляю себя в этой профессии
+    comment: Mapped[str | None] = mapped_column(Text)
+    sentiment: Mapped[float] = mapped_column(Float, default=0.0)
+    signals: Mapped[list[dict[str, object]]] = mapped_column(JSONB, default=list)
+    evidence: Mapped[float] = mapped_column(Float)  # итоговая сила свидетельства −1..1
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    step: Mapped[RouteStep] = relationship(back_populates="feedback")
+
+
+class EventKind(enum.StrEnum):
+    CREATED = "created"
+    FEEDBACK = "feedback"  # пересчёт после отзыва на эту гипотезу
+    SPILLOVER = "spillover"  # пересчёт после отзыва на другую гипотезу (общие навыки)
+    COUNSELOR = "counselor"  # правка профориентолога
+
+
+class HypothesisEvent(Base):
+    """Журнал изменений гипотезы: уверенность и статус до и после, с причиной."""
+
+    __tablename__ = "hypothesis_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    hypothesis_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("hypotheses.id", ondelete="CASCADE"), index=True
+    )
+    kind: Mapped[EventKind] = mapped_column(_enum(EventKind, "event_kind"))
+    actor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    confidence_before: Mapped[float] = mapped_column(Float)
+    confidence_after: Mapped[float] = mapped_column(Float)
+    status_before: Mapped[HypothesisStatus] = mapped_column(
+        ENUM(
+            HypothesisStatus,
+            name="hypothesis_status",
+            create_type=False,
+            values_callable=lambda e: [m.value for m in e],
+        )
+    )
+    status_after: Mapped[HypothesisStatus] = mapped_column(
+        ENUM(
+            HypothesisStatus,
+            name="hypothesis_status",
+            create_type=False,
+            values_callable=lambda e: [m.value for m in e],
+        )
+    )
+    reason: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    hypothesis: Mapped[Hypothesis] = relationship(back_populates="events")

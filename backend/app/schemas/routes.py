@@ -1,10 +1,12 @@
 import uuid
-from datetime import date
+from datetime import date, datetime
+from typing import Annotated
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.models.graph import OpportunityFormat, OrgKind, ProgramLevel, Stage
-from app.models.journey import HypothesisStatus, StepKind, StepOrigin, StepStatus
+from app.models.journey import EventKind, HypothesisStatus, StepKind, StepOrigin, StepStatus
+from app.schemas.diagnostics import SignalOut
 from app.schemas.graph import ORM, MunicipalityOut, ProfessionBrief
 
 
@@ -42,6 +44,19 @@ class ProgramCard(ORM):
     after_grade: int
 
 
+class FeedbackOut(ORM):
+    id: uuid.UUID
+    interest: int
+    competence: int
+    environment: int
+    future: int
+    comment: str | None
+    sentiment: float
+    evidence: float
+    signals: list[SignalOut]
+    created_at: datetime
+
+
 class RouteStepOut(ORM):
     id: uuid.UUID
     stage: Stage
@@ -54,6 +69,7 @@ class RouteStepOut(ORM):
     opportunity: OpportunityCard | None
     program: ProgramCard | None
     organization: OrganizationCard | None
+    feedback: FeedbackOut | None
 
 
 class HypothesisBrief(ORM):
@@ -71,3 +87,35 @@ class RouteOut(ORM):
 
 class StepStatusIn(BaseModel):
     status: StepStatus
+
+
+Scale = Annotated[int, Field(ge=1, le=5)]
+
+
+class FeedbackIn(BaseModel):
+    interest: Scale
+    competence: Scale
+    environment: Scale
+    future: Scale
+    comment: str | None = Field(default=None, max_length=1000)
+
+
+class EventOut(ORM):
+    id: uuid.UUID
+    hypothesis_id: uuid.UUID
+    kind: EventKind
+    confidence_before: float
+    confidence_after: float
+    status_before: HypothesisStatus
+    status_after: HypothesisStatus
+    reason: str
+    created_at: datetime
+
+
+class ChangeOut(EventOut):
+    profession: str
+
+
+class FeedbackResult(BaseModel):
+    feedback: FeedbackOut
+    changes: list[ChangeOut]
