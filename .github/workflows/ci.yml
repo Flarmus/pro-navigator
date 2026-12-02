@@ -48,6 +48,52 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: navigator
+          POSTGRES_PASSWORD: navigator
+          POSTGRES_DB: navigator
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U navigator" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://navigator:navigator@localhost:5432/navigator
+      EMBEDDINGS_BACKEND: hashing
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: База и демо-данные
+        working-directory: backend
+        run: |
+          uv sync --frozen --python 3.12
+          uv run alembic upgrade head
+          uv run python -m app.seed
+      - name: Оценка качества ИИ
+        working-directory: backend
+        run: uv run python -m app.eval eval-report.md && cat eval-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Playwright
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+
   docker:
     runs-on: ubuntu-latest
     needs: [backend, frontend]

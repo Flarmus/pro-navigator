@@ -27,3 +27,6 @@ lint:
 
 eval:          ## Оценка качества ИИ на размеченных портретах → docs/eval.md
 	cd backend && uv run python -m app.eval ../docs/eval.md
+
+e2e:           ## Сквозные сценарии по ролям в мобильном Chromium (Playwright)
+	cd frontend && npx playwright test
