@@ -1,0 +1,56 @@
+# Деплой
+
+Сервис целиком собирается в Docker и поднимается одной командой на любом VPS
+(достаточно 2 ГБ памяти: модель эмбеддингов занимает около 500 МБ).
+
+## Что нужно
+
+- сервер с Docker и Docker Compose v2.24+;
+- домен, A-запись которого указывает на сервер (для HTTPS);
+- по желанию — ключ OpenRouter для объяснений и ответов LLM (бесплатные модели).
+
+## Шаги
+
+```bash
+git clone https://github.com/Flarmus/pro-navigator.git && cd pro-navigator
+cat > .env <<ENV
+DOMAIN=navigator.example.ru
+POSTGRES_PASSWORD=$(openssl rand -hex 16)
+JWT_SECRET=$(openssl rand -hex 32)
+OPENROUTER_API_KEY=
+DEMO_LOGIN_ENABLED=true
+ENV
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
+При старте API применяет миграции, загружает граф возможностей и демо-данные
+(повторный запуск ничего не дублирует). Caddy сам получает сертификат Let's Encrypt.
+
+## Настройки
+
+| Переменная | Зачем |
+|---|---|
+| `JWT_SECRET` | подпись токенов; при `ENVIRONMENT=production` сервис не стартует со значением из репозитория |
+| `DEMO_LOGIN_ENABLED` | кнопки демо-входа по ролям; для показа на защите оставить `true`, для реальных пользователей — `false` |
+| `OPENROUTER_API_KEY` | без ключа объяснения и ответы ассистента собираются по шаблону из тех же источников |
+| `EMBEDDINGS_BACKEND` | `auto` (модель fastembed, при недоступности — хеширующий эмбеддер), `fastembed` или `hashing` |
+
+Модель эмбеддингов скачивается при первом запуске и хранится в томе `models`.
+
+## Проверка после деплоя
+
+```bash
+curl https://$DOMAIN/api/health   # {"status":"ok","database":"ok","llm":"online|offline"}
+```
+
+## Обновление
+
+```bash
+git pull && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
+## Резервная копия базы
+
+```bash
+docker compose exec db pg_dump -U navigator navigator | gzip > backup-$(date +%F).sql.gz
+```

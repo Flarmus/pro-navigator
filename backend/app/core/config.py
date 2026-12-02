@@ -2,7 +2,10 @@
 
 from functools import lru_cache
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEV_SECRET = "dev-secret-change-me-in-production-0123456789"
 
 
 class Settings(BaseSettings):
@@ -13,7 +16,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://navigator:navigator@localhost:5432/navigator"
 
-    jwt_secret: str = "dev-secret-change-me-in-production-0123456789"
+    jwt_secret: str = DEV_SECRET
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60 * 24 * 7
 
@@ -34,6 +37,15 @@ class Settings(BaseSettings):
         "qwen/qwen-2.5-72b-instruct:free",
     ]
     llm_timeout_seconds: float = 25.0
+
+    @model_validator(mode="after")
+    def _production_secret(self) -> "Settings":
+        """В продакшене нельзя запускаться с открытым секретом из репозитория."""
+        if self.environment == "production" and (
+            self.jwt_secret == DEV_SECRET or len(self.jwt_secret) < 32
+        ):
+            raise ValueError("Задайте JWT_SECRET длиной от 32 символов для ENVIRONMENT=production")
+        return self
 
 
 @lru_cache

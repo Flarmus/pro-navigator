@@ -13,7 +13,7 @@ web:           ## Фронтенд локально
 	cd frontend && npm run dev
 
 seed:
-	cd backend && uv run python -m app.seed
+	cd backend && uv run python -m app.seed --reset
 
 migrate:
 	cd backend && uv run alembic upgrade head
