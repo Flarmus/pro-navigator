@@ -5,6 +5,8 @@ from app.ai.index import index_graph
 from app.db.session import SessionLocal
 from app.graph.loader import load_graph
 from app.graph.quality import check_graph
+from app.models.user import Role
+from app.seed.journeys import seed_demo_students
 from app.seed.users import seed_users
 
 
@@ -14,7 +16,9 @@ def main() -> None:
         embedder = get_embedder()
         indexed = index_graph(db, embedder)
         print(f"Эмбеддинги ({embedder.name}): {indexed} узлов")
-        seed_users(db)
+        users = seed_users(db)
+        demo = seed_demo_students(db, users[Role.COUNSELOR])
+        print(f"Демо-подопечных создано: {demo}")
         db.commit()
         report = check_graph(db)
     print(f"Граф загружен: {report.counts}")

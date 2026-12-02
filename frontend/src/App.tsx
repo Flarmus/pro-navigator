@@ -7,6 +7,8 @@ import { useAuth } from './lib/auth'
 import GraphQuality from './pages/admin/GraphQuality'
 import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
+import StudentDetail from './pages/counselor/StudentDetail'
+import Students from './pages/counselor/Students'
 import Placeholder from './pages/Placeholder'
 import Assistant from './pages/student/Assistant'
 import Hypotheses from './pages/student/Hypotheses'
@@ -29,7 +31,7 @@ function RoleHome() {
     case 'student':
       return <Hypotheses />
     case 'counselor':
-      return <Placeholder title="Мои подопечные" stage="5" />
+      return <Students />
     case 'partner':
       return <Placeholder title="Возможности организации" stage="6" />
     default:
@@ -54,6 +56,7 @@ export default function App() {
         <Route path="routes" element={<StudentRoutes />} />
         <Route path="assistant" element={<Assistant />} />
         <Route path="graph" element={<GraphExplorer />} />
+        <Route path="students/:id" element={<StudentDetail />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

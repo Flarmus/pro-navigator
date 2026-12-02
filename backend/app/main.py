@@ -1,7 +1,7 @@
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import assistant, auth, diagnostics, graph, health, routes
+from app.api.routes import assistant, auth, counselor, diagnostics, graph, health, routes
 from app.core.config import get_settings
 
 
@@ -32,6 +32,7 @@ def create_app() -> FastAPI:
     api.include_router(diagnostics.router)
     api.include_router(routes.router)
     api.include_router(assistant.router)
+    api.include_router(counselor.router)
     app.include_router(api)
     return app
 

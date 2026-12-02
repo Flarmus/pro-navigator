@@ -15,6 +15,7 @@ from app.models.graph import (
     Stage,
 )
 from app.models.journey import (
+    Comment,
     Diagnostic,
     DiagnosticSource,
     EventKind,
@@ -22,6 +23,8 @@ from app.models.journey import (
     Hypothesis,
     HypothesisEvent,
     HypothesisStatus,
+    RouteChange,
+    RouteChangeAction,
     RouteStep,
     StepKind,
     StepOrigin,
@@ -30,6 +33,7 @@ from app.models.journey import (
 from app.models.user import Role, User
 
 __all__ = [
+    "Comment",
     "Diagnostic",
     "DiagnosticSource",
     "EducationProgram",
@@ -48,6 +52,8 @@ __all__ = [
     "ProgramLevel",
     "PublicationStatus",
     "Role",
+    "RouteChange",
+    "RouteChangeAction",
     "RouteStep",
     "Skill",
     "Stage",

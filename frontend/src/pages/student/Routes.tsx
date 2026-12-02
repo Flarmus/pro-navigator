@@ -227,6 +227,19 @@ export default function Routes() {
         </div>
       </div>
 
+      {current.comments.length > 0 && (
+        <section aria-label="Комментарии профориентолога" className="space-y-2">
+          {current.comments.map((c) => (
+            <div key={c.id} className="rounded-2xl bg-indigo-50 p-4 text-sm dark:bg-indigo-950">
+              <p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                <UserRound className="size-3.5" aria-hidden /> {c.author ?? 'Профориентолог'}
+              </p>
+              {c.text}
+            </div>
+          ))}
+        </section>
+      )}
+
       <ol className="space-y-6">
         {STAGES.map((stage, i) => {
           const steps = current.steps.filter((s) => s.stage === stage)

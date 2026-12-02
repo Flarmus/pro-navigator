@@ -11,11 +11,20 @@ from app.api.deps import CurrentUser, DbSession, can_view, require_roles
 from app.diagnostics.service import latest_diagnostic, student_context
 from app.feedback.recalc import Scales, submit_feedback
 from app.models.graph import EducationProgram, Opportunity, Organization
-from app.models.journey import Diagnostic, Hypothesis, HypothesisEvent, RouteStep
+from app.models.journey import (
+    Comment,
+    Diagnostic,
+    Hypothesis,
+    HypothesisEvent,
+    RouteChange,
+    RouteChangeAction,
+    RouteStep,
+)
 from app.models.user import Role, User
 from app.planning.route import build_route
 from app.schemas.routes import (
     ChangeOut,
+    CommentOut,
     EventOut,
     FeedbackIn,
     FeedbackOut,
@@ -37,11 +46,22 @@ def route_options() -> list[LoaderOption]:
         steps.selectinload(RouteStep.program).selectinload(EducationProgram.organization),
         steps.selectinload(RouteStep.organization).selectinload(Organization.municipality),
         steps.selectinload(RouteStep.feedback),
+        selectinload(Hypothesis.comments).selectinload(Comment.author),
     ]
 
 
 def as_route(hyp: Hypothesis) -> RouteOut:
-    return RouteOut.model_validate({"hypothesis": hyp, "steps": hyp.steps})
+    comments = [
+        CommentOut(
+            id=c.id,
+            step_id=c.step_id,
+            author=c.author.full_name if c.author else None,
+            text=c.text,
+            created_at=c.created_at,
+        )
+        for c in hyp.comments
+    ]
+    return RouteOut.model_validate({"hypothesis": hyp, "steps": hyp.steps, "comments": comments})
 
 
 def accessible_hypothesis(db: Session, user: User, hypothesis_id: uuid.UUID) -> Hypothesis:
@@ -85,6 +105,13 @@ def rebuild_route(hypothesis_id: uuid.UUID, db: DbSession, user: CurrentUser) ->
     student = db.get(User, hyp.student_id)
     assert student is not None
     build_route(db, hyp, student_context(db, student))
+    hyp.route_changes.append(
+        RouteChange(
+            actor_id=user.id,
+            action=RouteChangeAction.REBUILD,
+            summary="Маршрут пересобран по актуальным данным графа",
+        )
+    )
     db.commit()
     return as_route(accessible_hypothesis(db, user, hypothesis_id))
 

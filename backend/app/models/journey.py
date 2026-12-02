@@ -16,6 +16,7 @@ from app.models.graph import (
     Profession,
     Stage,
 )
+from app.models.user import User
 
 
 class DiagnosticSource(enum.StrEnum):
@@ -104,6 +105,12 @@ class Hypothesis(TimestampMixin, Base):
         back_populates="hypothesis",
         order_by="HypothesisEvent.created_at",
         cascade="all, delete-orphan",
+    )
+    route_changes: Mapped[list["RouteChange"]] = relationship(
+        order_by="RouteChange.created_at", cascade="all, delete-orphan"
+    )
+    comments: Mapped[list["Comment"]] = relationship(
+        order_by="Comment.created_at", cascade="all, delete-orphan"
     )
 
 
@@ -216,3 +223,49 @@ class HypothesisEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     hypothesis: Mapped[Hypothesis] = relationship(back_populates="events")
+
+
+class RouteChangeAction(enum.StrEnum):
+    ADD = "add"
+    EDIT = "edit"
+    REMOVE = "remove"
+    MOVE = "move"
+    REBUILD = "rebuild"
+
+
+class RouteChange(Base):
+    """Журнал правок маршрута: кто, что и когда изменил."""
+
+    __tablename__ = "route_changes"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    hypothesis_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("hypotheses.id", ondelete="CASCADE"), index=True
+    )
+    actor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    action: Mapped[RouteChangeAction] = mapped_column(
+        _enum(RouteChangeAction, "route_change_action")
+    )
+    summary: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    actor: Mapped[User | None] = relationship()
+
+
+class Comment(Base):
+    """Комментарий профориентолога к гипотезе или шагу маршрута (видит школьник)."""
+
+    __tablename__ = "comments"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    hypothesis_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("hypotheses.id", ondelete="CASCADE"), index=True
+    )
+    step_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("route_steps.id", ondelete="CASCADE")
+    )
+    author_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    text: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    author: Mapped[User | None] = relationship()

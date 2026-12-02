@@ -80,9 +80,18 @@ class HypothesisBrief(ORM):
     profession: ProfessionBrief
 
 
+class CommentOut(BaseModel):
+    id: uuid.UUID
+    step_id: uuid.UUID | None
+    author: str | None
+    text: str
+    created_at: datetime
+
+
 class RouteOut(ORM):
     hypothesis: HypothesisBrief
     steps: list[RouteStepOut]
+    comments: list[CommentOut] = Field(default_factory=list)
 
 
 class StepStatusIn(BaseModel):

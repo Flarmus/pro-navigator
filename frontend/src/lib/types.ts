@@ -198,6 +198,15 @@ export interface Route {
     profession: ProfessionBrief
   }
   steps: RouteStep[]
+  comments: RouteComment[]
+}
+
+export interface RouteComment {
+  id: string
+  step_id: string | null
+  author: string | null
+  text: string
+  created_at: string
 }
 
 export const STAGE_HINT: Record<Stage, string> = {
@@ -267,3 +276,48 @@ export const SCALE_QUESTIONS: { key: keyof FeedbackScales; question: string; low
   { key: 'environment', question: 'Понравились люди и обстановка?', low: 'нет', high: 'очень' },
   { key: 'future', question: 'Представляешь себя в этой профессии?', low: 'точно нет', high: 'да' },
 ]
+
+// ---------- кабинет профориентолога ----------
+
+export interface StudentSummary {
+  id: string
+  full_name: string
+  grade: number | null
+  school: string | null
+  municipality: string | null
+  diagnostic_at: string | null
+  last_activity: string | null
+  hypotheses: { id: string; rank: number; profession: string; confidence: number; status: HypothesisStatus }[]
+  steps_done: number
+  steps_total: number
+  feedback_count: number
+  flags: string[]
+}
+
+export interface JournalEntry {
+  at: string
+  hypothesis_id: string
+  profession: string
+  kind: 'event' | 'route' | 'comment'
+  text: string
+  actor: string | null
+  event: HypothesisChange | null
+}
+
+export interface StudentDetail {
+  student: { id: string; full_name: string; grade: number | null; school: string | null; municipality: string | null }
+  diagnostic: Diagnostic | null
+  routes: Route[]
+  journal: JournalEntry[]
+}
+
+export interface OpportunityOption {
+  id: string
+  title: string
+  format: string
+  stage: Stage
+  online: boolean
+  municipality: MunicipalityRef
+  organization: { id: string; short_name: string }
+  starts_on: string | null
+}

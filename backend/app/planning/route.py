@@ -42,6 +42,7 @@ OPPORTUNITY_LIMIT = {
 PROGRAM_LIMIT = 2
 EMPLOYER_LIMIT = 2
 NEAR_KM = 60.0  # характерное расстояние, на котором выезд ещё реален для школьника
+EXAM_LABEL = {"creative": "творческое испытание"}  # вступительные вне ЕГЭ
 
 FORMAT_LABEL = {
     OpportunityFormat.EXCURSION: "Экскурсия",
@@ -220,7 +221,7 @@ def _program_steps(
         exams = (
             "после 9 класса"
             if p.after_grade == 9
-            else "ЕГЭ: " + ", ".join(subjects.get(e, e).lower() for e in p.exams)
+            else "ЕГЭ: " + ", ".join(subjects.get(e, EXAM_LABEL.get(e, e)).lower() for e in p.exams)
             if p.exams
             else "после 11 класса"
         )
