@@ -1,0 +1,43 @@
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.models.user import Role
+from app.seed.users import DEMO_PASSWORD, seed_users
+
+
+def _seed(db: Session) -> None:
+    seed_users(db)
+    db.commit()
+
+
+def test_health(client: TestClient) -> None:
+    resp = client.get("/api/health")
+    assert resp.status_code == 200
+    assert resp.json()["status"] == "ok"
+
+
+def test_demo_login_for_every_role(client: TestClient, db: Session) -> None:
+    _seed(db)
+    for role in Role:
+        token = client.post(f"/api/auth/demo/{role.value}").json()["access_token"]
+        me = client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+        assert me.status_code == 200
+        assert me.json()["role"] == role.value
+
+
+def test_password_login(client: TestClient, db: Session) -> None:
+    _seed(db)
+    ok = client.post(
+        "/api/auth/login", json={"email": "student@demo.navigator", "password": DEMO_PASSWORD}
+    )
+    assert ok.status_code == 200
+    bad = client.post(
+        "/api/auth/login", json={"email": "student@demo.navigator", "password": "wrong"}
+    )
+    assert bad.status_code == 401
+
+
+def test_me_requires_token(client: TestClient) -> None:
+    assert client.get("/api/auth/me").status_code == 401
+    bad = client.get("/api/auth/me", headers={"Authorization": "Bearer nonsense"})
+    assert bad.status_code == 401

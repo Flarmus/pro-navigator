@@ -1,0 +1,37 @@
+"""Настройки приложения, читаются из переменных окружения и файла .env."""
+
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_name: str = "Профессиональный навигатор"
+    environment: str = "development"
+
+    database_url: str = "postgresql+psycopg://navigator:navigator@localhost:5432/navigator"
+
+    jwt_secret: str = "dev-secret-change-me-in-production-0123456789"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 60 * 24 * 7
+
+    # Демо-входы по ролям без пароля: удобно для защиты, выключается в продакшене.
+    demo_login_enabled: bool = True
+
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    # LLM через OpenRouter. Пустой ключ = офлайн-режим с шаблонными объяснениями.
+    openrouter_api_key: str = ""
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_models: list[str] = [
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "deepseek/deepseek-chat-v3-0324:free",
+        "qwen/qwen-2.5-72b-instruct:free",
+    ]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

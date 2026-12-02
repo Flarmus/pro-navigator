@@ -1,0 +1,56 @@
+import { Loader2 } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+
+import AppShell from './components/AppShell'
+import { useAuth } from './lib/auth'
+import Landing from './pages/Landing'
+import Placeholder from './pages/Placeholder'
+
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth()
+  if (loading)
+    return (
+      <div className="flex min-h-dvh items-center justify-center">
+        <Loader2 className="size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+      </div>
+    )
+  return user ? children : <Navigate to="/" replace />
+}
+
+function RoleHome() {
+  const { user } = useAuth()
+  switch (user?.role) {
+    case 'student':
+      return <Placeholder title="Мои профессиональные гипотезы" stage="2" />
+    case 'counselor':
+      return <Placeholder title="Мои подопечные" stage="5" />
+    case 'partner':
+      return <Placeholder title="Возможности организации" stage="6" />
+    default:
+      return <Placeholder title="Качество графа возможностей" stage="1" />
+  }
+}
+
+export default function App() {
+  const { user } = useAuth()
+  return (
+    <Routes>
+      <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
+      <Route
+        path="/app"
+        element={
+          <RequireAuth>
+            <AppShell />
+          </RequireAuth>
+        }
+      >
+        <Route index element={<RoleHome />} />
+        <Route path="routes" element={<Placeholder title="Маршруты" stage="3" />} />
+        <Route path="assistant" element={<Placeholder title="Спроси про профессию" stage="3" />} />
+        <Route path="graph" element={<Placeholder title="Граф возможностей" stage="1" />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
