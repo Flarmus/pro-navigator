@@ -37,7 +37,7 @@ WEIGHTS: dict[str, float] = {
     "access": 0.08,
 }
 MIN_HYPOTHESES, MAX_HYPOTHESES = 3, 5
-MMR_LAMBDA = 0.85
+MMR_LAMBDA = 0.9
 
 RIASEC_LABELS = {
     0: "практическая работа с техникой и руками",
@@ -91,6 +91,17 @@ def centered_similarity(a: list[float], b: list[float]) -> float:
     if not any(ca) or not any(cb):
         return 0.5
     return (cosine(ca, cb) + 1) / 2
+
+
+def subject_match(strong: list[str], required: list[str]) -> float:
+    """Симметричное совпадение предметов (мера Дайса).
+
+    Только «покрытие» профессии предметами ученика завышает профессии с одним профильным
+    предметом: физики хватает и сварщику, и пилоту. Мера Дайса учитывает и то, сколько сильных
+    предметов ученика профессия задействует.
+    """
+    common = len(set(strong) & set(required))
+    return 2 * common / (len(set(strong)) + len(set(required)))
 
 
 def _vec(v: object) -> list[float] | None:
@@ -149,12 +160,8 @@ def score_professions(
             comps["riasec"] = centered_similarity(profile.riasec, p.riasec)
         if profile.klimov:
             comps["klimov"] = centered_similarity(profile.klimov, p.klimov)
-        subj_weights = {s: weights[p.id].get(s, 0.0) for s in p.subjects}
-        if profile.strong_subjects and subj_weights:
-            total = sum(subj_weights.values()) or 1.0
-            comps["subjects"] = (
-                sum(subj_weights.get(s, 0.0) for s in profile.strong_subjects) / total
-            )
+        if profile.strong_subjects and p.subjects:
+            comps["subjects"] = subject_match(profile.strong_subjects, p.subjects)
         related: list[Signal] = []
         if signals:
             raw = 0.0

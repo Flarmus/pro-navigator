@@ -1,0 +1,41 @@
+# Вопросы школьников к ассистенту и профессии, которые должны оказаться среди источников.
+- q: Кем работать, если нравится химия?
+  expected: [lab_chemist, pharmacist, metallurgist, biotechnologist]
+- q: Как стать программистом?
+  expected: [software_developer]
+- q: Где попробовать себя в медицине?
+  expected: [doctor, nurse]
+- q: Сколько зарабатывает сварщик?
+  expected: [welder]
+- q: Хочу работать с животными
+  expected: [veterinarian]
+- q: Чем занимается аналитик данных?
+  expected: [data_scientist]
+- q: Как попасть в авиацию и стать пилотом?
+  expected: [pilot, aircraft_technician]
+- q: Где учат на учителя?
+  expected: [teacher]
+- q: Что делает инженер на атомной станции?
+  expected: [npp_engineer]
+- q: Интересуюсь роботами, куда пойти?
+  expected: [mechatronics_engineer]
+- q: Хочу защищать компьютеры от хакеров
+  expected: [infosec_specialist]
+- q: Профессии, связанные с природой и лесом
+  expected: [forester, ecologist]
+- q: Как стать архитектором?
+  expected: [architect]
+- q: Кто проектирует интерфейсы приложений?
+  expected: [ux_designer]
+- q: Хочу водить поезда
+  expected: [train_driver]
+- q: Где работают юристы?
+  expected: [lawyer]
+- q: Как стать журналистом и вести блог профессионально?
+  expected: [journalist]
+- q: Кто добывает полезные ископаемые на Урале?
+  expected: [mining_engineer, geologist]
+- q: Хочу помогать людям справляться со стрессом
+  expected: [psychologist]
+- q: Кто работает на станках с ЧПУ?
+  expected: [cnc_operator]

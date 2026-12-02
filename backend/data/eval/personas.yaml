@@ -1,0 +1,165 @@
+# Синтетические портреты школьников для оценки гипотез и маршрутов.
+# answers: вопросы теста, на которые ответ «точно про меня» (2); остальные — «не про меня» (0),
+#          кроме перечисленных в partly (1).
+# relevant: профессии, которые эксперт счёл бы разумными гипотезами для такого ученика.
+# Разметка сделана автором прототипа по здравому смыслу; реальную разметку стоит получить
+# от профориентологов заказчика.
+- id: robotics
+  grade: 9
+  municipality: ekb
+  answers: [q1, q2, q5, q24]
+  partly: [q8, q6]
+  subjects: [math, physics, informatics]
+  text: Собираю роботов на Arduino, хожу на робототехнику и участвовал в соревнованиях
+  relevant: [mechatronics_engineer, electronics_engineer, design_engineer, software_developer, cnc_operator, production_technologist]
+- id: medic
+  grade: 10
+  municipality: ntagil
+  answers: [q7, q13, q16]
+  partly: [q6, q14]
+  subjects: [biology, chemistry]
+  text: Хочу лечить людей, интересуюсь анатомией, волонтёрю в больнице
+  relevant: [doctor, nurse, pharmacist, biotechnologist, psychologist, lab_chemist, veterinarian]
+- id: programmer
+  grade: 10
+  municipality: ekb
+  answers: [q8, q5, q23]
+  partly: [q22, q11]
+  subjects: [informatics, math]
+  text: Пишу на Python, делаю телеграм-ботов и решаю олимпиадные задачи по программированию
+  relevant: [software_developer, data_scientist, qa_engineer, infosec_specialist, sysadmin]
+- id: designer
+  grade: 9
+  municipality: ekb
+  answers: [q9, q11, q12]
+  partly: [q10, q24]
+  subjects: [art, literature]
+  text: Рисую иллюстрации на планшете и придумываю макеты сайтов
+  relevant: [ux_designer, architect, journalist]
+- id: nature
+  grade: 8
+  municipality: polevskoy
+  answers: [q3, q4, q7]
+  partly: [q6]
+  subjects: [biology, geography]
+  text: Люблю походы, наблюдаю за птицами и участвую в экологических акциях
+  relevant: [ecologist, forester, geologist, veterinarian, biotechnologist]
+- id: animals
+  grade: 9
+  municipality: ekb
+  answers: [q4, q7, q13]
+  partly: [q16]
+  subjects: [biology, chemistry]
+  text: Дома живут кошки и собака, по выходным помогаю в приюте для животных
+  relevant: [veterinarian, ecologist, biotechnologist, doctor, forester]
+- id: teacher
+  grade: 10
+  municipality: pervouralsk
+  answers: [q13, q14, q15]
+  partly: [q17, q10]
+  subjects: [russian, social, literature]
+  text: Занимаюсь с младшими школьниками и летом работаю вожатым в лагере
+  relevant: [teacher, psychologist, hr_manager, journalist]
+- id: business
+  grade: 10
+  municipality: ekb
+  answers: [q18, q20, q17]
+  partly: [q23, q19]
+  subjects: [math, social]
+  text: Перепродаю кроссовки, интересуюсь инвестициями и тем, как устроен бизнес
+  relevant: [economist, logistician, hr_manager, data_scientist, lawyer]
+- id: law
+  grade: 11
+  municipality: ekb
+  answers: [q19, q17, q21]
+  partly: [q15, q14]
+  subjects: [social, history, russian]
+  text: Участвую в дебатах и модели ООН, интересуюсь правами человека и законами
+  relevant: [lawyer, journalist, hr_manager, psychologist, teacher, economist]
+- id: media
+  grade: 9
+  municipality: kamensk
+  answers: [q10, q19, q11]
+  partly: [q15, q9]
+  subjects: [literature, russian]
+  text: Веду школьный паблик, снимаю видео и пишу репортажи о жизни школы
+  relevant: [journalist, ux_designer, teacher, hr_manager]
+- id: chemistry
+  grade: 10
+  municipality: vpyshma
+  answers: [q6, q5, q22]
+  partly: [q1, q7]
+  subjects: [chemistry, physics, math]
+  text: Люблю химические опыты, был на экскурсии на металлургическом заводе и мне понравилось
+  relevant: [metallurgist, lab_chemist, steelworker, biotechnologist, pharmacist, mining_engineer]
+- id: aviation
+  grade: 10
+  municipality: ekb
+  answers: [q1, q5, q24]
+  partly: [q3, q2]
+  subjects: [physics, math, english]
+  text: Мечтаю летать, собираю модели самолётов и играю в авиасимулятор
+  relevant: [pilot, aircraft_technician, design_engineer, mechatronics_engineer, electronics_engineer]
+- id: handson
+  grade: 8
+  municipality: kamensk
+  answers: [q2, q1]
+  partly: [q3, q24]
+  subjects: [physics]
+  text: Помогаю отцу в гараже чинить машину, люблю паять и что-нибудь варить из металла
+  relevant: [welder, cnc_operator, electrician, aircraft_technician, train_driver, steelworker, production_technologist, mechatronics_engineer]
+- id: railway
+  grade: 9
+  municipality: ekb
+  answers: [q1, q21]
+  partly: [q3, q5, q2]
+  subjects: [physics, math, geography]
+  text: Занимаюсь на детской железной дороге, интересуюсь поездами и устройством локомотивов
+  relevant: [train_driver, railway_engineer, logistician, electrician]
+- id: security
+  grade: 11
+  municipality: ekb
+  answers: [q8, q22, q5]
+  partly: [q21, q23]
+  subjects: [informatics, math]
+  text: Решаю CTF, интересуюсь кибербезопасностью, сетями и взломом шифров
+  relevant: [infosec_specialist, sysadmin, software_developer, qa_engineer, data_scientist]
+- id: architecture
+  grade: 10
+  municipality: ekb
+  answers: [q24, q12, q9]
+  partly: [q5, q11]
+  subjects: [math, art, physics]
+  text: Строю дома в Minecraft, черчу планировки квартир, нравится архитектура города
+  relevant: [architect, civil_engineer, design_engineer, ux_designer]
+- id: psychology
+  grade: 11
+  municipality: ekb
+  answers: [q13, q15, q14]
+  partly: [q7]
+  subjects: [biology, social]
+  text: Друзья часто приходят ко мне за советом, читаю книги по психологии
+  relevant: [psychologist, teacher, hr_manager, doctor, nurse]
+- id: energy
+  grade: 10
+  municipality: zarechny
+  answers: [q5, q6, q1]
+  partly: [q22]
+  subjects: [physics, math]
+  text: Интересуюсь ядерной физикой и энергетикой, хожу на олимпиады по физике
+  relevant: [npp_engineer, electrician, electronics_engineer, design_engineer, data_scientist, mining_engineer]
+- id: text_only_data
+  grade: 9
+  municipality: ekb
+  answers: []
+  subjects: []
+  text: Люблю считать статистику спортивных матчей и строить графики в таблицах
+  relevant: [data_scientist, economist, software_developer, qa_engineer]
+- id: test_only_order
+  grade: 10
+  municipality: asbest
+  answers: [q21, q22, q23]
+  partly: [q20]
+  subjects: [math]
+  text: ''
+  relevant: [economist, logistician, data_scientist, qa_engineer, lab_chemist, infosec_specialist]

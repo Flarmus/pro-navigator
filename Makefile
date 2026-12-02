@@ -1,4 +1,4 @@
-.PHONY: up down api web seed test lint migrate
+.PHONY: up down api web seed test lint migrate eval e2e
 
 up:            ## Поднять всё в Docker
 	docker compose up --build
@@ -24,3 +24,6 @@ test:
 lint:
 	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy app
 	cd frontend && npm run lint
+
+eval:          ## Оценка качества ИИ на размеченных портретах → docs/eval.md
+	cd backend && uv run python -m app.eval ../docs/eval.md
