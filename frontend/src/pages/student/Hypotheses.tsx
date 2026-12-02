@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { clsx } from 'clsx'
-import { AlertTriangle, Bot, ChevronDown, FlaskConical, Lightbulb, Loader2, RotateCcw, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { AlertTriangle, Bot, ChevronDown, FlaskConical, Lightbulb, Loader2, Map as MapIcon, RotateCcw, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import { api } from '../../lib/api'
 import type { Diagnostic, Hypothesis } from '../../lib/types'
@@ -67,6 +68,12 @@ function HypothesisCard({ h }: { h: Hypothesis }) {
               ))}
             </ul>
           </section>
+          <Link
+            to={`/app/routes?h=${h.id}`}
+            className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-700 font-medium text-white"
+          >
+            <MapIcon className="size-4" aria-hidden /> Открыть маршрут проверки
+          </Link>
           <details className="rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
             <summary className="cursor-pointer text-xs font-medium text-slate-500">Из чего сложилась оценка</summary>
             <dl className="mt-2 space-y-1.5">

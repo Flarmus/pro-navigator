@@ -42,3 +42,23 @@ def db() -> Iterator[Session]:
 @pytest.fixture
 def client() -> TestClient:
     return TestClient(app)
+
+
+@pytest.fixture(scope="module")
+def seeded() -> None:
+    """Граф, эмбеддинги и демо-пользователи (один раз на модуль тестов)."""
+    from app.ai.embeddings import HashingEmbedder
+    from app.ai.index import index_graph
+    from app.graph.loader import load_graph
+    from app.seed.users import seed_users
+
+    with SessionLocal() as db:
+        load_graph(db)
+        index_graph(db, HashingEmbedder())
+        seed_users(db)
+        db.commit()
+
+
+def auth_headers(client: TestClient, role: str = "student") -> dict[str, str]:
+    token = client.post(f"/api/auth/demo/{role}").json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}

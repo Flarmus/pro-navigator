@@ -8,7 +8,9 @@ import GraphQuality from './pages/admin/GraphQuality'
 import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
 import Placeholder from './pages/Placeholder'
+import Assistant from './pages/student/Assistant'
 import Hypotheses from './pages/student/Hypotheses'
+import StudentRoutes from './pages/student/Routes'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -49,8 +51,8 @@ export default function App() {
         }
       >
         <Route index element={<RoleHome />} />
-        <Route path="routes" element={<Placeholder title="Маршруты" stage="3" />} />
-        <Route path="assistant" element={<Placeholder title="Спроси про профессию" stage="3" />} />
+        <Route path="routes" element={<StudentRoutes />} />
+        <Route path="assistant" element={<Assistant />} />
         <Route path="graph" element={<GraphExplorer />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

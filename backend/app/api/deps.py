@@ -45,3 +45,11 @@ def require_roles(*roles: Role) -> Callable[[User], User]:
         return user
 
     return checker
+
+
+def can_view(db: Session, user: User, student_id: uuid.UUID) -> bool:
+    """Данные школьника видят он сам, его профориентолог и администратор."""
+    if user.id == student_id or user.role is Role.ADMIN:
+        return True
+    owner = db.get(User, student_id)
+    return user.role is Role.COUNSELOR and owner is not None and owner.counselor_id == user.id

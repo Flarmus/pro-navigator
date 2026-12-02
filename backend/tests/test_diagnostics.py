@@ -3,30 +3,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.ai.embeddings import HashingEmbedder, cosine
-from app.ai.index import index_graph
 from app.ai.nlp import split_phrases
 from app.diagnostics.hypotheses import StudentProfile, build_hypotheses, centered_similarity
 from app.diagnostics.questionnaire import QUESTIONS, score_answers
-from app.graph.loader import load_graph
-from app.seed.users import seed_users
+from tests.conftest import auth_headers
 
 EMB = HashingEmbedder()
-
-
-@pytest.fixture(scope="module")
-def seeded() -> None:
-    from app.db.session import SessionLocal
-
-    with SessionLocal() as db:
-        load_graph(db)
-        index_graph(db, EMB)
-        seed_users(db)
-        db.commit()
-
-
-def _token(client: TestClient, role: str = "student") -> dict[str, str]:
-    token = client.post(f"/api/auth/demo/{role}").json()["access_token"]
-    return {"Authorization": f"Bearer {token}"}
 
 
 # ---------- NLP ----------
@@ -130,7 +112,7 @@ def test_empty_profile_is_rejected(seeded: None, db: Session) -> None:
 
 
 def test_submit_questionnaire_and_read_back(seeded: None, client: TestClient) -> None:
-    headers = _token(client)
+    headers = auth_headers(client)
     questions = client.get("/api/diagnostics/questionnaire").json()
     assert len(questions) == 24
     subjects = {s["id"] for s in client.get("/api/diagnostics/subjects").json()}
@@ -157,11 +139,11 @@ def test_submit_questionnaire_and_read_back(seeded: None, client: TestClient) ->
 
 
 def test_diagnostic_validation_and_roles(seeded: None, client: TestClient) -> None:
-    headers = _token(client)
+    headers = auth_headers(client)
     assert client.post("/api/diagnostics", json={}, headers=headers).status_code == 422
     bad = client.post("/api/diagnostics", json={"strong_subjects": ["alchemy"]}, headers=headers)
     assert bad.status_code == 422
-    counselor = _token(client, "counselor")
+    counselor = auth_headers(client, "counselor")
     assert (
         client.post("/api/diagnostics", json={"riasec": [0.5] * 6}, headers=counselor).status_code
         == 403

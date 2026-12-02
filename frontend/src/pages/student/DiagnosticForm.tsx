@@ -71,6 +71,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
     mutationFn: (body: DiagnosticInput) => api<Diagnostic>('/diagnostics', { method: 'POST', body: JSON.stringify(body) }),
     onSuccess: (data) => {
       queryClient.setQueryData(['diagnostic'], data)
+      queryClient.invalidateQueries({ queryKey: ['routes'] })
       onDone?.()
       window.scrollTo({ top: 0 })
     },

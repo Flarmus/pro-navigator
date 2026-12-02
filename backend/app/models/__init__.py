@@ -14,7 +14,16 @@ from app.models.graph import (
     Skill,
     Stage,
 )
-from app.models.journey import Diagnostic, DiagnosticSource, Hypothesis, HypothesisStatus
+from app.models.journey import (
+    Diagnostic,
+    DiagnosticSource,
+    Hypothesis,
+    HypothesisStatus,
+    RouteStep,
+    StepKind,
+    StepOrigin,
+    StepStatus,
+)
 from app.models.user import Role, User
 
 __all__ = [
@@ -33,7 +42,11 @@ __all__ = [
     "ProgramLevel",
     "PublicationStatus",
     "Role",
+    "RouteStep",
     "Skill",
     "Stage",
+    "StepKind",
+    "StepOrigin",
+    "StepStatus",
     "User",
 ]

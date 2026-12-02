@@ -3,7 +3,7 @@
 - {id: math, name: Математика, category: subject, keywords: [алгебра, геометрия, задачи, вычисления, формулы, олимпиады по математике]}
 - {id: physics, name: Физика, category: subject, keywords: [механика, электричество, опыты по физике, законы природы, энергия]}
 - {id: chemistry, name: Химия, category: subject, keywords: [реакции, вещества, опыты, лаборатория, химические элементы]}
-- {id: biology, name: Биология, category: subject, keywords: [анатомия, организм, животные, растения, клетки, здоровье, медицина, генетика]}
+- {id: biology, name: Биология, category: subject, keywords: [анатомия, организм, животные, ветеринар, растения, клетки, здоровье, медицина, генетика]}
 - {id: informatics, name: Информатика, category: subject, keywords: [компьютеры, алгоритмы, информатика, гаджеты]}
 - {id: russian, name: Русский язык, category: subject, keywords: [грамотность, правила, язык]}
 - {id: literature, name: Литература, category: subject, keywords: [книги, чтение, сочинения, стихи, писатели]}

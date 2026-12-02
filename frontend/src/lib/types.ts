@@ -129,3 +129,97 @@ export const COMPONENT_LABEL: Record<string, string> = {
   demand: 'Спрос в регионе',
   access: 'Доступность рядом',
 }
+
+// ---------- маршруты ----------
+
+export type StepKind = 'opportunity' | 'program' | 'employer' | 'custom'
+export type StepStatus = 'planned' | 'done' | 'skipped'
+
+export interface MunicipalityRef {
+  id: string
+  name: string
+}
+
+export interface OrganizationCard {
+  id: string
+  name: string
+  short_name: string
+  kind: 'university' | 'college' | 'extra_education' | 'enterprise'
+  website: string | null
+  is_partner: boolean
+  municipality: MunicipalityRef
+}
+
+export interface OpportunityCard {
+  id: string
+  title: string
+  description: string
+  format: string
+  municipality: MunicipalityRef
+  online: boolean
+  starts_on: string | null
+  ends_on: string | null
+  schedule: string | null
+  seats: number | null
+  valid_until: string
+  is_demo: boolean
+}
+
+export interface ProgramCard {
+  id: string
+  name: string
+  code: string
+  level: 'spo' | 'bachelor' | 'specialist'
+  exams: string[]
+  after_grade: number
+}
+
+export interface RouteStep {
+  id: string
+  stage: Stage
+  position: number
+  kind: StepKind
+  title: string
+  note: string | null
+  status: StepStatus
+  origin: 'system' | 'counselor'
+  opportunity: OpportunityCard | null
+  program: ProgramCard | null
+  organization: OrganizationCard | null
+}
+
+export interface Route {
+  hypothesis: {
+    id: string
+    rank: number
+    confidence: number
+    status: HypothesisStatus
+    profession: ProfessionBrief
+  }
+  steps: RouteStep[]
+}
+
+export const STAGE_HINT: Record<Stage, string> = {
+  discover: 'Познакомься с профессией: экскурсия или лекция',
+  try: 'Попробуй сам на профпробе',
+  deepen: 'Углубись: кружок, курс или проект',
+  choose: 'Выбери, где учиться',
+  employer: 'Узнай, где работать в регионе',
+}
+
+// ---------- ассистент ----------
+
+export interface AssistantSource {
+  n: number
+  kind: 'profession' | 'opportunity' | 'program'
+  id: string
+  title: string
+  subtitle: string
+  cited: boolean
+}
+
+export interface AssistantAnswer {
+  answer: string
+  origin: string
+  sources: AssistantSource[]
+}

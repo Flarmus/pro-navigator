@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import CurrentUser, DbSession, require_roles
+from app.api.deps import CurrentUser, DbSession, can_view, require_roles
 from app.diagnostics.questionnaire import QUESTIONS
 from app.diagnostics.service import create_diagnostic, latest_diagnostic
 from app.models.graph import Skill
@@ -64,10 +64,6 @@ def hypothesis(hypothesis_id: uuid.UUID, db: DbSession, user: CurrentUser) -> Hy
     )
     if hyp is None:
         raise HTTPException(404, "Гипотеза не найдена")
-    owner = db.get(User, hyp.student_id)
-    allowed = user.id == hyp.student_id or (
-        user.role is Role.COUNSELOR and owner is not None and owner.counselor_id == user.id
-    )
-    if not allowed and user.role is not Role.ADMIN:
+    if not can_view(db, user, hyp.student_id):
         raise HTTPException(403, "Нет доступа к этой гипотезе")
     return hyp

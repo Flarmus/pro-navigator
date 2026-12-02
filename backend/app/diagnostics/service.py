@@ -1,4 +1,5 @@
 from dataclasses import asdict
+from datetime import date
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -9,6 +10,7 @@ from app.diagnostics.questionnaire import score_answers
 from app.models.graph import Municipality, Skill
 from app.models.journey import Diagnostic, DiagnosticSource, Hypothesis
 from app.models.user import User
+from app.planning.route import StudentContext, build_route
 from app.schemas.diagnostics import DiagnosticIn
 
 
@@ -16,6 +18,12 @@ def municipality_id(db: Session, name: str | None) -> str | None:
     if not name:
         return None
     return db.scalar(select(Municipality.id).where(Municipality.name == name))
+
+
+def student_context(db: Session, student: User) -> StudentContext:
+    mid = municipality_id(db, student.municipality)
+    home = db.get(Municipality, mid) if mid else None
+    return StudentContext(grade=student.grade, home=home, today=date.today())
 
 
 def create_diagnostic(db: Session, student: User, body: DiagnosticIn) -> Diagnostic:
@@ -57,21 +65,22 @@ def create_diagnostic(db: Session, student: User, body: DiagnosticIn) -> Diagnos
     )
     db.add(diag)
     db.flush()
+    ctx = student_context(db, student)
     for d, (text, src) in zip(drafts, explanations, strict=True):
-        db.add(
-            Hypothesis(
-                diagnostic_id=diag.id,
-                student_id=student.id,
-                profession_id=d.profession.id,
-                rank=d.rank,
-                score=d.score,
-                components=d.components,
-                confidence=d.confidence,
-                explanation=text,
-                explanation_source=src,
-            )
+        hyp = Hypothesis(
+            diagnostic_id=diag.id,
+            student_id=student.id,
+            profession_id=d.profession.id,
+            rank=d.rank,
+            score=d.score,
+            components=d.components,
+            confidence=d.confidence,
+            explanation=text,
+            explanation_source=src,
         )
-    db.flush()
+        db.add(hyp)
+        db.flush()
+        build_route(db, hyp, ctx)
     db.refresh(diag)
     return diag
 

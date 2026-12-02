@@ -53,6 +53,20 @@
     - {id: usmu-pharm-lecture, title: "Лекция «Профессия фармацевт: наука о лекарствах»", format: lecture, stage: discover, professions: [pharmacist, biotechnologist], skills: [chemistry], grades: [7, 11], online: true, description: "Как создают и проверяют лекарства и где работают фармацевты."}
     - {id: usmu-open-day, title: "День открытых дверей УГМУ", format: open_day, stage: choose, professions: [doctor, pharmacist], skills: [], grades: [9, 11], description: "Экскурсия по кафедрам, рассказ о специальностях и правилах приёма."}
 
+- id: urgau
+  name: Уральский государственный аграрный университет
+  short_name: УрГАУ
+  kind: university
+  municipality: ekb
+  website: https://urgau.ru
+  description: Аграрный вуз региона — ветеринария, агрономия, зоотехния, лесное и пищевое дело.
+  programs:
+    - {id: urgau-vet, name: "Ветеринария", code: 36.05.01, level: specialist, exams: [biology, chemistry, russian], after_grade: 11, professions: [veterinarian]}
+  opportunities:
+    - {id: urgau-vet-trial, title: "Профпроба «Один день ветеринарного врача»", format: trial, stage: try, professions: [veterinarian], skills: [biology, first_aid], grades: [8, 11], seats: 15, description: "Осмотр животного в учебной клинике, работа с микроскопом и знакомство с ветеринарными инструментами."}
+    - {id: urgau-young-vet, title: "Школа юного ветеринара", format: club, stage: deepen, professions: [veterinarian], skills: [biology, chemistry, research], grades: [8, 11], schedule: "по субботам", description: "Занятия по анатомии и физиологии животных и практикум в учебной ветеринарной клинике."}
+    - {id: urgau-open-day, title: "День открытых дверей УрГАУ", format: open_day, stage: choose, professions: [veterinarian], skills: [], grades: [9, 11], description: "Экскурсия по клиникам и лабораториям, рассказ о направлениях и правилах приёма."}
+
 - id: usue
   name: Уральский государственный экономический университет
   short_name: УрГЭУ
@@ -384,6 +398,18 @@
   opportunities:
     - {id: ugmk-museum, title: "Экскурсия в музейный комплекс и на производство УГМК", format: excursion, stage: discover, professions: [metallurgist, mining_engineer, lab_chemist], skills: [metal_tech], grades: [7, 11], description: "Музей военной и гражданской техники и рассказ о профессиях металлургии."}
     - {id: ugmk-target, title: "Целевое обучение УГМК", format: target_training, stage: employer, professions: [metallurgist, mining_engineer, electrician], skills: [], grades: [10, 11], description: "Договор о целевом обучении в вузе или колледже с гарантией трудоустройства."}
+
+- id: ekb-zoo
+  name: Екатеринбургский зоопарк
+  short_name: Екатеринбургский зоопарк
+  kind: enterprise
+  municipality: ekb
+  website: https://zoo-ekb.ru
+  description: Городской зоопарк — содержание и лечение животных, просветительские программы.
+  hires: [veterinarian]
+  opportunities:
+    - {id: zoo-vet-excursion, title: "Экскурсия «Кто лечит зверей в зоопарке»", format: excursion, stage: discover, professions: [veterinarian], skills: [biology], grades: [5, 11], description: "Рассказ ветеринарных врачей и зоотехников о работе с животными зоопарка."}
+    - {id: zoo-volunteer, title: "Волонтёрская программа зоопарка", format: internship, stage: employer, professions: [veterinarian], skills: [biology, care], grades: [9, 11], description: "Помощь сотрудникам в уходе за животными и подготовке кормов под руководством специалистов."}
 
 - id: uvz
   name: Научно-производственная корпорация «Уралвагонзавод»

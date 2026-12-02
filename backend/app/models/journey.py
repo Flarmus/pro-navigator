@@ -1,15 +1,21 @@
-"""Путь школьника: диагностика → гипотезы (далее — маршруты и обратная связь)."""
+"""Путь школьника: диагностика → гипотезы → маршруты (далее — обратная связь)."""
 
 import enum
 import uuid
 from datetime import datetime
 
 from sqlalchemy import DateTime, Enum, Float, ForeignKey, SmallInteger, String, Text, func
-from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, ENUM, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin
-from app.models.graph import Profession
+from app.models.graph import (
+    EducationProgram,
+    Opportunity,
+    Organization,
+    Profession,
+    Stage,
+)
 
 
 class DiagnosticSource(enum.StrEnum):
@@ -23,6 +29,24 @@ class HypothesisStatus(enum.StrEnum):
     CONFIRMED = "confirmed"  # подтверждается
     DOUBTFUL = "doubtful"  # под вопросом
     REJECTED = "rejected"  # не подтвердилась
+
+
+class StepKind(enum.StrEnum):
+    OPPORTUNITY = "opportunity"  # событие из графа: экскурсия, проба, кружок…
+    PROGRAM = "program"  # образовательная программа
+    EMPLOYER = "employer"  # работодатель региона
+    CUSTOM = "custom"  # шаг, добавленный профориентологом вручную
+
+
+class StepStatus(enum.StrEnum):
+    PLANNED = "planned"
+    DONE = "done"
+    SKIPPED = "skipped"
+
+
+class StepOrigin(enum.StrEnum):
+    SYSTEM = "system"  # построен автоматически
+    COUNSELOR = "counselor"  # добавлен или изменён профориентологом
 
 
 def _enum(cls: type[enum.Enum], name: str) -> Enum:
@@ -73,3 +97,48 @@ class Hypothesis(TimestampMixin, Base):
 
     diagnostic: Mapped[Diagnostic] = relationship(back_populates="hypotheses")
     profession: Mapped[Profession] = relationship()
+    steps: Mapped[list["RouteStep"]] = relationship(
+        back_populates="hypothesis", order_by="RouteStep.position", cascade="all, delete-orphan"
+    )
+
+
+class RouteStep(TimestampMixin, Base):
+    """Шаг персонального маршрута проверки гипотезы."""
+
+    __tablename__ = "route_steps"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    hypothesis_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("hypotheses.id", ondelete="CASCADE"), index=True
+    )
+    # Тип route_stage уже создан таблицей opportunities — переиспользуем его.
+    stage: Mapped[Stage] = mapped_column(
+        ENUM(
+            Stage,
+            name="route_stage",
+            create_type=False,
+            values_callable=lambda e: [m.value for m in e],
+        )
+    )
+    position: Mapped[int] = mapped_column(SmallInteger)
+    kind: Mapped[StepKind] = mapped_column(_enum(StepKind, "step_kind"))
+    opportunity_id: Mapped[str | None] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="SET NULL")
+    )
+    program_id: Mapped[str | None] = mapped_column(ForeignKey("programs.id", ondelete="SET NULL"))
+    organization_id: Mapped[str | None] = mapped_column(
+        ForeignKey("organizations.id", ondelete="SET NULL")
+    )
+    title: Mapped[str] = mapped_column(String(255))
+    note: Mapped[str | None] = mapped_column(Text)  # почему этот шаг / комментарий наставника
+    status: Mapped[StepStatus] = mapped_column(
+        _enum(StepStatus, "step_status"), default=StepStatus.PLANNED
+    )
+    origin: Mapped[StepOrigin] = mapped_column(
+        _enum(StepOrigin, "step_origin"), default=StepOrigin.SYSTEM
+    )
+
+    hypothesis: Mapped[Hypothesis] = relationship(back_populates="steps")
+    opportunity: Mapped[Opportunity | None] = relationship()
+    program: Mapped[EducationProgram | None] = relationship()
+    organization: Mapped[Organization | None] = relationship()
