@@ -6,13 +6,14 @@
 """
 
 import enum
-from datetime import date
+from datetime import date, datetime
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     Boolean,
     Column,
     Date,
+    DateTime,
     Enum,
     Float,
     ForeignKey,
@@ -76,6 +77,12 @@ class PublicationStatus(enum.StrEnum):
     PUBLISHED = "published"
     REJECTED = "rejected"
     ARCHIVED = "archived"
+
+
+class DataOrigin(enum.StrEnum):
+    DEMO = "demo"
+    PARTNER = "partner"
+    COLLECTED = "collected"
 
 
 # ---------- рёбра ----------
@@ -218,6 +225,12 @@ class Opportunity(TimestampMixin, Base):
         _enum(PublicationStatus, "publication_status"), default=PublicationStatus.PUBLISHED
     )
     is_demo: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Откуда данные: demo — учебный набор, partner — кабинет партнёра, collected — сборщик.
+    origin: Mapped[DataOrigin] = mapped_column(
+        _enum(DataOrigin, "data_origin"), default=DataOrigin.DEMO, server_default="demo"
+    )
+    source_url: Mapped[str | None] = mapped_column(String(1000))  # страница-первоисточник
+    source_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     extra: Mapped[dict[str, object]] = mapped_column(JSONB, default=dict)
     embedding: Mapped[list[float] | None] = mapped_column(Vector(EMBEDDING_DIM))
 

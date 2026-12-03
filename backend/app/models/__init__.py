@@ -1,7 +1,9 @@
 """Все модели импортируются здесь, чтобы Alembic видел полную схему."""
 
 from app.models.ai import LLMCache
+from app.models.collect import CollectorRun, SeenPage
 from app.models.graph import (
+    DataOrigin,
     EducationProgram,
     Municipality,
     Opportunity,
@@ -33,7 +35,9 @@ from app.models.journey import (
 from app.models.user import Role, User
 
 __all__ = [
+    "CollectorRun",
     "Comment",
+    "DataOrigin",
     "Diagnostic",
     "DiagnosticSource",
     "EducationProgram",
@@ -55,6 +59,7 @@ __all__ = [
     "RouteChange",
     "RouteChangeAction",
     "RouteStep",
+    "SeenPage",
     "Skill",
     "Stage",
     "StepKind",

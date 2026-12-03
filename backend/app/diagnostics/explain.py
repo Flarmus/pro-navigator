@@ -7,7 +7,6 @@
 
 import json
 from dataclasses import dataclass
-from datetime import date
 from typing import Any
 
 from sqlalchemy import select
@@ -20,7 +19,8 @@ from app.diagnostics.hypotheses import (
     HypothesisDraft,
     StudentProfile,
 )
-from app.models.graph import Opportunity, Profession, PublicationStatus, Skill, Stage
+from app.graph.visibility import live_conditions
+from app.models.graph import Opportunity, Profession, Skill, Stage
 
 SYSTEM_PROMPT = """Ты — профориентолог, который объясняет школьнику 8–11 класса результаты диагностики.
 Пиши по-русски, на «ты», дружелюбно и конкретно, без канцелярита и без обещаний.
@@ -77,8 +77,7 @@ def collect_facts(
             .where(
                 Opportunity.professions.any(Profession.id == p.id),
                 Opportunity.stage == Stage.TRY,
-                Opportunity.status == PublicationStatus.PUBLISHED,
-                Opportunity.valid_until >= date.today(),
+                *live_conditions(),
             )
             .order_by((Opportunity.municipality_id == (profile.municipality or "")).desc())
             .limit(2)

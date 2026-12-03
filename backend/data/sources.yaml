@@ -1,0 +1,36 @@
+# Источники мероприятий для автоматического сбора.
+#
+# start_urls — страницы-списки (поддерживаются подстановки {year} и {month} — текущий и следующий месяц).
+# link_pattern — регулярное выражение для ссылок на страницы событий (по умолчанию — любые
+#   страницы того же сайта, кроме служебных: /page/N, /tag/, /category/, файлов).
+# organization — организация графа, если источник — сайт одной организации. Для агрегаторов
+#   не указывается: организатор ищется в тексте события по названию.
+# municipality — муниципалитет по умолчанию, если в тексте места не нашлось.
+#
+# Разметку сайтов из облачной среды разработки проверить нельзя (сайты недоступны),
+# поэтому после деплоя каждый источник проверяется командой:
+#   python -m app.collect probe <id>   — какие ссылки и события нашлись, без записи в базу.
+
+- id: kvant-ekb
+  name: Кванториум Екатеринбург — новости
+  start_urls:
+    - https://kvant.dm-centre.ru/novosti/
+  organization: kvant-ekb
+  municipality: ekb
+  max_pages: 30
+
+- id: itcube-ekb
+  name: IT-куб Екатеринбург — мероприятия
+  start_urls:
+    - https://itcube.dm-centre.ru/category/meropriyatiya/
+  organization: itcube-ekb
+  municipality: ekb
+  max_pages: 30
+
+- id: navigator-r66
+  name: Навигатор дополнительного образования Свердловской области — профориентация
+  start_urls:
+    - https://xn--66-kmc.xn--80aafey1amqq.xn--d1acj3b/activities/proforientaional
+    - https://xn--66-kmc.xn--80aafey1amqq.xn--d1acj3b/activities-calendar/proforientaional?year={year}&month={month}
+  link_pattern: '/activit(y|ies)/\d+'
+  max_pages: 60

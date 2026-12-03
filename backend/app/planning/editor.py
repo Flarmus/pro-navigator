@@ -2,7 +2,8 @@
 
 from sqlalchemy.orm import Session
 
-from app.models.graph import Opportunity, PublicationStatus, Stage
+from app.graph.visibility import is_live
+from app.models.graph import Opportunity, Stage
 from app.models.journey import (
     Comment,
     EventKind,
@@ -59,7 +60,7 @@ def add_step(
 ) -> RouteStep:
     if opportunity_id:
         opp = db.get(Opportunity, opportunity_id)
-        if opp is None or opp.status is not PublicationStatus.PUBLISHED:
+        if opp is None or not is_live(opp):
             raise EditError("Возможность не найдена или не опубликована")
         if opp.stage is not stage:
             raise EditError(f"Эта возможность относится к стадии «{STAGE_NAME[opp.stage]}»")

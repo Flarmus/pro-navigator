@@ -331,6 +331,7 @@
   short_name: Кванториум Екатеринбург
   kind: extra_education
   municipality: ekb
+  website: https://kvant.dm-centre.ru
   is_partner: true
   description: Инженерные и IT-квантумы — проектная работа на современном оборудовании.
   opportunities:
@@ -355,6 +356,7 @@
   short_name: IT-куб Екатеринбург
   kind: extra_education
   municipality: ekb
+  website: https://itcube.dm-centre.ru
   description: Программирование, кибербезопасность, системное администрирование для школьников.
   opportunities:
     - {id: itcube-ekb-python, title: "Программирование на Python", format: club, stage: deepen, professions: [software_developer, data_scientist, qa_engineer], skills: [programming, math], grades: [6, 11], schedule: "два раза в неделю", description: "От основ языка до собственного проекта — игры или бота."}

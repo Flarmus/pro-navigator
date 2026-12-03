@@ -11,7 +11,6 @@
 import math
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import date
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -19,10 +18,10 @@ from sqlalchemy.orm import Session, selectinload
 from app.ai.embeddings import Embedder, cosine, get_embedder
 from app.ai.index import profession_text, skill_text
 from app.ai.nlp import Signal, extract_signals
+from app.graph.visibility import live_conditions
 from app.models.graph import (
     Opportunity,
     Profession,
-    PublicationStatus,
     Skill,
     Stage,
     profession_skills,
@@ -111,9 +110,7 @@ def _vec(v: object) -> list[float] | None:
 
 def _access_scores(db: Session, profile: StudentProfile) -> dict[str, float]:
     """Доля стадий «узнать / попробовать / углубиться», доступных рядом с учеником или онлайн."""
-    q = select(Opportunity).where(
-        Opportunity.status == PublicationStatus.PUBLISHED, Opportunity.valid_until >= date.today()
-    )
+    q = select(Opportunity).where(*live_conditions())
     if profile.grade:
         q = q.where(Opportunity.grade_min <= profile.grade, Opportunity.grade_max >= profile.grade)
     stages: dict[str, set[Stage]] = defaultdict(set)

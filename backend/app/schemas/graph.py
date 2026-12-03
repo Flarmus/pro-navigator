@@ -1,8 +1,15 @@
-from datetime import date
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict
 
-from app.models.graph import OpportunityFormat, OrgKind, ProgramLevel, PublicationStatus, Stage
+from app.models.graph import (
+    DataOrigin,
+    OpportunityFormat,
+    OrgKind,
+    ProgramLevel,
+    PublicationStatus,
+    Stage,
+)
 
 
 class ORM(BaseModel):
@@ -73,6 +80,9 @@ class OpportunityOut(ORM):
     valid_until: date
     status: PublicationStatus
     is_demo: bool
+    origin: DataOrigin
+    source_url: str | None
+    source_checked_at: datetime | None
     professions: list[ProfessionBrief]
     skills: list[SkillOut]
 

@@ -1,5 +1,4 @@
 from dataclasses import asdict
-from datetime import date
 
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import select
@@ -7,13 +6,13 @@ from sqlalchemy.orm import selectinload
 
 from app.api.deps import DbSession
 from app.graph.quality import check_graph
+from app.graph.visibility import live_conditions
 from app.models.graph import (
     EducationProgram,
     Municipality,
     Opportunity,
     OpportunityFormat,
     Profession,
-    PublicationStatus,
     Stage,
     program_professions,
 )
@@ -87,8 +86,7 @@ def opportunities(
     q = (
         select(Opportunity)
         .where(
-            Opportunity.status == PublicationStatus.PUBLISHED,
-            Opportunity.valid_until >= date.today(),
+            *live_conditions(),
         )
         .options(*_OPP_LOAD)
         .order_by(Opportunity.starts_on)

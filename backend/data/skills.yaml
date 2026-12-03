@@ -28,7 +28,7 @@
 - {id: chemistry_lab, name: Лабораторный химический анализ, category: hard, keywords: [анализы, пробирки, микроскоп, лаборатория]}
 - {id: geology, name: Геология и минералогия, category: hard, keywords: [камни, минералы, горы, недра, полезные ископаемые]}
 - {id: energy, name: Энергетика, category: hard, keywords: [электростанции, энергия, атом, реакторы]}
-- {id: aviation, name: Авиационная техника, category: hard, keywords: [самолёты, самолеты, авиация, полёты, небо, вертолёты]}
+- {id: aviation, name: Авиационная техника, category: hard, keywords: [самолёты, самолеты, авиация, полёты, небо, вертолёты, беспилотники, квадрокоптеры, дроны]}
 - {id: construction, name: Строительные технологии, category: hard, keywords: [стройка, строить, здания, дома, мосты]}
 - {id: logistics, name: Логистика и транспорт, category: hard, keywords: [доставка, грузы, склады, транспорт, перевозки]}
 - {id: ecology, name: Экология и природопользование, category: hard, keywords: [экология, природа, лес, животные, охрана природы, походы]}

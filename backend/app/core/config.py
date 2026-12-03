@@ -25,6 +25,10 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
+    # Учебный набор возможностей с придуманными датами. В боевом режиме выключается:
+    # школьник видит только события партнёров и найденные сборщиком на реальных сайтах.
+    show_demo_data: bool = True
+
     # Эмбеддинги: auto (модель, при недоступности — hashing), fastembed или hashing.
     embeddings_backend: str = "auto"
 

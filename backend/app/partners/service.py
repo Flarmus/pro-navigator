@@ -26,6 +26,7 @@ from app.ai.index import opportunity_text
 from app.diagnostics.hypotheses import _vec
 from app.graph.schema import FORMAT_STAGES
 from app.models.graph import (
+    DataOrigin,
     Municipality,
     Opportunity,
     OpportunityFormat,
@@ -211,8 +212,15 @@ def _index(db: Session, opp: Opportunity, embedder: Embedder) -> None:
 
 
 def create_opportunity(
-    db: Session, org: Organization, data: OpportunityData, embedder: Embedder | None = None
+    db: Session,
+    org: Organization,
+    data: OpportunityData,
+    embedder: Embedder | None = None,
+    origin: DataOrigin = DataOrigin.PARTNER,
+    extra: dict[str, object] | None = None,
+    valid_until: date | None = None,
 ) -> Opportunity:
+    """Новое событие всегда уходит на модерацию — и от партнёра, и от сборщика."""
     today = date.today()
     validate(db, data, today)
     opp = Opportunity(
@@ -220,9 +228,12 @@ def create_opportunity(
         organization_id=org.id,
         status=PublicationStatus.PENDING,
         is_demo=False,
-        extra={},
+        origin=origin,
+        extra=extra or {},
     )
     _apply(db, opp, data, today)
+    if valid_until is not None:
+        opp.valid_until = valid_until
     db.add(opp)
     _index(db, opp, embedder or get_embedder())
     return opp

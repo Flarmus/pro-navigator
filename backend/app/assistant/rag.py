@@ -19,11 +19,11 @@ from sqlalchemy.sql import ColumnExpressionArgument
 
 from app.ai.embeddings import Embedder, get_embedder
 from app.ai.llm import complete_json
+from app.graph.visibility import live_conditions
 from app.models.graph import (
     EducationProgram,
     Opportunity,
     Profession,
-    PublicationStatus,
     opportunity_professions,
     program_professions,
 )
@@ -218,10 +218,7 @@ def retrieve(
     by_id = {p.id: p for p in db.scalars(select(Profession).where(Profession.id.in_(prof_ids)))}
     professions = [by_id[i] for i in prof_ids]
 
-    live = [
-        Opportunity.status == PublicationStatus.PUBLISHED,
-        Opportunity.valid_until >= today,
-    ]
+    live = live_conditions(today)
     opp_scores = hybrid_rank(
         db,
         Opportunity,

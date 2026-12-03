@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field
 
-from app.models.graph import OpportunityFormat, OrgKind, ProgramLevel, Stage
+from app.models.graph import DataOrigin, OpportunityFormat, OrgKind, ProgramLevel, Stage
 from app.models.journey import EventKind, HypothesisStatus, StepKind, StepOrigin, StepStatus
 from app.schemas.diagnostics import SignalOut
 from app.schemas.graph import ORM, MunicipalityOut, ProfessionBrief
@@ -33,6 +33,9 @@ class OpportunityCard(ORM):
     seats: int | None
     valid_until: date
     is_demo: bool
+    origin: DataOrigin
+    source_url: str | None
+    source_checked_at: datetime | None
 
 
 class ProgramCard(ORM):

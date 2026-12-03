@@ -14,13 +14,13 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app.graph.visibility import live_conditions
 from app.models.graph import (
     EducationProgram,
     Municipality,
     Opportunity,
     OpportunityFormat,
     Organization,
-    PublicationStatus,
     Skill,
     Stage,
     employer_professions,
@@ -143,8 +143,7 @@ def plan_steps(db: Session, profession_id: str, ctx: StudentContext) -> list[Rou
             .join(opportunity_professions)
             .where(
                 opportunity_professions.c.profession_id == profession_id,
-                Opportunity.status == PublicationStatus.PUBLISHED,
-                Opportunity.valid_until >= ctx.today,
+                *live_conditions(ctx.today),
             )
             .options(
                 selectinload(Opportunity.municipality),
