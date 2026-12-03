@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { api, tokenStore, type Role, type User } from './api'
 
@@ -14,10 +15,14 @@ const AuthContext = createContext<AuthState | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient()
+  const navigate = useNavigate()
+  // Токен — источник истины о сессии: без него пользователь не считается вошедшим,
+  // даже если в кеше запросов ещё лежит старый ответ /auth/me.
+  const [token, setToken] = useState(tokenStore.get)
   const me = useQuery({
-    queryKey: ['me'],
+    queryKey: ['me', token],
     queryFn: () => api<User>('/auth/me'),
-    enabled: tokenStore.get() !== null,
+    enabled: token !== null,
     retry: false,
   })
 
@@ -27,25 +32,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: 'POST',
       })
       tokenStore.set(access_token)
-      await qc.fetchQuery({ queryKey: ['me'], queryFn: () => api<User>('/auth/me') })
+      await qc.fetchQuery({ queryKey: ['me', access_token], queryFn: () => api<User>('/auth/me') })
+      setToken(access_token)
     },
     [qc],
   )
 
   const logout = useCallback(() => {
     tokenStore.set(null)
+    setToken(null)
     qc.clear()
-    qc.setQueryData(['me'], null)
-  }, [qc])
+    navigate('/', { replace: true })
+  }, [qc, navigate])
 
   const value = useMemo<AuthState>(
     () => ({
-      user: me.isError ? null : (me.data ?? null),
-      loading: me.isLoading,
+      user: token === null || me.isError ? null : (me.data ?? null),
+      loading: token !== null && me.isLoading,
       demoLogin,
       logout,
     }),
-    [me.data, me.isError, me.isLoading, demoLogin, logout],
+    [token, me.data, me.isError, me.isLoading, demoLogin, logout],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
