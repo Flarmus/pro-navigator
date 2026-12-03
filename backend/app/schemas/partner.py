@@ -1,8 +1,8 @@
-from datetime import date
+from datetime import date, datetime
 
 from pydantic import BaseModel, Field
 
-from app.models.graph import OpportunityFormat, PublicationStatus, Stage
+from app.models.graph import DataOrigin, OpportunityFormat, PublicationStatus, Stage
 from app.schemas.graph import MunicipalityOut, ProfessionBrief, SkillOut
 from app.schemas.routes import OrganizationCard
 
@@ -46,6 +46,36 @@ class PartnerOpportunityOut(BaseModel):
     in_routes: int
     moderation_comment: str | None
     organization: str
+    origin: DataOrigin
+    source_url: str | None
+    source_checked_at: datetime | None
+    evidence: dict[str, str] = Field(default_factory=dict)  # цитаты со страницы-источника
+    extracted_by: str | None = None
+
+
+class CollectorRunOut(BaseModel):
+    started_at: datetime
+    pages: int
+    created: int
+    duplicates: int
+    rejected: int
+    errors: list[str]
+
+
+class SeenPageOut(BaseModel):
+    url: str
+    outcome: str
+    reason: str | None
+    fetched_at: datetime
+
+
+class SourceOut(BaseModel):
+    id: str
+    name: str
+    start_urls: list[str]
+    organization: str | None
+    last_run: CollectorRunOut | None
+    recent: list[SeenPageOut]
 
 
 class PartnerDashboard(BaseModel):

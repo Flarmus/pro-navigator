@@ -244,3 +244,27 @@ def test_demo_data_hidden_in_production_mode(
     monkeypatch.setattr(get_settings(), "show_demo_data", False)
     real = client.get("/api/graph/opportunities").json()
     assert all(o["origin"] != "demo" for o in real)
+
+
+def test_moderator_sees_source_and_quotes(
+    seeded: None, db: Session, client: TestClient, no_llm: None
+) -> None:
+    from tests.conftest import auth_headers
+
+    run_source(db, CFG, make_fetcher(PAGES), today=TODAY)
+    db.commit()
+    admin = auth_headers(client, "admin")
+    queue = client.get("/api/moderation/queue", headers=admin).json()
+    found = [o for o in queue if o["origin"] == "collected"]
+    assert found and found[0]["source_url"].startswith(SITE)
+    assert ru(SOON) in found[0]["evidence"]["date"]
+    sources = client.get("/api/moderation/sources", headers=admin).json()
+    assert {s["id"] for s in sources} >= {"kvant-ekb", "navigator-r66"}
+    # чистим за собой: тест коммитил
+    for o in found:
+        db.delete(db.get(Opportunity, o["id"]))
+    for page in db.scalars(select(SeenPage).where(SeenPage.source_id == "test-kvant")):
+        db.delete(page)
+    for r in db.scalars(select(CollectorRun).where(CollectorRun.source_id == "test-kvant")):
+        db.delete(r)
+    db.commit()

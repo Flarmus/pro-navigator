@@ -7,6 +7,7 @@ from sqlalchemy import delete, insert
 from sqlalchemy.orm import Session
 
 from app.graph.schema import GraphData, OpportunityIn, load_graph_data
+from app.models.collect import SeenPage
 from app.models.graph import (
     EducationProgram,
     Municipality,
@@ -56,6 +57,8 @@ def load_graph(db: Session, data: GraphData | None = None, today: date | None = 
     data = data or load_graph_data()
     today = today or date.today()
 
+    # события сборщика удаляются вместе с графом — страницы надо будет прочитать заново
+    db.execute(delete(SeenPage))
     db.execute(delete(Hypothesis))
     db.execute(delete(Diagnostic))
     for table in (

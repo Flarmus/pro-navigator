@@ -31,7 +31,7 @@ MAX_DAYS_AHEAD = 365
 @dataclass
 class PageResult:
     url: str
-    outcome: str  # created | duplicate | rejected | not_event | unchanged | error
+    outcome: str  # created | duplicate | rejected | not_event | unchanged | skipped | error
     reason: str | None = None
     event: Extracted | None = None
     opportunity_id: str | None = None
@@ -163,6 +163,9 @@ def run_source(
     for url in list(dict.fromkeys(candidates))[: cfg.max_pages]:
         if url in known:
             result.pages.append(PageResult(url, "unchanged", "уже в базе"))
+            continue
+        if not fetcher.allowed(url):
+            result.pages.append(PageResult(url, "skipped", "закрыто правилами robots.txt"))
             continue
         try:
             page = fetcher.get(url)

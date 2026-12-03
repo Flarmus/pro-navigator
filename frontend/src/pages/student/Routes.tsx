@@ -95,7 +95,19 @@ function StepCard({
                 демо-дата
               </span>
             )}
-            {org?.website && (
+            {opp?.source_url && (
+              <a
+                href={opp.source_url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-500"
+              >
+                Источник
+                {opp.source_checked_at && `, проверено ${formatDate(opp.source_checked_at)}`}
+                <ExternalLink className="size-3" aria-hidden />
+              </a>
+            )}
+            {!opp?.source_url && org?.website && (
               <a
                 href={org.website}
                 target="_blank"

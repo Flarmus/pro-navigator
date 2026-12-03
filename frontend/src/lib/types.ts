@@ -163,7 +163,12 @@ export interface OpportunityCard {
   seats: number | null
   valid_until: string
   is_demo: boolean
+  origin: DataOrigin
+  source_url: string | null
+  source_checked_at: string | null
 }
+
+export type DataOrigin = 'demo' | 'partner' | 'collected'
 
 export interface ProgramCard {
   id: string
@@ -371,6 +376,27 @@ export interface PartnerOpportunity {
   in_routes: number
   moderation_comment: string | null
   organization: string
+  origin: DataOrigin
+  source_url: string | null
+  source_checked_at: string | null
+  evidence: Record<string, string>
+  extracted_by: string | null
+}
+
+export interface CollectorSource {
+  id: string
+  name: string
+  start_urls: string[]
+  organization: string | null
+  last_run: {
+    started_at: string
+    pages: number
+    created: number
+    duplicates: number
+    rejected: number
+    errors: string[]
+  } | null
+  recent: { url: string; outcome: string; reason: string | null; fetched_at: string }[]
 }
 
 export interface PartnerDashboard {

@@ -52,13 +52,21 @@ class Extracted:
     method: str = "rules"
 
 
+_BOUNDARY = re.compile(
+    r"(?<!\bул)(?<!\bг)(?<!\bд)(?<!\bпр)(?<!\bим)(?<!\bстр)(?<!\bкорп)[.!?](?=\s+[А-ЯЁA-Z«\"])|\n"
+)
+
+
 def sentence_with(text: str, quote: str) -> str:
+    """Предложение, в котором стоит цитата (сокращения вроде «ул.» и «г.» его не обрывают)."""
     i = text.find(quote)
     if i < 0:
         return quote
-    start = max(text.rfind(".", 0, i), text.rfind("\n", 0, i)) + 1
-    ends = [j for j in (text.find(".", i), text.find("\n", i)) if j >= 0]
-    end = min(ends) + 1 if ends else len(text)
+    start = 0
+    for b in _BOUNDARY.finditer(text, 0, i):
+        start = b.end()
+    after = _BOUNDARY.search(text, i + len(quote))
+    end = after.end() if after else len(text)
     return text[start:end].strip()
 
 

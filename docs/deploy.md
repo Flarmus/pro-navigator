@@ -33,9 +33,23 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 | `JWT_SECRET` | подпись токенов; при `ENVIRONMENT=production` сервис не стартует со значением из репозитория |
 | `DEMO_LOGIN_ENABLED` | кнопки демо-входа по ролям; для показа на защите оставить `true`, для реальных пользователей — `false` |
 | `OPENROUTER_API_KEY` | без ключа объяснения и ответы ассистента собираются по шаблону из тех же источников |
+| `SHOW_DEMO_DATA` | учебные события с придуманными датами; в `docker-compose.prod.yml` по умолчанию `false` |
 | `EMBEDDINGS_BACKEND` | `auto` (модель fastembed, при недоступности — хеширующий эмбеддер), `fastembed` или `hashing` |
 
 Модель эмбеддингов скачивается при первом запуске и хранится в томе `models`.
+
+## Автосбор мероприятий
+
+Сервис `collector` раз в сутки собирает мероприятия из источников `backend/data/sources.yaml`
+и проверяет ссылки. Сразу после деплоя проверьте, что разметка сайтов распознаётся:
+
+```bash
+docker compose exec api python -m app.collect probe kvant-ekb
+docker compose exec api python -m app.collect probe navigator-r66
+```
+
+Сервер лучше брать в России: часть региональных сайтов недоступна из-за рубежа.
+Подробнее — [collect.md](collect.md).
 
 ## Проверка после деплоя
 

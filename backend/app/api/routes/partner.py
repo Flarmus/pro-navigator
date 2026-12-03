@@ -7,13 +7,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import DbSession, require_roles
+from app.collect.sources import load_sources
 from app.core.security import API_SCOPE, create_access_token
+from app.models.collect import CollectorRun, SeenPage
 from app.models.graph import Opportunity, Organization, PublicationStatus
 from app.models.user import Role, User
 from app.partners import service
 from app.schemas.graph import MunicipalityOut, ProfessionBrief, SkillOut
 from app.schemas.partner import (
     ApiTokenOut,
+    CollectorRunOut,
     DuplicateOut,
     ImportIn,
     ImportRowOut,
@@ -22,6 +25,8 @@ from app.schemas.partner import (
     PartnerOpportunityIn,
     PartnerOpportunityOut,
     Scored,
+    SeenPageOut,
+    SourceOut,
     SuggestIn,
     SuggestOut,
 )
@@ -48,6 +53,11 @@ def _org(db: Session, user: User) -> Organization:
     return org
 
 
+def _evidence(opp: Opportunity) -> dict[str, str]:
+    raw = opp.extra.get("evidence")
+    return {str(k): str(v) for k, v in raw.items()} if isinstance(raw, dict) else {}
+
+
 def _out(opp: Opportunity, usage: dict[str, int], today: date) -> PartnerOpportunityOut:
     return PartnerOpportunityOut(
         id=opp.id,
@@ -72,6 +82,11 @@ def _out(opp: Opportunity, usage: dict[str, int], today: date) -> PartnerOpportu
         in_routes=usage.get(opp.id, 0),
         moderation_comment=str(opp.extra.get("moderation_comment") or "") or None,
         organization=opp.organization.short_name,
+        origin=opp.origin,
+        source_url=opp.source_url,
+        source_checked_at=opp.source_checked_at,
+        evidence=_evidence(opp),
+        extracted_by=str(opp.extra["extracted_by"]) if opp.extra.get("extracted_by") else None,
     )
 
 
@@ -246,3 +261,34 @@ def decide(
         raise HTTPException(409, str(exc)) from exc
     db.commit()
     return _reload(db, opp.id)
+
+
+@moderation.get("/sources", response_model=list[SourceOut])
+def sources(db: DbSession, user: User = Admin) -> list[SourceOut]:
+    """Источники автосбора: последний прогон и что случилось со страницами."""
+    out = []
+    for cfg in load_sources():
+        last = db.scalar(
+            select(CollectorRun)
+            .where(CollectorRun.source_id == cfg.id)
+            .order_by(CollectorRun.started_at.desc())
+        )
+        recent = db.scalars(
+            select(SeenPage)
+            .where(SeenPage.source_id == cfg.id)
+            .order_by(SeenPage.fetched_at.desc())
+            .limit(8)
+        )
+        out.append(
+            SourceOut(
+                id=cfg.id,
+                name=cfg.name,
+                start_urls=list(cfg.start_urls),
+                organization=cfg.organization,
+                last_run=CollectorRunOut.model_validate(last, from_attributes=True)
+                if last
+                else None,
+                recent=[SeenPageOut.model_validate(p, from_attributes=True) for p in recent],
+            )
+        )
+    return out

@@ -14,8 +14,28 @@ services:
       DATABASE_URL: postgresql+psycopg://navigator:${POSTGRES_PASSWORD}@db:5432/navigator
       FASTEMBED_CACHE_PATH: /models
       CORS_ORIGINS: '["https://${DOMAIN}"]'
+      SHOW_DEMO_DATA: ${SHOW_DEMO_DATA:-false}
     volumes:
       - models:/models
+
+  # Раз в сутки: сбор мероприятий с сайтов из backend/data/sources.yaml и проверка ссылок.
+  collector:
+    build: ./backend
+    restart: unless-stopped
+    depends_on: [api]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://navigator:${POSTGRES_PASSWORD}@db:5432/navigator
+      FASTEMBED_CACHE_PATH: /models
+    volumes:
+      - models:/models
+    command: >-
+      sh -c "sleep 120; while true; do
+      python -m app.collect run; python -m app.collect check-links;
+      sleep ${COLLECT_INTERVAL_SECONDS:-86400}; done"
 
   web:
     restart: unless-stopped
