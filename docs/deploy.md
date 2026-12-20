@@ -31,7 +31,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 | Переменная | Зачем |
 |---|---|
 | `JWT_SECRET` | подпись токенов; при `ENVIRONMENT=production` сервис не стартует со значением из репозитория |
-| `DEMO_LOGIN_ENABLED` | кнопки демо-входа по ролям; для показа на защите оставить `true`, для реальных пользователей — `false` |
+| `DEMO_LOGIN_ENABLED` | подсказка с демо-аккаунтом на экране входа и быстрый вход `/api/auth/demo/{role}`; для показа на защите оставить `true`, для реальных пользователей — `false` |
 | `OPENROUTER_API_KEY` | без ключа объяснения и ответы ассистента собираются по шаблону из тех же источников |
 | `SHOW_DEMO_DATA` | учебные события с придуманными датами; в `docker-compose.prod.yml` по умолчанию `false` |
 | `EMBEDDINGS_BACKEND` | `auto` (модель fastembed, при недоступности — хеширующий эмбеддер), `fastembed` или `hashing` |

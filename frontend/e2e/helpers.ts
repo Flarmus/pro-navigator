@@ -10,6 +10,9 @@ export const ROLE_BUTTON = {
 export async function loginAs(page: Page, role: keyof typeof ROLE_BUTTON) {
   await page.goto('/')
   await page.getByText(ROLE_BUTTON[role], { exact: true }).click()
+  await expect(page).toHaveURL(new RegExp(`/login\\?role=${role}`))
+  await page.getByRole('button', { name: 'Подставить демо-данные' }).click()
+  await page.getByRole('button', { name: 'Войти', exact: true }).click()
   await expect(page).toHaveURL(/\/app/)
 }
 

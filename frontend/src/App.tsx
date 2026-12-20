@@ -8,6 +8,7 @@ import GraphQuality from './pages/admin/GraphQuality'
 import Moderation from './pages/admin/Moderation'
 import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
+import Login from './pages/Login'
 import StudentDetail from './pages/counselor/StudentDetail'
 import Students from './pages/counselor/Students'
 import PartnerDashboard from './pages/partner/Dashboard'
@@ -25,7 +26,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
         <Loader2 className="size-6 animate-spin text-slate-400" aria-label="Загрузка" />
       </div>
     )
-  return user ? children : <Navigate to="/" replace />
+  return user ? children : <Navigate to="/login" replace />
 }
 
 function RoleHome() {
@@ -47,6 +48,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
+      <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login />} />
       <Route
         path="/app"
         element={

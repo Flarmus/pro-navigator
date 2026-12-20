@@ -1,13 +1,13 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, startTransition, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { api, tokenStore, type Role, type User } from './api'
+import { api, tokenStore, type User } from './api'
 
 interface AuthState {
   user: User | null
   loading: boolean
-  demoLogin: (role: Role) => Promise<void>
+  login: (email: string, password: string) => Promise<void>
   logout: () => void
 }
 
@@ -26,10 +26,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     retry: false,
   })
 
-  const demoLogin = useCallback(
-    async (role: Role) => {
-      const { access_token } = await api<{ access_token: string }>(`/auth/demo/${role}`, {
+  const signIn = useCallback(
+    async (path: string, body?: object) => {
+      const { access_token } = await api<{ access_token: string }>(path, {
         method: 'POST',
+        body: body ? JSON.stringify(body) : undefined,
       })
       tokenStore.set(access_token)
       await qc.fetchQuery({ queryKey: ['me', access_token], queryFn: () => api<User>('/auth/me') })
@@ -38,21 +39,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [qc],
   )
 
+  const login = useCallback(
+    (email: string, password: string) => signIn('/auth/login', { email, password }),
+    [signIn],
+  )
+
   const logout = useCallback(() => {
+    // Роутер меняет адрес в переходе (startTransition). Сброс токена кладём в тот же переход,
+    // иначе защищённый маршрут успеет перерисоваться без пользователя и уведёт на экран входа.
     tokenStore.set(null)
-    setToken(null)
+    startTransition(() => {
+      navigate('/', { replace: true })
+      setToken(null)
+    })
     qc.clear()
-    navigate('/', { replace: true })
   }, [qc, navigate])
 
   const value = useMemo<AuthState>(
     () => ({
       user: token === null || me.isError ? null : (me.data ?? null),
       loading: token !== null && me.isLoading,
-      demoLogin,
+      login,
       logout,
     }),
-    [token, me.data, me.isError, me.isLoading, demoLogin, logout],
+    [token, me.data, me.isError, me.isLoading, login, logout],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
