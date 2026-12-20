@@ -15,6 +15,8 @@ services:
       FASTEMBED_CACHE_PATH: /models
       CORS_ORIGINS: '["https://${DOMAIN}"]'
       SHOW_DEMO_DATA: ${SHOW_DEMO_DATA:-false}
+      # Демо-аккаунты с паролем из репозитория в боевой системе закрыты; для показа включить явно.
+      DEMO_LOGIN_ENABLED: ${DEMO_LOGIN_ENABLED:-false}
     volumes:
       - models:/models
 

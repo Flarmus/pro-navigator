@@ -120,6 +120,18 @@ export default function Login() {
             </button>
           </form>
 
+          {role !== 'admin' && (
+            <p className="mt-6 text-center text-[0.9375rem] text-slate-500">
+              Нет аккаунта?{' '}
+              <Link
+                to={role ? `/register?role=${role}` : '/register'}
+                className="font-medium text-slate-900 underline underline-offset-4"
+              >
+                Зарегистрироваться
+              </Link>
+            </p>
+          )}
+
           {health.data?.demo_login && (
             <div className="panel mt-8 p-4 text-sm">
               <p className="eyebrow">Демо-доступ</p>

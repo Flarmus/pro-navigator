@@ -32,9 +32,10 @@ from app.models.journey import (
     StepOrigin,
     StepStatus,
 )
-from app.models.user import Role, User
+from app.models.user import AccountStatus, Role, User
 
 __all__ = [
+    "AccountStatus",
     "CollectorRun",
     "Comment",
     "DataOrigin",

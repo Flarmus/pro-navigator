@@ -2,6 +2,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (
+    admin,
     assistant,
     auth,
     counselor,
@@ -44,6 +45,7 @@ def create_app() -> FastAPI:
     api.include_router(counselor.router)
     api.include_router(partner.router)
     api.include_router(partner.moderation)
+    api.include_router(admin.router)
     app.include_router(api)
     return app
 

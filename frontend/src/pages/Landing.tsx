@@ -137,8 +137,8 @@ export default function Landing() {
           <Link to="/login" className="btn btn-secondary min-h-10 px-4 text-[0.9375rem]">
             Войти
           </Link>
-          <Link to="/login?role=student" className="btn btn-primary min-h-10 px-4 text-[0.9375rem]">
-            Начать
+          <Link to="/register" className="btn btn-primary min-h-10 px-4 text-[0.9375rem]">
+            Регистрация
           </Link>
         </div>
       </header>

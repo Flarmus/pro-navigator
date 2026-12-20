@@ -9,6 +9,7 @@ import {
   MessageSquareText,
   Network,
   ShieldCheck,
+  UserCheck,
   Users,
 } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
@@ -35,6 +36,7 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof Compass }[]> =
   admin: [
     { to: '/app', label: 'Качество', icon: ShieldCheck },
     { to: '/app/moderation', label: 'Модерация', icon: ClipboardCheck },
+    { to: '/app/applications', label: 'Заявки', icon: UserCheck },
     { to: '/app/graph', label: 'Граф', icon: Network },
   ],
 }

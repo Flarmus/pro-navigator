@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.security import API_SCOPE, decode_access_token
 from app.db.session import get_db
-from app.models.user import Role, User
+from app.models.user import AccountStatus, Role, User
 
 DbSession = Annotated[Session, Depends(get_db)]
 bearer = HTTPBearer(auto_error=False)
@@ -34,7 +34,8 @@ def get_current_user(
             status.HTTP_403_FORBIDDEN, "Ключ интеграции действует только для API партнёра"
         )
     user = db.get(User, user_id)
-    if user is None:
+    # Заблокированный или ещё не одобренный аккаунт теряет доступ даже с выданным токеном
+    if user is None or user.status is not AccountStatus.ACTIVE:
         raise unauthorized
     return user
 

@@ -4,11 +4,14 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 
 import AppShell from './components/AppShell'
 import { useAuth } from './lib/auth'
+import Applications from './pages/admin/Applications'
 import GraphQuality from './pages/admin/GraphQuality'
 import Moderation from './pages/admin/Moderation'
 import GraphExplorer from './pages/GraphExplorer'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
+import Privacy from './pages/Privacy'
+import Register from './pages/Register'
 import StudentDetail from './pages/counselor/StudentDetail'
 import Students from './pages/counselor/Students'
 import PartnerDashboard from './pages/partner/Dashboard'
@@ -49,6 +52,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
       <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login />} />
+      <Route path="/register" element={user ? <Navigate to="/app" replace /> : <Register />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route
         path="/app"
         element={
@@ -66,6 +71,7 @@ export default function App() {
         <Route path="opportunities/:id" element={<OpportunityForm />} />
         <Route path="import" element={<PartnerImport />} />
         <Route path="moderation" element={<Moderation />} />
+        <Route path="applications" element={<Applications />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

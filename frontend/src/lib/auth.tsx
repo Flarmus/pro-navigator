@@ -2,12 +2,14 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { createContext, startTransition, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { api, tokenStore, type User } from './api'
+import { api, tokenStore, type RegisterBody, type RegisterResult, type User } from './api'
 
 interface AuthState {
   user: User | null
   loading: boolean
   login: (email: string, password: string) => Promise<void>
+  /** Регистрация. Школьник сразу входит; заявка профориентолога или партнёра ждёт одобрения. */
+  register: (body: RegisterBody) => Promise<RegisterResult>
   logout: () => void
 }
 
@@ -26,17 +28,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     retry: false,
   })
 
+  const acceptToken = useCallback(
+    async (access_token: string) => {
+      tokenStore.set(access_token)
+      await qc.fetchQuery({ queryKey: ['me', access_token], queryFn: () => api<User>('/auth/me') })
+      setToken(access_token)
+    },
+    [qc],
+  )
+
   const signIn = useCallback(
     async (path: string, body?: object) => {
       const { access_token } = await api<{ access_token: string }>(path, {
         method: 'POST',
         body: body ? JSON.stringify(body) : undefined,
       })
-      tokenStore.set(access_token)
-      await qc.fetchQuery({ queryKey: ['me', access_token], queryFn: () => api<User>('/auth/me') })
-      setToken(access_token)
+      await acceptToken(access_token)
     },
-    [qc],
+    [acceptToken],
+  )
+
+  const register = useCallback(
+    async (body: RegisterBody) => {
+      const result = await api<RegisterResult>('/auth/register', { method: 'POST', body: JSON.stringify(body) })
+      if (result.access_token) await acceptToken(result.access_token)
+      return result
+    },
+    [acceptToken],
   )
 
   const login = useCallback(
@@ -60,9 +78,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: token === null || me.isError ? null : (me.data ?? null),
       loading: token !== null && me.isLoading,
       login,
+      register,
       logout,
     }),
-    [token, me.data, me.isError, me.isLoading, login, logout],
+    [token, me.data, me.isError, me.isLoading, login, register, logout],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

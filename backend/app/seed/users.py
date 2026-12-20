@@ -9,12 +9,14 @@ from app.models.graph import Organization
 from app.models.user import Role, User
 
 DEMO_PASSWORD = "demo12345"
+# Код класса демо-профориентолога: по нему новый школьник попадает в её список.
+DEMO_CLASS_CODE = "DEMO9A"
 
 
 def seed_users(db: Session) -> dict[Role, User]:
     """Создаёт (или находит) демо-аккаунты. Идемпотентно."""
     profiles: dict[Role, dict[str, object]] = {
-        Role.COUNSELOR: {"full_name": "Ирина Сергеевна Миронова"},
+        Role.COUNSELOR: {"full_name": "Ирина Сергеевна Миронова", "class_code": DEMO_CLASS_CODE},
         Role.STUDENT: {
             "full_name": "Артём Волков",
             "grade": 9,

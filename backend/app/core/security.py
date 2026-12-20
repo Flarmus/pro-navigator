@@ -1,3 +1,4 @@
+import secrets
 from datetime import UTC, datetime, timedelta
 
 import bcrypt
@@ -46,3 +47,20 @@ def decode_access_token(token: str) -> dict[str, str]:
         token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]
     )
     return data
+
+
+# Код класса без похожих символов (0/O, 1/I/L), чтобы его можно было продиктовать.
+_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+
+
+def generate_class_code(length: int = 8) -> str:
+    return "".join(secrets.choice(_CODE_ALPHABET) for _ in range(length))
+
+
+def password_problem(password: str, email: str) -> str | None:
+    """Причина, по которой пароль слабый, или None. Длина проверяется схемой запроса."""
+    if not any(c.isalpha() for c in password) or not any(c.isdigit() for c in password):
+        return "Пароль должен содержать буквы и цифры"
+    if password.lower() in email.lower() or len(set(password)) < 4:
+        return "Пароль слишком простой"
+    return None

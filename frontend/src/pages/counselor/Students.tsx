@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { AlertCircle, ChevronRight, Loader2, Search } from 'lucide-react'
+import { AlertCircle, Check, ChevronRight, Copy, Loader2, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -13,6 +13,39 @@ function ago(iso: string | null) {
   if (days <= 0) return 'сегодня'
   if (days === 1) return 'вчера'
   return `${days} дн. назад`
+}
+
+function ClassCode() {
+  const code = useQuery({
+    queryKey: ['class-code'],
+    queryFn: () => api<{ code: string }>('/counselor/class-code'),
+    staleTime: Infinity,
+  })
+  const [copied, setCopied] = useState(false)
+  if (!code.data) return null
+  const link = `${window.location.origin}/register?role=student&code=${code.data.code}`
+  return (
+    <section className="panel flex flex-wrap items-center justify-between gap-3 p-4" aria-label="Код класса">
+      <div>
+        <p className="eyebrow">Код класса</p>
+        <p className="mt-1 font-mono text-xl font-semibold tracking-widest">{code.data.code}</p>
+        <p className="mt-1 text-xs text-slate-500">Ученик вводит его при регистрации и сразу попадает в ваш список</p>
+      </div>
+      <button
+        type="button"
+        onClick={() =>
+          navigator.clipboard?.writeText(link).then(
+            () => setCopied(true),
+            () => setCopied(false),
+          )
+        }
+        className="btn btn-outline min-h-10 text-[0.9375rem]"
+      >
+        {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+        {copied ? 'Ссылка скопирована' : 'Скопировать ссылку'}
+      </button>
+    </section>
+  )
 }
 
 export default function Students() {
@@ -42,6 +75,8 @@ export default function Students() {
           {students.data.length} учеников · {attention} требуют внимания
         </p>
       </header>
+
+      <ClassCode />
 
       <div className="flex gap-2">
         <label className="relative flex-1">

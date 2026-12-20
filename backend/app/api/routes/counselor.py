@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import DbSession, can_view, require_roles
+from app.api.routes.admin import unique_class_code
 from app.api.routes.routes import accessible_hypothesis, as_route, route_options
 from app.diagnostics.service import latest_diagnostic
 from app.models.journey import (
@@ -21,6 +22,7 @@ from app.models.journey import (
 )
 from app.models.user import Role, User
 from app.planning import editor
+from app.schemas.auth import ClassCodeOut
 from app.schemas.counselor import (
     CommentIn,
     HypothesisSummary,
@@ -89,6 +91,15 @@ def _flags(
     if not feedbacks:
         flags.append("Ещё не было проб")
     return flags
+
+
+@router.get("/class-code", response_model=ClassCodeOut)
+def class_code(db: DbSession, user: User = Depends(require_roles(Role.COUNSELOR))) -> ClassCodeOut:
+    """Код, по которому школьники при регистрации попадают в список этого профориентолога."""
+    if user.class_code is None:
+        user.class_code = unique_class_code(db)
+        db.commit()
+    return ClassCodeOut(code=user.class_code)
 
 
 @router.get("/students", response_model=list[StudentSummary])
