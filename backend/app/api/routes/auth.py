@@ -1,8 +1,9 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy import select
 
 from app.api.deps import CurrentUser, DbSession
 from app.core.config import get_settings
+from app.core.ratelimit import RateLimiter
 from app.core.security import create_access_token, verify_password
 from app.models.user import Role, User
 from app.schemas.auth import LoginRequest, TokenResponse, UserOut
@@ -18,14 +19,26 @@ DEMO_ACCOUNTS: dict[Role, str] = {
 }
 
 
+# 10 неудачных попыток входа за 5 минут на пару «адрес клиента + email».
+login_limiter = RateLimiter(limit=10, window=300)
+
+
 def _token_for(user: User) -> TokenResponse:
     return TokenResponse(access_token=create_access_token(str(user.id), user.role.value))
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(body: LoginRequest, db: DbSession) -> TokenResponse:
-    user = db.scalar(select(User).where(User.email == body.email.lower()))
-    if user is None or not verify_password(body.password, user.password_hash):
+def login(body: LoginRequest, db: DbSession, request: Request) -> TokenResponse:
+    email = body.email.lower()
+    client = request.client.host if request.client else "unknown"
+    key = f"{client}|{email}"
+    user = db.scalar(select(User).where(User.email == email))
+    password_ok = verify_password(body.password, user.password_hash if user else None)
+    if user is None or not password_ok:
+        if not login_limiter.hit(key):
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS, "Слишком много попыток входа, подождите 5 минут"
+            )
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Неверный email или пароль")
     return _token_for(user)
 

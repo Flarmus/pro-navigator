@@ -30,7 +30,7 @@
 | Данные | PostgreSQL 16, SQLAlchemy 2, Alembic, pgvector |
 | ИИ | Мультиязычные эмбеддинги (fastembed), гибридный поиск pgvector + Postgres FTS, RAG по графу возможностей, LLM через OpenRouter (бесплатные модели) с офлайн-режимом |
 | Веб | React, TypeScript, Vite, Tailwind CSS, PWA |
-| Качество | pytest, ruff, mypy, ESLint, Playwright, GitHub Actions |
+| Качество | pytest, Vitest, ruff, mypy, ESLint, Playwright, npm audit, GitHub Actions |
 
 ## Дизайн
 
@@ -206,9 +206,11 @@ docs/       Архитектура и решения
 
 ## Тестирование
 
-- **pytest** — 50+ тестов API и логики на реальном Postgres с pgvector, включая порог качества ИИ.
+- **pytest** — 60+ тестов API и логики на реальном Postgres с pgvector, включая порог качества ИИ.
+- **Vitest** — юнит-тесты клиентской логики: импорт результатов внешней диагностики, обработка ошибок API.
 - **Playwright** — сквозные сценарии всех четырёх ролей на эмуляции телефона: от диагностики до отзыва, правка маршрута профориентологом, публикация события партнёром через модерацию, импорт CSV.
 - **Статический анализ** — ruff, mypy в строгом режиме, ESLint и TypeScript.
+- **Безопасность** — `npm audit` в CI, ограничение попыток входа, заголовки безопасности (CSP, HSTS), контейнер API без root. Итоги аудита — [docs/audit.md](docs/audit.md).
 
 ## Данные
 

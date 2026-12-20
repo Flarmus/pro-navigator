@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.api.routes.auth import login_limiter
 from app.models.user import Role
 from app.seed.users import DEMO_PASSWORD, seed_users
 
@@ -35,6 +36,22 @@ def test_password_login(client: TestClient, db: Session) -> None:
         "/api/auth/login", json={"email": "student@demo.navigator", "password": "wrong"}
     )
     assert bad.status_code == 401
+
+
+def test_login_unknown_email_is_401(client: TestClient, db: Session) -> None:
+    _seed(db)
+    resp = client.post("/api/auth/login", json={"email": "nobody@demo.navigator", "password": "x"})
+    assert resp.status_code == 401
+
+
+def test_login_rate_limit(client: TestClient, db: Session) -> None:
+    _seed(db)
+    login_limiter.reset()
+    body = {"email": "student@demo.navigator", "password": "wrong"}
+    codes = [client.post("/api/auth/login", json=body).status_code for _ in range(11)]
+    assert codes[:10] == [401] * 10
+    assert codes[10] == 429
+    login_limiter.reset()
 
 
 def test_me_requires_token(client: TestClient) -> None:

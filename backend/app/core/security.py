@@ -10,7 +10,15 @@ def hash_password(password: str) -> str:
     return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
 
-def verify_password(password: str, password_hash: str) -> bool:
+# Хеш-заглушка: при входе с несуществующим email всё равно считаем bcrypt,
+# чтобы по времени ответа нельзя было узнать, зарегистрирован ли адрес.
+_DUMMY_HASH = bcrypt.hashpw(b"timing-equalizer", bcrypt.gensalt()).decode()
+
+
+def verify_password(password: str, password_hash: str | None) -> bool:
+    if password_hash is None:
+        bcrypt.checkpw(password.encode(), _DUMMY_HASH.encode())
+        return False
     try:
         return bcrypt.checkpw(password.encode(), password_hash.encode())
     except ValueError:
