@@ -32,7 +32,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 | Переменная | Зачем |
 |---|---|
 | `JWT_SECRET` | подпись токенов; при `ENVIRONMENT=production` сервис не стартует со значением из репозитория |
-| `DEMO_LOGIN_ENABLED` | подсказка с демо-аккаунтом на экране входа и быстрый вход `/api/auth/demo/{role}`; для показа на защите `true`; в боевой системе `false` (по умолчанию в `docker-compose.prod.yml`), тогда демо-аккаунты не пускают и по паролю |
+| `DEMO_LOGIN_ENABLED` | вход в демо-аккаунты по паролю и быстрый вход `/api/auth/demo/{role}`; для показа на защите `true`; в боевой системе `false` (по умолчанию в `docker-compose.prod.yml`), тогда демо-аккаунты не пускают и по паролю |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | почта оператора для писем восстановления пароля; без `SMTP_HOST` письма в продакшене не уходят (ошибка в логе API) |
 | `PUBLIC_URL` | адрес сайта в ссылках из писем; в `docker-compose.prod.yml` берётся из `DOMAIN` |
 | `OPENROUTER_API_KEY` | без ключа объяснения и ответы ассистента собираются по шаблону из тех же источников |
