@@ -29,6 +29,8 @@ def verify_password(password: str, password_hash: str | None) -> bool:
 
 
 API_SCOPE = "partner-api"
+# Промежуточный токен между паролем и кодом из письма: открывает только /auth/login/verify
+MFA_SCOPE = "mfa"
 
 
 def create_access_token(
@@ -83,3 +85,11 @@ def new_reset_token() -> tuple[str, str]:
 
 def hash_reset_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def new_login_code() -> str:
+    return f"{secrets.randbelow(10**6):06d}"
+
+
+def hash_login_code(user_id: str, code: str) -> str:
+    return hashlib.sha256(f"{user_id}:{code}".encode()).hexdigest()

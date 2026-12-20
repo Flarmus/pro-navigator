@@ -37,7 +37,7 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof Compass }[]> =
   admin: [
     { to: '/app', label: 'Качество', icon: ShieldCheck },
     { to: '/app/moderation', label: 'Модерация', icon: ClipboardCheck },
-    { to: '/app/applications', label: 'Заявки', icon: UserCheck },
+    { to: '/app/users', label: 'Люди', icon: UserCheck },
     { to: '/app/audit', label: 'Журнал', icon: ScrollText },
     { to: '/app/graph', label: 'Граф', icon: Network },
   ],

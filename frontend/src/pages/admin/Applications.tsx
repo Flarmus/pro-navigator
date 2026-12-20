@@ -114,8 +114,7 @@ export default function Applications() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Заявки на доступ</h1>
-        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
+        <p className="muted text-[0.9375rem] leading-relaxed">
           Профориентологи видят данные учеников, партнёры публикуют события. Поэтому их аккаунты открываются только после проверки.
         </p>
       </header>

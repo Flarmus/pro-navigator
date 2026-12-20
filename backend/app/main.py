@@ -68,6 +68,7 @@ def create_app() -> FastAPI:
     api.include_router(partner.moderation)
     api.include_router(admin.router)
     api.include_router(admin.audit_router)
+    api.include_router(admin.users_router)
     api.include_router(account.router)
     app.include_router(api)
     return app

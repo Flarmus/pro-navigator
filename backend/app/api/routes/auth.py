@@ -1,5 +1,8 @@
+import hmac
+import uuid
 from datetime import UTC, datetime, timedelta
 
+import jwt
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -10,19 +13,25 @@ from app.core.config import get_settings
 from app.core.mail import send_mail
 from app.core.ratelimit import RateLimiter
 from app.core.security import (
+    MFA_SCOPE,
     create_access_token,
+    decode_access_token,
+    hash_login_code,
     hash_password,
     hash_reset_token,
+    new_login_code,
     new_reset_token,
     password_problem,
     verify_password,
 )
-from app.models.audit import PasswordResetToken
+from app.models.audit import LoginCode, PasswordResetToken
 from app.models.graph import Municipality, Organization
 from app.models.user import AccountStatus, Role, User
 from app.schemas.auth import (
+    CodeRequest,
     ForgotRequest,
     LoginRequest,
+    LoginResponse,
     OptionOut,
     RegisterOptions,
     RegisterRequest,
@@ -61,8 +70,11 @@ def _token_for(user: User) -> TokenResponse:
     return TokenResponse(access_token=create_access_token(str(user.id), user.role.value))
 
 
-@router.post("/login", response_model=TokenResponse)
-def login(body: LoginRequest, db: DbSession, request: Request) -> TokenResponse:
+@router.post("/login", response_model=LoginResponse)
+def login(
+    body: LoginRequest, db: DbSession, request: Request, tasks: BackgroundTasks
+) -> LoginResponse:
+    """Вход по паролю. Администратору после пароля приходит одноразовый код на почту."""
     email = body.email.lower()
     client = request.client.host if request.client else "unknown"
     key = f"{client}|{email}"
@@ -81,8 +93,87 @@ def login(body: LoginRequest, db: DbSession, request: Request) -> TokenResponse:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Неверный email или пароль")
     if user.status is not AccountStatus.ACTIVE:
         raise HTTPException(status.HTTP_403_FORBIDDEN, BLOCKED_MESSAGE[user.status])
+    if user.role is Role.ADMIN and email not in DEMO_ACCOUNTS.values():
+        return _send_login_code(db, user, tasks)
     audit.record("auth.login", user)
-    return _token_for(user)
+    return LoginResponse(access_token=_token_for(user).access_token)
+
+
+def _send_login_code(db: Session, user: User, tasks: BackgroundTasks) -> LoginResponse:
+    settings = get_settings()
+    now = datetime.now(UTC)
+    # Прежние неиспользованные коды гаснут: действует только последний
+    for old in db.scalars(
+        select(LoginCode).where(LoginCode.user_id == user.id, LoginCode.used_at.is_(None))
+    ):
+        old.used_at = now
+    code = new_login_code()
+    db.add(
+        LoginCode(
+            user_id=user.id,
+            code_hash=hash_login_code(str(user.id), code),
+            expires_at=now + timedelta(minutes=settings.login_code_minutes),
+        )
+    )
+    db.commit()
+    audit.record("auth.code_sent", user)
+    tasks.add_task(
+        send_mail,
+        user.email,
+        f"Код входа: {code}",
+        f"Код для входа в «Профессиональный навигатор»: {code}\n\n"
+        f"Он действует {settings.login_code_minutes} минут. Если вы не входили в систему, "
+        "срочно смените пароль и сообщите оператору.",
+    )
+    return LoginResponse(
+        code_required=True,
+        code_token=create_access_token(
+            str(user.id),
+            user.role.value,
+            minutes=settings.login_code_minutes,
+            scope=MFA_SCOPE,
+        ),
+    )
+
+
+MAX_CODE_ATTEMPTS = 5
+
+
+@router.post("/login/verify", response_model=LoginResponse)
+def verify_login_code(body: CodeRequest, db: DbSession) -> LoginResponse:
+    """Второй шаг входа администратора: код из письма."""
+    expired = HTTPException(
+        status.HTTP_401_UNAUTHORIZED, "Время на ввод кода вышло. Войдите заново"
+    )
+    try:
+        payload = decode_access_token(body.code_token)
+        user_id = uuid.UUID(payload["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise expired from None
+    if payload.get("scope") != MFA_SCOPE:
+        raise expired
+    user = db.get(User, user_id)
+    record = db.scalar(
+        select(LoginCode)
+        .where(LoginCode.user_id == user_id, LoginCode.used_at.is_(None))
+        .order_by(LoginCode.id.desc())
+    )
+    if user is None or user.status is not AccountStatus.ACTIVE or record is None:
+        raise expired
+    if record.expires_at < datetime.now(UTC) or record.attempts >= MAX_CODE_ATTEMPTS:
+        raise expired
+    record.attempts += 1
+    if not hmac.compare_digest(record.code_hash, hash_login_code(str(user.id), body.code.strip())):
+        db.commit()
+        audit.record("auth.code_failed", user)
+        left = MAX_CODE_ATTEMPTS - record.attempts
+        if left <= 0:
+            raise expired
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, f"Неверный код. Осталось попыток: {left}")
+    record.used_at = datetime.now(UTC)
+    db.commit()
+    audit.record("auth.login", user, detail={"second_factor": "email"})
+    return LoginResponse(access_token=_token_for(user).access_token)
 
 
 @router.get("/register/options", response_model=RegisterOptions)
@@ -260,8 +351,8 @@ def forgot_password(
     return {"detail": FORGOT_MESSAGE}
 
 
-@router.post("/password/reset", response_model=TokenResponse)
-def reset_password(body: ResetRequest, db: DbSession) -> TokenResponse:
+@router.post("/password/reset", response_model=LoginResponse)
+def reset_password(body: ResetRequest, db: DbSession) -> LoginResponse:
     """Новый пароль по ссылке из письма. Все прежние входы на других устройствах закрываются."""
     now = datetime.now(UTC)
     record = db.scalar(
@@ -282,9 +373,16 @@ def reset_password(body: ResetRequest, db: DbSession) -> TokenResponse:
         )
     if problem := password_problem(body.password, user.email):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, problem)
+    if user.role is Role.ADMIN and len(body.password) < 12:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            "Пароль администратора должен быть не короче 12 символов",
+        )
 
     user.password_hash = hash_password(body.password)
     user.sessions_valid_after = now
+    if user.application.get("invited"):
+        user.application = {k: v for k, v in user.application.items() if k != "invited"}
     # Остальные непогашенные ссылки этого пользователя тоже перестают работать
     for other in db.scalars(
         select(PasswordResetToken).where(
@@ -294,7 +392,10 @@ def reset_password(body: ResetRequest, db: DbSession) -> TokenResponse:
         other.used_at = now
     db.commit()
     audit.record("auth.password_reset", user)
-    return _token_for(user)
+    # Администратор после смены пароля входит заново, с кодом из письма
+    if user.role is Role.ADMIN:
+        return LoginResponse()
+    return LoginResponse(access_token=_token_for(user).access_token)
 
 
 @router.post("/logout-all", response_model=TokenResponse)

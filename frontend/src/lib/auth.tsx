@@ -7,12 +7,20 @@ import { api, tokenStore, type RegisterBody, type RegisterResult, type User } fr
 interface AuthState {
   user: User | null
   loading: boolean
-  login: (email: string, password: string) => Promise<void>
+  /** Вход по паролю. Для администратора возвращает токен шага с кодом из письма. */
+  login: (email: string, password: string) => Promise<{ codeToken: string } | null>
+  verifyCode: (codeToken: string, code: string) => Promise<void>
   /** Регистрация. Школьник сразу входит; заявка профориентолога или партнёра ждёт одобрения. */
   register: (body: RegisterBody) => Promise<RegisterResult>
   logout: () => void
   /** Принять новый токен (после «выйти на всех устройствах» или смены пароля). */
   acceptToken: (token: string) => Promise<void>
+}
+
+interface LoginResult {
+  access_token: string | null
+  code_required: boolean
+  code_token: string | null
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -40,14 +48,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const signIn = useCallback(
-    async (path: string, body?: object) => {
-      const { access_token } = await api<{ access_token: string }>(path, {
-        method: 'POST',
-        body: body ? JSON.stringify(body) : undefined,
-      })
-      await acceptToken(access_token)
+    async (path: string, body: object) => {
+      const res = await api<LoginResult>(path, { method: 'POST', body: JSON.stringify(body) })
+      if (res.code_required && res.code_token) return { codeToken: res.code_token }
+      if (!res.access_token) throw new Error('Не удалось войти')
+      await acceptToken(res.access_token)
+      return null
     },
     [acceptToken],
+  )
+
+  const verifyCode = useCallback(
+    async (codeToken: string, code: string) => {
+      await signIn('/auth/login/verify', { code_token: codeToken, code })
+    },
+    [signIn],
   )
 
   const register = useCallback(
@@ -80,11 +95,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: token === null || me.isError ? null : (me.data ?? null),
       loading: token !== null && me.isLoading,
       login,
+      verifyCode,
       register,
       logout,
       acceptToken,
     }),
-    [token, me.data, me.isError, me.isLoading, login, register, logout, acceptToken],
+    [token, me.data, me.isError, me.isLoading, login, verifyCode, register, logout, acceptToken],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

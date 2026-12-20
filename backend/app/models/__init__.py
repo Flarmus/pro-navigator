@@ -1,7 +1,7 @@
 """Все модели импортируются здесь, чтобы Alembic видел полную схему."""
 
 from app.models.ai import LLMCache
-from app.models.audit import AccessLog, PasswordResetToken
+from app.models.audit import AccessLog, LoginCode, PasswordResetToken
 from app.models.collect import CollectorRun, SeenPage
 from app.models.graph import (
     DataOrigin,
@@ -50,6 +50,7 @@ __all__ = [
     "HypothesisEvent",
     "HypothesisStatus",
     "LLMCache",
+    "LoginCode",
     "Municipality",
     "Opportunity",
     "OpportunityFormat",

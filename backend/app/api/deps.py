@@ -29,6 +29,9 @@ def get_current_user(
         user_id = uuid.UUID(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise unauthorized from None
+    # Токен между паролем и кодом из письма ещё не даёт входа
+    if payload.get("scope") not in (None, API_SCOPE):
+        raise unauthorized
     # Ключ интеграции партнёра открывает только API партнёра
     if payload.get("scope") == API_SCOPE and not request.url.path.startswith("/api/partner/"):
         raise HTTPException(

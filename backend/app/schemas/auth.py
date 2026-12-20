@@ -13,6 +13,20 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class LoginResponse(BaseModel):
+    """Либо токен входа, либо требование ввести код из письма (для администраторов)."""
+
+    access_token: str | None = None
+    token_type: str = "bearer"
+    code_required: bool = False
+    code_token: str | None = None
+
+
+class CodeRequest(BaseModel):
+    code_token: str
+    code: str = Field(min_length=4, max_length=12)
+
+
 class ForgotRequest(BaseModel):
     email: EmailStr
 
@@ -124,3 +138,17 @@ class AccessLogOut(BaseModel):
 
 class DeleteAccountIn(BaseModel):
     password: str
+
+
+class AdminOut(BaseModel):
+    id: uuid.UUID
+    email: str
+    full_name: str
+    invited: bool
+    is_me: bool
+    created_at: datetime
+
+
+class InviteAdminIn(BaseModel):
+    email: EmailStr
+    full_name: str = Field(min_length=2, max_length=255)
