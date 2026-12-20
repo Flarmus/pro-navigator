@@ -32,6 +32,12 @@
 | Веб | React, TypeScript, Vite, Tailwind CSS, PWA |
 | Качество | pytest, ruff, mypy, ESLint, Playwright, GitHub Actions |
 
+## Дизайн
+
+<img src="docs/screenshots/landing.jpg" alt="Главная страница">
+
+Светлый «бумажный» интерфейс: тёплые нейтральные цвета, чернильные кнопки-капсулы и единственный акцент — спокойный голубой. Для текста интерфейса используется гротеск [Onest](https://fonts.google.com/specimen/Onest), для заголовков и цифр — антиква [Literata](https://fonts.google.com/specimen/Literata) с оптическими размерами; оба шрифта открытые, поддерживают кириллицу и подключаются из npm без внешних CDN. Дизайн-токены и компоненты (`btn`, `card`, `seg`, `pill`, `field`, `display`) описаны в [`frontend/src/index.css`](frontend/src/index.css).
+
 ## Быстрый старт
 
 ```bash

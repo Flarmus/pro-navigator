@@ -23,7 +23,7 @@ export default function Students() {
     queryFn: () => api<StudentSummary[]>('/counselor/students'),
   })
 
-  if (students.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+  if (students.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-slate-400" aria-label="Загрузка" />
   if (students.isError || !students.data) return <p role="alert">Не удалось загрузить список учеников.</p>
 
   const q = query.trim().toLowerCase()
@@ -37,8 +37,8 @@ export default function Students() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-bold">Мои подопечные</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Мои подопечные</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           {students.data.length} учеников · {attention} требуют внимания
         </p>
       </header>
@@ -46,23 +46,19 @@ export default function Students() {
       <div className="flex gap-2">
         <label className="relative flex-1">
           <span className="sr-only">Поиск</span>
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+          <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Имя или профессия"
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 text-base dark:border-slate-700 dark:bg-slate-900"
+            className="field rounded-full pl-10"
           />
         </label>
         <button
           type="button"
           aria-pressed={onlyAttention}
           onClick={() => setOnlyAttention(!onlyAttention)}
-          className={
-            onlyAttention
-              ? 'min-h-11 rounded-xl bg-amber-500 px-3 text-sm font-medium text-white'
-              : 'min-h-11 rounded-xl border border-slate-300 px-3 text-sm dark:border-slate-700'
-          }
+          className="pill min-h-11"
         >
           Внимание
         </button>
@@ -75,7 +71,7 @@ export default function Students() {
             <li key={s.id}>
               <Link
                 to={`/app/students/${s.id}`}
-                className="block rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                className="block card p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -93,7 +89,7 @@ export default function Students() {
                     {s.flags.map((f) => (
                       <li
                         key={f}
-                        className="flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200"
+                        className="flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-800"
                       >
                         <AlertCircle className="size-3" aria-hidden />
                         {f}
@@ -121,7 +117,7 @@ export default function Students() {
                       )}
                     </ul>
                     <div className="mt-3 flex items-center gap-2 text-xs text-slate-500">
-                      <div className="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-800">
+                      <div className="h-1.5 flex-1 rounded-full bg-slate-200">
                         <div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${pct}%` }} />
                       </div>
                       <span className="tabular-nums">

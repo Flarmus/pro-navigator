@@ -96,8 +96,8 @@ export default function Assistant() {
   return (
     <div className="flex min-h-[calc(100dvh-12rem)] flex-col">
       <header className="mb-4">
-        <h1 className="text-xl font-bold">Спроси про профессию</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Спроси про профессию</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           Ассистент отвечает только по данным графа возможностей области и показывает источники.
         </p>
       </header>
@@ -105,13 +105,13 @@ export default function Assistant() {
       <div className="flex-1 space-y-4">
         {turns.length === 0 && (
           <div className="space-y-2">
-            <p className="text-sm font-medium">Например:</p>
+            <p className="eyebrow">Например</p>
             {SUGGESTIONS.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => send(s)}
-                className="block min-h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-left text-sm dark:border-slate-800 dark:bg-slate-900"
+                className="group flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 text-left text-[0.9375rem] transition-colors hover:border-slate-300"
               >
                 {s}
               </button>
@@ -121,13 +121,13 @@ export default function Assistant() {
 
         {turns.map((turn, i) => (
           <div key={i} className="space-y-2">
-            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-700 px-4 py-2 text-sm text-white">
+            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-slate-900 px-4 py-2.5 text-[0.9375rem] text-white">
               {turn.question}
             </p>
             <div
               className={clsx(
-                'max-w-[92%] rounded-2xl rounded-bl-md border bg-white px-4 py-3 text-sm dark:bg-slate-900',
-                turn.error ? 'border-red-200 text-red-700' : 'border-slate-200 dark:border-slate-800',
+                'max-w-[92%] rounded-2xl rounded-bl-md border bg-white px-4 py-3 text-[0.9375rem] leading-relaxed',
+                turn.error ? 'border-red-200 text-red-700' : 'border-slate-200',
               )}
               aria-live="polite"
             >
@@ -156,7 +156,7 @@ export default function Assistant() {
       </div>
 
       <form
-        className="sticky bottom-20 mt-4 flex gap-2 rounded-2xl bg-slate-50 py-2 dark:bg-slate-950"
+        className="sticky bottom-20 mt-4 flex gap-2 bg-paper py-2 md:bottom-4"
         onSubmit={(e) => {
           e.preventDefault()
           send(question)
@@ -171,13 +171,13 @@ export default function Assistant() {
           onChange={(e) => setQuestion(e.target.value)}
           maxLength={500}
           placeholder="Задай вопрос о профессии"
-          className="min-h-12 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-base dark:border-slate-700 dark:bg-slate-900"
+          className="field min-h-12 flex-1 rounded-full px-5"
         />
         <button
           type="submit"
           disabled={question.trim().length < 3 || ask.isPending}
           aria-label="Отправить"
-          className="flex size-12 items-center justify-center rounded-xl bg-brand-700 text-white disabled:opacity-40"
+          className="btn btn-primary size-12 shrink-0 px-0"
         >
           <SendHorizontal className="size-5" aria-hidden />
         </button>

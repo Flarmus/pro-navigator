@@ -10,10 +10,10 @@ import { FORMAT_LABEL, PUBLICATION_LABEL } from '../../lib/types'
 
 const STATUS_TONE: Record<PublicationStatus, string> = {
   draft: 'bg-slate-100 text-slate-700',
-  pending: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200',
-  published: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
-  rejected: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200',
-  archived: 'bg-slate-100 text-slate-500 dark:bg-slate-800',
+  pending: 'bg-sky-100 text-sky-800',
+  published: 'bg-emerald-100 text-emerald-800',
+  rejected: 'bg-red-100 text-red-800',
+  archived: 'bg-slate-100 text-slate-500',
 }
 
 type Filter = 'all' | 'attention' | 'pending' | 'archived'
@@ -38,12 +38,12 @@ function OpportunityCard({ o }: { o: PartnerOpportunity }) {
   const live = o.status === 'published'
 
   return (
-    <li className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+    <li className="card p-4">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <span className={clsx('rounded-full px-2 py-0.5 font-medium', STATUS_TONE[o.status])}>{PUBLICATION_LABEL[o.status]}</span>
         <span className="text-slate-500">{FORMAT_LABEL[o.format]}</span>
         {o.in_routes > 0 && (
-          <span className="flex items-center gap-1 text-brand-700 dark:text-brand-500">
+          <span className="flex items-center gap-1 text-brand-700">
             <RouteIcon className="size-3" aria-hidden /> в маршрутах: {o.in_routes}
           </span>
         )}
@@ -59,7 +59,7 @@ function OpportunityCard({ o }: { o: PartnerOpportunity }) {
         <p
           className={clsx(
             'mt-2 rounded-lg px-3 py-2 text-xs',
-            o.freshness === 'stale' ? 'bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200' : 'bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200',
+            o.freshness === 'stale' ? 'bg-red-50 text-red-800' : 'bg-amber-50 text-amber-800',
           )}
         >
           {o.freshness === 'stale'
@@ -68,7 +68,7 @@ function OpportunityCard({ o }: { o: PartnerOpportunity }) {
         </p>
       )}
       {o.status === 'rejected' && o.moderation_comment && (
-        <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-800 dark:bg-red-950 dark:text-red-200">
+        <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-800">
           Модератор: {o.moderation_comment}
         </p>
       )}
@@ -83,12 +83,12 @@ function OpportunityCard({ o }: { o: PartnerOpportunity }) {
               type="button"
               onClick={() => confirm.mutate()}
               disabled={confirm.isPending}
-              className="flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-medium text-white"
+              className="btn btn-primary px-4 text-sm"
             >
               <CalendarCheck className="size-4" aria-hidden /> Данные актуальны
             </button>
           )}
-          <Link to={`/app/opportunities/${o.id}`} className="flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 px-4 text-sm dark:border-slate-700">
+          <Link to={`/app/opportunities/${o.id}`} className="btn btn-outline px-4 text-sm">
             <Pencil className="size-4" aria-hidden /> Изменить
           </Link>
           {askArchive ? (
@@ -115,7 +115,7 @@ function OpportunityCard({ o }: { o: PartnerOpportunity }) {
 function ApiKey() {
   const token = useMutation({ mutationFn: () => api<{ token: string; expires_days: number }>('/partner/token', { method: 'POST' }) })
   return (
-    <details className="rounded-2xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
+    <details className="card p-4 text-sm">
       <summary className="flex cursor-pointer items-center gap-2 font-medium">
         <KeyRound className="size-4" aria-hidden /> Интеграция по API
       </summary>
@@ -125,11 +125,11 @@ function ApiKey() {
       </p>
       {token.data ? (
         <>
-          <textarea readOnly value={token.data.token} rows={4} className="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-2 font-mono text-xs dark:border-slate-700 dark:bg-slate-950" aria-label="Ключ API" />
+          <textarea readOnly value={token.data.token} rows={4} className="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-2 font-mono text-xs" aria-label="Ключ API" />
           <p className="text-xs text-slate-500">Действует {token.data.expires_days} дней. Сохраните его — повторно ключ не показывается.</p>
         </>
       ) : (
-        <button type="button" onClick={() => token.mutate()} className="mt-2 min-h-11 rounded-xl border border-slate-300 px-4 dark:border-slate-700">
+        <button type="button" onClick={() => token.mutate()} className="btn btn-outline mt-2 px-4">
           Выпустить ключ
         </button>
       )}
@@ -142,7 +142,7 @@ export default function Dashboard() {
   const me = useQuery({ queryKey: ['partner-me'], queryFn: () => api<PartnerDashboard>('/partner/me') })
   const opps = useQuery({ queryKey: ['partner-opps'], queryFn: () => api<PartnerOpportunity[]>('/partner/opportunities') })
 
-  if (me.isLoading || opps.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+  if (me.isLoading || opps.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-slate-400" aria-label="Загрузка" />
   if (me.isError || opps.isError || !me.data || !opps.data) return <p role="alert">Не удалось загрузить кабинет партнёра.</p>
 
   const c = me.data.counts
@@ -165,32 +165,32 @@ export default function Dashboard() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs text-slate-500">Кабинет партнёра</p>
-        <h1 className="text-xl font-bold">{me.data.organization.short_name}</h1>
-        <p className="text-sm text-slate-500">{me.data.organization.name}</p>
+        <p className="mb-2 text-sm font-medium text-slate-500">Кабинет партнёра</p>
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">{me.data.organization.short_name}</h1>
+        <p className="muted mt-3 text-[0.9375rem]">{me.data.organization.name}</p>
       </header>
 
-      <section className="grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map((t) => (
           <div
             key={t.label}
             className={clsx(
-              'rounded-2xl border p-4',
-              t.warn ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950' : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900',
+              'rounded-xl border p-4 sm:p-5',
+              t.warn ? 'border-amber-200 bg-amber-50' : 'border-line bg-white',
             )}
           >
-            <p className="text-2xl font-bold tabular-nums">{t.value}</p>
-            <p className="text-xs text-slate-500">{t.label}</p>
+            <p className="display text-[2.25rem] leading-none tabular-nums">{t.value}</p>
+            <p className="mt-3 text-[0.8125rem] text-slate-500">{t.label}</p>
           </div>
         ))}
       </section>
 
       <div className="grid grid-cols-2 gap-2">
-        <Link to="/app/opportunities/new" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 font-medium text-white">
-          <Plus className="size-5" aria-hidden /> Новое событие
+        <Link to="/app/opportunities/new" className="btn btn-primary min-h-12 px-3 whitespace-nowrap">
+          <Plus className="size-4" aria-hidden /> Новое событие
         </Link>
-        <Link to="/app/import" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 font-medium dark:border-slate-700">
-          <FileUp className="size-5" aria-hidden /> Импорт CSV
+        <Link to="/app/import" className="btn btn-outline min-h-12 px-3 whitespace-nowrap">
+          <FileUp className="size-4" aria-hidden /> Импорт CSV
         </Link>
       </div>
 
@@ -208,10 +208,7 @@ export default function Dashboard() {
             type="button"
             aria-pressed={filter === key}
             onClick={() => setFilter(key)}
-            className={clsx(
-              'min-h-11 shrink-0 rounded-full border px-4 text-sm',
-              filter === key ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
-            )}
+            className="pill min-h-11 shrink-0"
           >
             {label}
           </button>

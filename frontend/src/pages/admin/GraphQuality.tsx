@@ -26,14 +26,14 @@ export default function GraphQuality() {
     queryFn: () => api<QualityReport>('/graph/quality'),
   })
 
-  if (isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-brand-700" />
+  if (isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-slate-400" />
   if (isError || !data) return <p role="alert">Не удалось загрузить отчёт о качестве.</p>
 
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-bold">Качество графа возможностей</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Качество графа возможностей</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           Автоматическая проверка согласованности данных: ссылки, даты, полнота пути к профессии.
         </p>
       </header>
@@ -41,8 +41,8 @@ export default function GraphQuality() {
       <div
         className={
           data.ok
-            ? 'flex items-center gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
-            : 'flex items-center gap-3 rounded-2xl bg-red-50 p-4 text-red-800 dark:bg-red-950 dark:text-red-200'
+            ? 'flex items-center gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-800'
+            : 'flex items-center gap-3 rounded-2xl bg-red-50 p-4 text-red-800'
         }
       >
         {data.ok ? <CheckCircle2 className="size-6" aria-hidden /> : <XCircle className="size-6" aria-hidden />}
@@ -56,9 +56,9 @@ export default function GraphQuality() {
 
       <section aria-label="Объём данных" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {Object.entries(data.counts).map(([key, value]) => (
-          <div key={key} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <p className="text-2xl font-bold tabular-nums">{value}</p>
-            <p className="text-sm text-slate-500">{COUNT_LABEL[key] ?? key}</p>
+          <div key={key} className="card p-4">
+            <p className="display text-[2.25rem] leading-none tabular-nums">{value}</p>
+            <p className="mt-3 text-[0.8125rem] text-slate-500">{COUNT_LABEL[key] ?? key}</p>
           </div>
         ))}
       </section>
@@ -71,7 +71,7 @@ export default function GraphQuality() {
               <span>{COVERAGE_LABEL[key] ?? key}</span>
               <span className="tabular-nums font-medium">{Math.round(value * 100)}%</span>
             </div>
-            <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800">
+            <div className="h-2 rounded-full bg-slate-200">
               <div className="h-2 rounded-full bg-brand-600" style={{ width: `${value * 100}%` }} />
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function GraphQuality() {
           </h2>
           <ul className="space-y-2">
             {data.issues.map((i) => (
-              <li key={`${i.code}-${i.node}`} className="flex gap-2 rounded-xl bg-white p-3 text-sm dark:bg-slate-900">
+              <li key={`${i.code}-${i.node}`} className="flex gap-2 rounded-xl bg-white p-3 text-sm">
                 {i.level === 'error' ? (
                   <XCircle className="size-4 shrink-0 text-red-600" aria-label="Ошибка" />
                 ) : (
