@@ -36,7 +36,7 @@
 
 <img src="docs/screenshots/landing.jpg" alt="Главная страница">
 
-Светлый «бумажный» интерфейс: тёплые нейтральные цвета, чернильные кнопки-капсулы и единственный акцент — спокойный голубой. Для текста интерфейса используется гротеск [Onest](https://fonts.google.com/specimen/Onest), для заголовков и цифр — антиква [Literata](https://fonts.google.com/specimen/Literata) с оптическими размерами; оба шрифта открытые, поддерживают кириллицу и подключаются из npm без внешних CDN. Дизайн-токены и компоненты (`btn`, `card`, `seg`, `pill`, `field`, `display`) описаны в [`frontend/src/index.css`](frontend/src/index.css).
+Светлый «бумажный» интерфейс: тёплые нейтральные цвета, чернильные кнопки-капсулы и единственный акцент — спокойный голубой. Шрифт — открытый редакционный гротеск [Wix Madefor](https://fonts.google.com/specimen/Wix+Madefor+Display) с полной кириллицей: начертание Display для заголовков и цифр, Text для интерфейса. Шрифты подключаются из npm, без внешних CDN. Дизайн-токены и компоненты (`btn`, `card`, `seg`, `pill`, `field`, `display`) описаны в [`frontend/src/index.css`](frontend/src/index.css).
 
 ## Быстрый старт
 

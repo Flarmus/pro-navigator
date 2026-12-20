@@ -393,7 +393,7 @@ export default function Landing() {
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="text-[1.375rem] leading-tight font-medium tracking-tight sm:text-2xl">
               <p className="text-slate-500">Для профориентологов</p>
-              <p>Все маршруты учеников в одном окне</p>
+              <p>Маршруты учеников в одном окне</p>
             </div>
             <RoleButton role="counselor" label="Я профориентолог" className="btn-primary self-start sm:self-auto" />
           </div>
