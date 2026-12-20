@@ -1,30 +1,310 @@
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/literata/opsz.css';
 @import 'tailwindcss';
 
+/*
+ * Дизайн-система «Навигатора».
+ * Тёплый бумажный нейтральный фон, чернильный текст, гротеск для интерфейса
+ * и книжная антиква с оптическими размерами для крупных заголовков и цифр.
+ * Единственный яркий акцент — спокойный голубой; цветные «конфетти» служат
+ * декоративной подписью бренда.
+ */
+
+/* Приложение светлое по замыслу: тёмные варианты включаются только классом .dark. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-900: #134e4a;
-  --color-accent-400: #fbbf24;
+  --font-sans: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Literata Variable', 'Literata', ui-serif, Georgia, serif;
+
+  /* Тёплые «бумажные» нейтральные вместо холодного slate */
+  --color-slate-50: #f8f8f5;
+  --color-slate-100: #f1efe9;
+  --color-slate-200: #ebe9e1;
+  --color-slate-300: #dcd9ce;
+  --color-slate-400: #a9a69c;
+  --color-slate-500: #706d66;
+  --color-slate-600: #57554f;
+  --color-slate-700: #3b3a36;
+  --color-slate-800: #262523;
+  --color-slate-900: #100f0f;
+  --color-slate-950: #0a0909;
+
+  --color-ink: #100f0f;
+  --color-paper: #f8f8f5;
+  --color-line: #ebe9e1;
+
+  /* Акцент — голубой «подтверждения» */
+  --color-brand-50: #eef5fe;
+  --color-brand-100: #dbe9fc;
+  --color-brand-300: #9cc4f7;
+  --color-brand-500: #5a9ff4;
+  --color-brand-600: #3a8bef;
+  --color-brand-700: #2470d6;
+  --color-brand-900: #123b73;
+
+  /* Конфетти */
+  --color-confetti-orange: #ff8a5b;
+  --color-confetti-cyan: #1fc8f2;
+  --color-confetti-green: #2fd27a;
+  --color-confetti-pink: #ff7ad9;
+  --color-confetti-yellow: #ffd84d;
+  --color-confetti-violet: #8fa2ff;
+  --color-accent-400: #ffc53d;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+
+  --font-weight-semibold: 500;
+  --font-weight-bold: 560;
+
+  --shadow-xs: 0 1px 2px 0 rgb(16 15 15 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(16 15 15 / 0.05), 0 0 0 1px rgb(16 15 15 / 0.04);
+  --shadow-lg: 0 12px 32px -12px rgb(16 15 15 / 0.18), 0 0 0 1px rgb(16 15 15 / 0.05);
 }
 
-html {
-  -webkit-tap-highlight-color: transparent;
-}
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
-}
-
-@media (prefers-color-scheme: dark) {
   body {
-    @apply bg-slate-950 text-slate-100;
+    @apply bg-white font-sans text-slate-900 antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+
+  input[type='range'] {
+    accent-color: var(--color-ink);
+  }
+}
+
+/* Крупная антиква: заголовки экранов, цифры, акценты */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  /* Средний оптический размер: спокойный контраст штрихов, как у книжной антиквы */
+  font-variation-settings: 'opsz' 30;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+/* Мелкая подпись капителью, как метки в карточках */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-slate-400);
+}
+
+/* Приглушённый вторичный текст: тот же чернильный цвет с прозрачностью */
+@utility muted {
+  color: rgb(16 15 15 / 0.62);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding-inline: 1.25rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+  line-height: 1.25;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    box-shadow 150ms,
+    transform 150ms;
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-ink);
+  color: white;
+  &:hover:not(:disabled) {
+    background: #2d2b29;
+  }
+}
+
+@utility btn-secondary {
+  background: var(--color-slate-100);
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    background: var(--color-slate-200);
+  }
+}
+
+@utility btn-outline {
+  background: white;
+  color: rgb(16 15 15 / 0.8);
+  box-shadow:
+    inset 0 0 0 1px rgb(16 15 15 / 0.12),
+    var(--shadow-xs);
+  &:hover:not(:disabled) {
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 0 0 1px rgb(16 15 15 / 0.24),
+      var(--shadow-xs);
+  }
+}
+
+@utility btn-accent {
+  background: var(--color-brand-600);
+  color: white;
+  &:hover:not(:disabled) {
+    background: var(--color-brand-700);
+  }
+}
+
+/* Белая карточка на бумажном фоне */
+@utility card {
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+}
+
+/* Бумажная подложка */
+@utility panel {
+  background: var(--color-paper);
+  border-radius: var(--radius-xl);
+}
+
+/* Поле ввода */
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(16 15 15 / 0.12);
+  background: white;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+  &::placeholder {
+    color: var(--color-slate-400);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(16 15 15 / 0.06);
+  }
+}
+
+/* Сегментированный переключатель: бумажная капсула, активный пункт белый */
+@utility seg {
+  display: inline-flex;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  background: var(--color-slate-100);
+  padding: 0.25rem;
+}
+
+@utility seg-item {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(16 15 15 / 0.62);
+  transition:
+    background-color 150ms,
+    color 150ms;
+  &[aria-selected='true'],
+  &[aria-pressed='true'] {
+    background: white;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* Таблетка-фильтр */
+@utility pill {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: white;
+  color: rgb(16 15 15 / 0.75);
+  box-shadow: inset 0 0 0 1px rgb(16 15 15 / 0.12);
+  transition:
+    background-color 150ms,
+    color 150ms;
+  &[aria-selected='true'],
+  &[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: white;
+    box-shadow: none;
   }
 }
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Конфетти — декоративная полоса внизу секций */
+.confetti {
+  position: relative;
+  height: 3rem;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
 }

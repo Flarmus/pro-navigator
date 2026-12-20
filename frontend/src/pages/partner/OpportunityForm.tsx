@@ -40,7 +40,7 @@ const EMPTY: FormState = {
   skill_ids: [],
 }
 
-const field = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-900'
+const field = 'w-full field text-base'
 
 function fromOpportunity(o: PartnerOpportunity): FormState {
   return {
@@ -157,7 +157,7 @@ function Form({ initial, id }: { initial: FormState; id?: string }) {
           </select>
         </label>
         <label className="flex min-h-11 items-end gap-2 pb-2 text-sm">
-          <input type="checkbox" checked={form.online} onChange={(e) => set('online', e.target.checked)} className="size-5 accent-brand-600" />
+          <input type="checkbox" checked={form.online} onChange={(e) => set('online', e.target.checked)} className="size-5 accent-slate-900" />
           Онлайн
         </label>
       </div>
@@ -181,14 +181,14 @@ function Form({ initial, id }: { initial: FormState; id?: string }) {
         </label>
       </div>
 
-      <section className="space-y-2 rounded-2xl bg-brand-50 p-4 dark:bg-brand-900/30">
+      <section className="space-y-2 rounded-2xl bg-brand-50 p-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-semibold">Профессии</h2>
           <button
             type="button"
             disabled={!canSuggest || suggest.isPending}
             onClick={() => suggest.mutate()}
-            className="flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-3 text-sm font-medium text-brand-700 disabled:opacity-40 dark:bg-slate-900"
+            className="flex min-h-11 items-center gap-1.5 rounded-xl bg-white px-3 text-sm font-medium text-brand-700 disabled:opacity-40"
           >
             {suggest.isPending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
             Подобрать ИИ
@@ -199,7 +199,7 @@ function Form({ initial, id }: { initial: FormState; id?: string }) {
         {suggest.data && (
           <div className="space-y-2">
             {suggest.data.duplicates.length > 0 && (
-              <p className="flex gap-2 rounded-xl bg-amber-100 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+              <p className="flex gap-2 rounded-xl bg-amber-100 p-3 text-xs text-amber-900">
                 <AlertTriangle className="size-4 shrink-0" aria-hidden />
                 Похоже на уже опубликованное: {suggest.data.duplicates.map((d) => `«${d.title}» (${d.organization})`).join(', ')}
               </p>
@@ -213,7 +213,7 @@ function Form({ initial, id }: { initial: FormState; id?: string }) {
                   onClick={() => toggleProfession(p.id)}
                   className={clsx(
                     'min-h-9 rounded-full border px-3 text-sm',
-                    form.profession_ids.includes(p.id) ? 'border-brand-700 bg-brand-700 text-white' : 'border-brand-500 bg-white dark:bg-slate-900',
+                    form.profession_ids.includes(p.id) ? 'border-slate-900 bg-slate-900 text-white' : 'border-brand-500 bg-white',
                   )}
                 >
                   {p.name} <span className="opacity-60">{Math.round(p.similarity * 100)}%</span>
@@ -252,7 +252,7 @@ function Form({ initial, id }: { initial: FormState; id?: string }) {
         </p>
       )}
       <p className="text-xs text-slate-500">После сохранения событие проверит модератор. Обычно это занимает один рабочий день.</p>
-      <button type="submit" disabled={!ready || save.isPending} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 font-semibold text-white disabled:opacity-40">
+      <button type="submit" disabled={!ready || save.isPending} className="btn btn-primary min-h-12 w-full disabled:opacity-40">
         {save.isPending && <Loader2 className="size-5 animate-spin" aria-hidden />}
         {id ? 'Сохранить и отправить на модерацию' : 'Отправить на модерацию'}
       </button>
@@ -271,12 +271,12 @@ export default function OpportunityForm() {
 
   return (
     <div className="space-y-4">
-      <Link to="/app" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-500">
+      <Link to="/app" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
         <ArrowLeft className="size-4" aria-hidden /> К событиям
       </Link>
-      <h1 className="text-xl font-bold">{id ? 'Изменить событие' : 'Новое событие'}</h1>
+      <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">{id ? 'Изменить событие' : 'Новое событие'}</h1>
       {id && opps.isLoading ? (
-        <Loader2 className="mx-auto size-6 animate-spin text-brand-700" />
+        <Loader2 className="mx-auto size-6 animate-spin text-slate-400" />
       ) : id && !current ? (
         <p role="alert">Событие не найдено.</p>
       ) : (

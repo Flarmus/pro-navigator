@@ -36,9 +36,9 @@ const STATUSES: HypothesisStatus[] = ['testing', 'confirmed', 'doubtful', 'rejec
 type Tab = 'routes' | 'profile' | 'journal'
 
 const inputCls =
-  'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-900'
+  'w-full field text-base'
 const smallBtn =
-  'flex size-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800'
+  'flex size-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 disabled:opacity-30'
 
 function formatDateTime(iso: string) {
   return new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -91,7 +91,7 @@ function EditableStep({
   const error = save.error ?? remove.error
 
   return (
-    <li className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+    <li className="rounded-xl border border-slate-200 bg-white p-3">
       {editing ? (
         <form
           className="space-y-2"
@@ -112,10 +112,10 @@ function EditableStep({
             aria-label="Пояснение"
           />
           <div className="flex gap-2">
-            <button type="submit" disabled={save.isPending} className="min-h-11 flex-1 rounded-xl bg-brand-700 text-sm font-medium text-white">
+            <button type="submit" disabled={save.isPending} className="btn btn-primary flex-1 text-sm">
               Сохранить
             </button>
-            <button type="button" onClick={() => setEditing(false)} className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm dark:border-slate-700">
+            <button type="button" onClick={() => setEditing(false)} className="btn btn-outline px-4 text-sm">
               Отмена
             </button>
           </div>
@@ -128,13 +128,13 @@ function EditableStep({
               {step.note && <p className="mt-0.5 text-xs text-slate-500">{step.note}</p>}
               <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
                 {step.status === 'done' && (
-                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">пройдено</span>
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-800">пройдено</span>
                 )}
                 {step.status === 'skipped' && (
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-slate-800">пропущено</span>
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">пропущено</span>
                 )}
                 {step.origin === 'counselor' && (
-                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">ваш шаг</span>
+                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">ваш шаг</span>
                 )}
               </div>
             </div>
@@ -157,9 +157,9 @@ function EditableStep({
           </div>
 
           {step.feedback && (
-            <div className="mt-2 rounded-lg bg-slate-50 p-2 text-xs dark:bg-slate-950">
+            <div className="mt-2 rounded-lg bg-slate-50 p-2 text-xs">
               <p className="mb-1 font-medium">Отзыв ученика</p>
-              <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600 dark:text-slate-300">
+              <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-slate-600">
                 {SCALE_QUESTIONS.map((q) => (
                   <span key={q.key}>
                     {q.question.replace('?', '')}: <b>{step.feedback![q.key]}</b>/5
@@ -171,7 +171,7 @@ function EditableStep({
           )}
 
           {confirmDelete && (
-            <div className="mt-2 flex items-center gap-2 rounded-lg bg-red-50 p-2 text-sm dark:bg-red-950">
+            <div className="mt-2 flex items-center gap-2 rounded-lg bg-red-50 p-2 text-sm">
               <span className="flex-1">Удалить шаг из маршрута?</span>
               <button type="button" onClick={() => remove.mutate(undefined)} className="min-h-11 rounded-lg bg-red-600 px-3 font-medium text-white">
                 Удалить
@@ -236,19 +236,19 @@ function AddStep({
 
   return (
     <form
-      className="space-y-2 rounded-xl border border-dashed border-brand-500 p-3"
+      className="space-y-2 rounded-xl border border-dashed border-slate-300 bg-white p-3"
       onSubmit={(e) => {
         e.preventDefault()
         if (ready) add.mutate(undefined, { onSuccess: onClose })
       }}
     >
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-sm dark:bg-slate-800">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-sm">
         {(['graph', 'custom'] as const).map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => setMode(m)}
-            className={clsx('min-h-10 rounded-lg', mode === m && 'bg-white font-medium shadow-sm dark:bg-slate-900')}
+            className={clsx('min-h-10 rounded-lg', mode === m && 'bg-white font-medium shadow-sm')}
           >
             {m === 'graph' ? 'Из графа' : 'Свой шаг'}
           </button>
@@ -256,7 +256,7 @@ function AddStep({
       </div>
       {mode === 'graph' ? (
         options.isLoading ? (
-          <Loader2 className="mx-auto size-5 animate-spin text-brand-700" />
+          <Loader2 className="mx-auto size-5 animate-spin text-slate-400" />
         ) : available.length ? (
           <select value={opportunity} onChange={(e) => setOpportunity(e.target.value)} className={clsx(inputCls, 'min-h-11')} aria-label="Возможность">
             <option value="">Выберите возможность…</option>
@@ -279,10 +279,10 @@ function AddStep({
         </p>
       )}
       <div className="flex gap-2">
-        <button type="submit" disabled={!ready || add.isPending} className="min-h-11 flex-1 rounded-xl bg-brand-700 text-sm font-medium text-white disabled:opacity-40">
+        <button type="submit" disabled={!ready || add.isPending} className="btn btn-primary flex-1 text-sm disabled:opacity-40">
           Добавить
         </button>
-        <button type="button" onClick={onClose} className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm dark:border-slate-700">
+        <button type="button" onClick={onClose} className="btn btn-outline px-4 text-sm">
           Отмена
         </button>
       </div>
@@ -311,7 +311,7 @@ function HypothesisEditor({ route, studentId, grade }: { route: Route; studentId
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+      <section className="card p-4">
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="font-semibold">{h.profession.name}</p>
@@ -329,7 +329,7 @@ function HypothesisEditor({ route, studentId, grade }: { route: Route; studentId
                 onClick={() => setStatusDraft(s === h.status ? null : s)}
                 className={clsx(
                   'min-h-11 rounded-lg border text-sm',
-                  (statusDraft ?? h.status) === s ? 'border-brand-700 bg-brand-50 font-medium dark:bg-brand-900/30' : 'border-slate-200 dark:border-slate-700',
+                  (statusDraft ?? h.status) === s ? 'border-slate-900 bg-slate-900 font-medium text-white' : 'border-slate-200',
                 )}
               >
                 {HYPOTHESIS_STATUS_LABEL[s]}
@@ -351,7 +351,7 @@ function HypothesisEditor({ route, studentId, grade }: { route: Route; studentId
             }}
           >
             <input value={statusComment} onChange={(e) => setStatusComment(e.target.value)} placeholder="Причина (попадёт в журнал)" className={inputCls} aria-label="Причина" />
-            <button type="submit" disabled={setStatus.isPending} className="min-h-11 w-full rounded-xl bg-brand-700 text-sm font-medium text-white">
+            <button type="submit" disabled={setStatus.isPending} className="btn btn-primary w-full text-sm">
               Сохранить статус «{HYPOTHESIS_STATUS_LABEL[statusDraft]}»
             </button>
           </form>
@@ -363,7 +363,7 @@ function HypothesisEditor({ route, studentId, grade }: { route: Route; studentId
           <MessageSquare className="size-4" aria-hidden /> Комментарии для ученика
         </h3>
         {route.comments.map((c) => (
-          <p key={c.id} className="rounded-xl bg-indigo-50 p-3 text-sm dark:bg-indigo-950">
+          <p key={c.id} className="rounded-xl bg-indigo-50 p-3 text-sm">
             {c.text}
             <span className="mt-1 block text-[11px] text-slate-500">
               {c.author} · {formatDateTime(c.created_at)}
@@ -392,7 +392,7 @@ function HypothesisEditor({ route, studentId, grade }: { route: Route; studentId
               <div className="mb-2 flex items-center justify-between">
                 <h3 className="text-sm font-semibold">{STAGE_LABEL[stage]}</h3>
                 {adding !== stage && (
-                  <button type="button" onClick={() => setAdding(stage)} className="flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-brand-700 dark:text-brand-500">
+                  <button type="button" onClick={() => setAdding(stage)} className="flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-brand-700">
                     <Plus className="size-4" aria-hidden /> Шаг
                   </button>
                 )}
@@ -424,7 +424,7 @@ function Bars({ labels, values }: { labels: string[]; values: number[] }) {
       {labels.map((label, i) => (
         <div key={label} className="flex items-center gap-2 text-xs">
           <dt className="w-32 shrink-0 text-slate-500">{label}</dt>
-          <dd className="h-2 flex-1 rounded-full bg-slate-200 dark:bg-slate-800">
+          <dd className="h-2 flex-1 rounded-full bg-slate-200">
             <span className="block h-2 rounded-full bg-brand-600" style={{ width: `${values[i] * 100}%` }} />
           </dd>
         </div>
@@ -453,7 +453,7 @@ function Profile({ diagnostic }: { diagnostic: Diagnostic | null }) {
       {diagnostic.interests_text && (
         <section>
           <h3 className="mb-1 font-semibold">Рассказ о себе</h3>
-          <p className="rounded-xl bg-slate-100 p-3 italic dark:bg-slate-800">«{diagnostic.interests_text}»</p>
+          <p className="rounded-xl bg-slate-100 p-3 italic">«{diagnostic.interests_text}»</p>
         </section>
       )}
       {diagnostic.signals.length > 0 && (
@@ -484,7 +484,7 @@ function Journal({ entries }: { entries: JournalEntry[] }) {
         const ev = e.event
         return (
           <li key={i} className="flex gap-3 text-sm">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500">
               <Icon className="size-4" aria-hidden />
             </span>
             <div className="min-w-0">
@@ -520,24 +520,24 @@ export default function StudentDetail() {
   const [current, setCurrent] = useState<string | null>(null)
   const detail = useQuery({ queryKey: ['student', id], queryFn: () => api<Detail>(`/counselor/students/${id}`) })
 
-  if (detail.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+  if (detail.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-slate-400" aria-label="Загрузка" />
   if (detail.isError || !detail.data) return <p role="alert">Не удалось загрузить карточку ученика.</p>
   const { student, routes, diagnostic, journal } = detail.data
   const route = routes.find((r) => r.hypothesis.id === current) ?? routes[0]
 
   return (
     <div className="space-y-4">
-      <Link to="/app" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-500">
+      <Link to="/app" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
         <ArrowLeft className="size-4" aria-hidden /> Все ученики
       </Link>
       <header>
-        <h1 className="text-xl font-bold">{student.full_name}</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">{student.full_name}</h1>
+        <p className="muted mt-3 text-[0.9375rem]">
           {[student.grade && `${student.grade} класс`, student.school, student.municipality].filter(Boolean).join(' · ')}
         </p>
       </header>
 
-      <div role="tablist" className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 text-sm dark:bg-slate-800">
+      <div role="tablist" className="seg grid w-full grid-cols-3 text-sm">
         {(
           [
             ['routes', 'Маршруты'],
@@ -551,7 +551,7 @@ export default function StudentDetail() {
             role="tab"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={clsx('min-h-10 rounded-lg', tab === key && 'bg-white font-medium shadow-sm dark:bg-slate-900')}
+            className="seg-item px-1"
           >
             {label}
           </button>
@@ -567,12 +567,8 @@ export default function StudentDetail() {
                   key={r.hypothesis.id}
                   type="button"
                   onClick={() => setCurrent(r.hypothesis.id)}
-                  className={clsx(
-                    'min-h-11 shrink-0 rounded-full border px-4 text-sm',
-                    r.hypothesis.id === route.hypothesis.id
-                      ? 'border-brand-700 bg-brand-700 text-white'
-                      : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
-                  )}
+                  aria-pressed={r.hypothesis.id === route.hypothesis.id}
+                  className="pill min-h-11 shrink-0"
                 >
                   {r.hypothesis.rank}. {r.hypothesis.profession.name}
                 </button>

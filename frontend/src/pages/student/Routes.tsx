@@ -55,8 +55,8 @@ function StepCard({
   return (
     <li
       className={clsx(
-        'rounded-2xl border bg-white p-4 dark:bg-slate-900',
-        done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800',
+        'rounded-xl border bg-white p-4 sm:p-5',
+        done ? 'border-emerald-300' : 'border-slate-200',
         skipped && 'opacity-60',
       )}
     >
@@ -64,15 +64,15 @@ function StepCard({
         <span
           className={clsx(
             'flex size-9 shrink-0 items-center justify-center rounded-xl',
-            done ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50' : 'bg-slate-100 text-slate-600 dark:bg-slate-800',
+            done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600',
           )}
         >
           {done ? <Check className="size-5" aria-hidden /> : <Icon className="size-5" aria-hidden />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className={clsx('font-medium leading-snug', skipped && 'line-through')}>{step.title}</p>
+          <p className={clsx('text-[0.9375rem] font-medium leading-snug', skipped && 'line-through')}>{step.title}</p>
           {step.note && <p className="mt-0.5 text-xs text-slate-500">{step.note}</p>}
-          {opp?.description && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{opp.description}</p>}
+          {opp?.description && <p className="mt-2 text-sm text-slate-600">{opp.description}</p>}
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
             {org && (
               <span className="flex items-center gap-1">
@@ -86,12 +86,12 @@ function StepCard({
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
             {step.origin === 'counselor' && (
-              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700">
                 от профориентолога
               </span>
             )}
             {opp?.is_demo && (
-              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-700">
                 демо-дата
               </span>
             )}
@@ -100,7 +100,7 @@ function StepCard({
                 href={opp.source_url}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-500"
+                className="flex items-center gap-1 text-xs font-medium text-brand-700"
               >
                 Источник
                 {opp.source_checked_at && `, проверено ${formatDate(opp.source_checked_at)}`}
@@ -112,7 +112,7 @@ function StepCard({
                 href={org.website}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs font-medium text-brand-700 dark:text-brand-500"
+                className="flex items-center gap-1 text-xs font-medium text-brand-700"
               >
                 Сайт <ExternalLink className="size-3" aria-hidden />
               </a>
@@ -128,7 +128,7 @@ function StepCard({
               type="button"
               disabled={pending}
               onClick={() => (wantsFeedback ? onFeedback() : onStatus('done'))}
-              className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-700 text-sm font-medium text-white disabled:opacity-50"
+              className="btn btn-primary min-w-0 flex-1 px-4 text-[0.8125rem] whitespace-nowrap disabled:opacity-50 sm:text-sm"
             >
               <Check className="size-4" aria-hidden /> {wantsFeedback ? 'Был(а), оставить отзыв' : 'Сделано'}
             </button>
@@ -136,13 +136,14 @@ function StepCard({
               type="button"
               disabled={pending}
               onClick={() => onStatus('skipped')}
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-4 text-sm dark:border-slate-700"
+              aria-label="Пропустить"
+              className="btn btn-outline px-3.5 text-sm"
             >
-              <X className="size-4" aria-hidden /> Пропустить
+              <X className="size-4" aria-hidden /> <span className="max-sm:hidden">Пропустить</span>
             </button>
           </>
         ) : step.feedback ? (
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
             <MessageSquareHeart className="size-4" aria-hidden />
             <span>интерес {step.feedback.interest}/5</span>
             <span>получалось {step.feedback.competence}/5</span>
@@ -178,14 +179,14 @@ export default function Routes() {
       ),
   })
 
-  if (routes.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+  if (routes.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-slate-400" aria-label="Загрузка" />
   if (routes.isError) return <p role="alert">Не удалось загрузить маршруты.</p>
   if (!routes.data?.length)
     return (
-      <section className="rounded-2xl border border-dashed border-slate-300 p-6 text-center dark:border-slate-700">
-        <h1 className="text-lg font-semibold">Маршрутов пока нет</h1>
+      <section className="card px-6 py-12 text-center">
+        <h1 className="display text-3xl">Маршрутов пока нет</h1>
         <p className="mt-1 text-sm text-slate-500">Сначала введи результаты диагностики, и мы построим маршрут для каждой гипотезы.</p>
-        <Link to="/app" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand-700 px-5 font-medium text-white">
+        <Link to="/app" className="btn btn-primary mt-4 px-5">
           К диагностике
         </Link>
       </section>
@@ -198,13 +199,13 @@ export default function Routes() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-xl font-bold">Маршруты проверки</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Маршруты проверки</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           Для каждой гипотезы — шаги от знакомства с профессией до работодателя, подобранные под твой класс и город.
         </p>
       </header>
 
-      <div role="tablist" aria-label="Гипотезы" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div role="tablist" aria-label="Гипотезы" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6">
         {routes.data.map((r) => {
           const active = r.hypothesis.id === current.hypothesis.id
           return (
@@ -214,12 +215,7 @@ export default function Routes() {
               role="tab"
               aria-selected={active}
               onClick={() => setParams({ h: r.hypothesis.id }, { replace: true })}
-              className={clsx(
-                'min-h-11 shrink-0 rounded-full border px-4 text-sm',
-                active
-                  ? 'border-brand-700 bg-brand-700 text-white'
-                  : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
-              )}
+              className="pill min-h-11 shrink-0"
             >
               {r.hypothesis.rank}. {r.hypothesis.profession.name}
             </button>
@@ -227,23 +223,23 @@ export default function Routes() {
         })}
       </div>
 
-      <div className="rounded-2xl bg-brand-50 p-4 dark:bg-brand-900/30">
+      <div className="card p-4 sm:p-5">
         <div className="mb-1.5 flex justify-between text-sm">
-          <span className="font-medium">Прогресс</span>
-          <span className="tabular-nums">
+          <span className="eyebrow">Прогресс</span>
+          <span className="display text-lg tabular-nums">
             {done} из {total}
           </span>
         </div>
-        <div className="h-2 rounded-full bg-white dark:bg-slate-800">
-          <div className="h-2 rounded-full bg-brand-600 transition-all" style={{ width: total ? `${(done / total) * 100}%` : 0 }} />
+        <div className="h-1.5 rounded-full bg-slate-100">
+          <div className="h-1.5 rounded-full bg-brand-600 transition-all" style={{ width: total ? `${(done / total) * 100}%` : 0 }} />
         </div>
       </div>
 
       {current.comments.length > 0 && (
         <section aria-label="Комментарии профориентолога" className="space-y-2">
           {current.comments.map((c) => (
-            <div key={c.id} className="rounded-2xl bg-indigo-50 p-4 text-sm dark:bg-indigo-950">
-              <p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+            <div key={c.id} className="rounded-xl border border-brand-100 bg-brand-50 p-4 text-[0.9375rem]">
+              <p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-brand-700">
                 <UserRound className="size-3.5" aria-hidden /> {c.author ?? 'Профориентолог'}
               </p>
               {c.text}
@@ -257,14 +253,14 @@ export default function Routes() {
           const steps = current.steps.filter((s) => s.stage === stage)
           return (
             <li key={stage} className="relative pl-9">
-              <span className="absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">
+              <span className="display absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-slate-900 text-sm text-white">
                 {i + 1}
               </span>
               {i < STAGES.length - 1 && (
-                <span className="absolute bottom-[-1.5rem] left-[13px] top-8 w-0.5 bg-brand-100 dark:bg-brand-900" aria-hidden />
+                <span className="absolute bottom-[-1.5rem] left-[13px] top-8 w-px bg-slate-300" aria-hidden />
               )}
-              <h2 className="font-semibold leading-7">{STAGE_LABEL[stage]}</h2>
-              <p className="mb-3 text-xs text-slate-500">{STAGE_HINT[stage]}</p>
+              <h2 className="text-lg font-medium leading-7 tracking-tight">{STAGE_LABEL[stage]}</h2>
+              <p className="mb-4 text-[0.8125rem] text-slate-500">{STAGE_HINT[stage]}</p>
               {steps.length ? (
                 <ul className="space-y-3">
                   {steps.map((step) => (
@@ -278,7 +274,7 @@ export default function Routes() {
                   ))}
                 </ul>
               ) : (
-                <p className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500 dark:border-slate-700">
+                <p className="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-500">
                   Для твоего класса здесь пока ничего нет. Спроси профориентолога о других вариантах.
                 </p>
               )}

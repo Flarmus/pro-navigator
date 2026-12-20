@@ -37,19 +37,19 @@ export default function Import() {
 
   return (
     <div className="space-y-4">
-      <Link to="/app" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand-700 dark:text-brand-500">
+      <Link to="/app" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
         <ArrowLeft className="size-4" aria-hidden /> К событиям
       </Link>
       <header>
-        <h1 className="text-xl font-bold">Импорт из таблицы</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Импорт из таблицы</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           Выгрузите события из Excel в CSV. Профессии можно не заполнять — ИИ привяжет события к графу сам. Дубли и
           ошибки покажем до загрузки.
         </p>
       </header>
 
       <div className="flex flex-wrap gap-2">
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-medium dark:border-slate-700">
+        <label className="btn btn-outline cursor-pointer px-4 text-sm">
           <FileUp className="size-4" aria-hidden /> Выбрать файл
           <input
             type="file"
@@ -67,7 +67,7 @@ export default function Import() {
         <a
           href={`data:text/csv;charset=utf-8,${encodeURIComponent(TEMPLATE)}`}
           download="shablon-sobytiy.csv"
-          className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm text-brand-700 dark:text-brand-500"
+          className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm text-brand-700"
         >
           <Download className="size-4" aria-hidden /> Шаблон
         </a>
@@ -81,7 +81,7 @@ export default function Import() {
         }}
         rows={7}
         placeholder="…или вставьте содержимое CSV сюда"
-        className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs dark:border-slate-700 dark:bg-slate-900"
+        className="w-full field font-mono text-xs"
         aria-label="Содержимое CSV"
       />
 
@@ -96,7 +96,7 @@ export default function Import() {
           type="button"
           disabled={text.trim().length < 10 || run.isPending}
           onClick={() => run.mutate(true)}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 font-semibold text-white disabled:opacity-40"
+          className="btn btn-primary min-h-12 w-full disabled:opacity-40"
         >
           {run.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Sparkles className="size-5" aria-hidden />}
           Проверить таблицу
@@ -109,7 +109,7 @@ export default function Import() {
             {rows.map((r) => {
               const s = STATUS_ICON[r.status]
               return (
-                <li key={r.line} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm dark:border-slate-800 dark:bg-slate-900">
+                <li key={r.line} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm">
                   <s.icon className={clsx('mt-0.5 size-5 shrink-0', s.tone)} aria-label={s.label} />
                   <div className="min-w-0">
                     <p className="font-medium">
@@ -129,7 +129,7 @@ export default function Import() {
             })}
           </ul>
           {committed ? (
-            <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">
               Загружено событий: {rows.filter((r) => r.opportunity_id).length}. Они появятся в маршрутах после модерации.
             </p>
           ) : (
@@ -137,7 +137,7 @@ export default function Import() {
               type="button"
               disabled={!okCount || run.isPending}
               onClick={() => run.mutate(false)}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 font-semibold text-white disabled:opacity-40"
+              className="btn btn-primary min-h-12 w-full disabled:opacity-40"
             >
               {run.isPending && <Loader2 className="size-5 animate-spin" aria-hidden />}
               Загрузить {okCount} из {rows.length}

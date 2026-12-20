@@ -37,7 +37,7 @@ function Scales({ labels, values, onChange }: { labels: string[]; values: number
             max={100}
             value={Math.round(values[i] * 100)}
             onChange={(e) => onChange(values.map((v, j) => (j === i ? Number(e.target.value) / 100 : v)))}
-            className="h-11 w-full accent-brand-600"
+            className="h-11 w-full accent-slate-900"
           />
         </label>
       ))}
@@ -115,14 +115,14 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
       }}
     >
       <header>
-        <h1 className="text-xl font-bold">Результаты диагностики</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Результаты диагностики</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           Пройди короткий тест или перенеси результаты методики, которую проходил(а) в школе. На их основе
           предложим 3–5 профессий для проверки на практике.
         </p>
       </header>
 
-      <div role="tablist" aria-label="Способ ввода" className="grid grid-cols-3 gap-2">
+      <div role="tablist" aria-label="Способ ввода" className="seg grid w-full grid-cols-3">
         {MODES.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -130,14 +130,9 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
             role="tab"
             aria-selected={mode === id}
             onClick={() => setMode(id)}
-            className={clsx(
-              'flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border px-2 text-xs font-medium',
-              mode === id
-                ? 'border-brand-600 bg-brand-50 text-brand-900 dark:bg-brand-900/30 dark:text-brand-100'
-                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300',
-            )}
+            className="seg-item min-h-11 px-2 text-[0.8125rem] sm:text-sm"
           >
-            <Icon className="size-5" aria-hidden />
+            <Icon className="hidden size-4 sm:block" aria-hidden />
             {label}
           </button>
         ))}
@@ -145,27 +140,27 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
 
       {mode === 'questionnaire' && (
         <section aria-label="Тест интересов" className="space-y-3">
-          <div className="sticky top-16 z-[5] -mx-4 bg-slate-50/95 px-4 py-2 backdrop-blur dark:bg-slate-950/95">
+          <div className="sticky top-16 z-[5] -mx-4 bg-paper/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
             <div className="mb-1 flex justify-between text-xs text-slate-500">
               <span>Ответов</span>
               <span className="tabular-nums">
                 {answered} из {total}
               </span>
             </div>
-            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800">
+            <div className="h-1.5 rounded-full bg-slate-200">
               <div
                 className="h-1.5 rounded-full bg-brand-600 transition-all"
                 style={{ width: total ? `${(answered / total) * 100}%` : 0 }}
               />
             </div>
           </div>
-          {questions.isLoading && <Loader2 className="mx-auto size-6 animate-spin text-brand-700" />}
+          {questions.isLoading && <Loader2 className="mx-auto size-6 animate-spin text-slate-400" />}
           <ol className="space-y-3">
             {questions.data?.map((q, i) => (
-              <li key={q.id} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <li key={q.id} className="card p-4">
                 <fieldset>
-                  <legend className="mb-3 text-sm font-medium">
-                    <span className="text-slate-400">{i + 1}. </span>
+                  <legend className="mb-3 text-[0.9375rem] font-medium leading-snug">
+                    <span className="display mr-1 text-slate-400">{i + 1}</span>
                     {q.text}
                   </legend>
                   <div className="grid grid-cols-3 gap-2">
@@ -173,10 +168,10 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
                       <label
                         key={a.value}
                         className={clsx(
-                          'flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-1 text-center text-xs',
+                          'flex min-h-11 cursor-pointer items-center justify-center rounded-full border px-1 text-center text-xs font-medium transition-colors sm:text-[0.8125rem]',
                           answers[q.id] === a.value
-                            ? 'border-brand-600 bg-brand-600 text-white'
-                            : 'border-slate-200 dark:border-slate-700',
+                            ? 'border-slate-900 bg-slate-900 text-white'
+                            : 'border-slate-900/12 text-slate-600 hover:border-slate-900/30',
                         )}
                       >
                         <input
@@ -203,26 +198,26 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
           <p className="text-sm text-slate-500">
             Перенеси баллы из бланка методики: 0 — шкала не выражена, 100 — выражена максимально.
           </p>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="mb-3 font-semibold">Типы интересов по Холланду (RIASEC)</h2>
+          <div className="card p-4">
+            <h2 className="mb-3 font-medium">Типы интересов по Холланду (RIASEC)</h2>
             <Scales labels={RIASEC_LABEL} values={riasec} onChange={setRiasec} />
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="mb-3 font-semibold">Типы профессий по Климову (ДДО)</h2>
+          <div className="card p-4">
+            <h2 className="mb-3 font-medium">Типы профессий по Климову (ДДО)</h2>
             <Scales labels={KLIMOV_LABEL} values={klimov} onChange={setKlimov} />
           </div>
         </section>
       )}
 
       {mode === 'import' && (
-        <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <section className="space-y-3 card p-4">
           <p className="text-sm text-slate-500">
             Файл JSON вида <code className="text-xs">{'{"riasec": [6 чисел], "klimov": [5 чисел]}'}</code> или CSV со
             строками <code className="text-xs">R;12</code> … <code className="text-xs">C;7</code>,{' '}
             <code className="text-xs">П;4</code> … <code className="text-xs">Х;6</code>. Баллы любой шкалы нормализуются
             автоматически.
           </p>
-          <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-4 text-sm font-medium dark:border-slate-700">
+          <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-paper p-4 text-sm font-medium">
             <FileUp className="size-5" aria-hidden />
             Выбрать файл
             <input
@@ -238,7 +233,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
             </p>
           )}
           {imported && (
-            <p className="text-sm text-emerald-700 dark:text-emerald-400">
+            <p className="text-sm text-emerald-700">
               Найдено: {[imported.riasec && 'RIASEC', imported.klimov && 'Климов'].filter(Boolean).join(' и ')}
             </p>
           )}
@@ -246,7 +241,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
       )}
 
       <section className="space-y-2">
-        <h2 className="font-semibold">Сильные предметы</h2>
+        <h2 className="text-lg font-medium tracking-tight">Сильные предметы</h2>
         <div className="flex flex-wrap gap-2">
           {subjectList.data?.map((s) => {
             const on = subjects.includes(s.id)
@@ -256,12 +251,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setSubjects((prev) => (on ? prev.filter((x) => x !== s.id) : [...prev, s.id]))}
-                className={clsx(
-                  'min-h-11 rounded-full border px-4 text-sm',
-                  on
-                    ? 'border-brand-600 bg-brand-600 text-white'
-                    : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900',
-                )}
+                className="pill min-h-11"
               >
                 {s.name}
               </button>
@@ -271,7 +261,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
       </section>
 
       <label className="block space-y-2">
-        <span className="font-semibold">Расскажи о себе своими словами</span>
+        <span className="block text-lg font-medium tracking-tight">Расскажи о себе своими словами</span>
         <span className="block text-sm text-slate-500">
           Что нравится, чем занимаешься после школы, что точно не хочется делать. Текст разберёт ИИ.
         </span>
@@ -281,7 +271,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
           maxLength={2000}
           rows={4}
           placeholder="Например: собираю роботов в кружке, люблю физику, но не люблю писать сочинения"
-          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-base dark:border-slate-700 dark:bg-slate-900"
+          className="w-full field text-base"
         />
       </label>
 
@@ -294,7 +284,7 @@ export default function DiagnosticForm({ onDone }: { onDone?: () => void }) {
       <button
         type="submit"
         disabled={!body || submit.isPending}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 font-semibold text-white disabled:opacity-40"
+        className="btn btn-primary min-h-12 w-full disabled:opacity-40"
       >
         {submit.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Sparkles className="size-5" aria-hidden />}
         {submit.isPending ? 'Подбираем профессии…' : 'Сформировать гипотезы'}

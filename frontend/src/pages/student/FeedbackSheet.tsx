@@ -12,7 +12,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`
 function Changes({ result, onClose }: { result: FeedbackResult; onClose: () => void }) {
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-bold">Спасибо за отзыв!</h2>
+      <h2 className="display text-[1.75rem]">Спасибо за отзыв!</h2>
       {result.changes.length === 0 ? (
         <p className="text-sm text-slate-500">Отзыв сохранён, оценки гипотез почти не изменились.</p>
       ) : (
@@ -23,12 +23,12 @@ function Changes({ result, onClose }: { result: FeedbackResult; onClose: () => v
               const up = c.confidence_after > c.confidence_before
               const Arrow = up ? ArrowUpRight : ArrowDownRight
               return (
-                <li key={c.id} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-800">
+                <li key={c.id} className="rounded-xl border border-slate-200 p-3 text-sm">
                   <div className="flex items-center gap-2 font-medium">
                     <Arrow className={clsx('size-4 shrink-0', up ? 'text-emerald-600' : 'text-red-500')} aria-hidden />
                     {c.profession}
                   </div>
-                  <p className="mt-1 flex items-center gap-1.5 tabular-nums text-slate-600 dark:text-slate-300">
+                  <p className="mt-1 flex items-center gap-1.5 tabular-nums text-slate-600">
                     уверенность {pct(c.confidence_before)} <ArrowRight className="size-3" aria-hidden /> {pct(c.confidence_after)}
                     {c.status_after !== c.status_before && <> · {HYPOTHESIS_STATUS_LABEL[c.status_after]}</>}
                   </p>
@@ -39,7 +39,7 @@ function Changes({ result, onClose }: { result: FeedbackResult; onClose: () => v
           </ul>
         </>
       )}
-      <button type="button" onClick={onClose} className="min-h-12 w-full rounded-xl bg-brand-700 font-semibold text-white">
+      <button type="button" onClick={onClose} className="btn btn-primary min-h-12 w-full">
         Готово
       </button>
     </div>
@@ -82,7 +82,7 @@ export default function FeedbackSheet({ step, onClose }: { step: RouteStep; onCl
         aria-modal="true"
         aria-labelledby="feedback-title"
         onClick={(e) => e.stopPropagation()}
-        className="safe-bottom max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl dark:bg-slate-900"
+        className="safe-bottom max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl"
       >
         {submit.data ? (
           <Changes result={submit.data} onClose={onClose} />
@@ -96,7 +96,7 @@ export default function FeedbackSheet({ step, onClose }: { step: RouteStep; onCl
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 id="feedback-title" className="text-lg font-bold">
+                <h2 id="feedback-title" className="display text-[1.75rem]">
                   Как прошло?
                 </h2>
                 <p className="text-sm text-slate-500">{step.title}</p>
@@ -115,7 +115,7 @@ export default function FeedbackSheet({ step, onClose }: { step: RouteStep; onCl
                       key={v}
                       className={clsx(
                         'flex min-h-11 cursor-pointer items-center justify-center rounded-lg border text-sm font-semibold',
-                        scales[q.key] === v ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 dark:border-slate-700',
+                        scales[q.key] === v ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200',
                       )}
                     >
                       <input
@@ -145,7 +145,7 @@ export default function FeedbackSheet({ step, onClose }: { step: RouteStep; onCl
                 maxLength={1000}
                 rows={3}
                 placeholder="Например: понравилось паять, но было скучно слушать теорию"
-                className="w-full rounded-xl border border-slate-300 bg-white p-3 text-base dark:border-slate-700 dark:bg-slate-900"
+                className="w-full field text-base"
               />
             </label>
 
@@ -158,7 +158,7 @@ export default function FeedbackSheet({ step, onClose }: { step: RouteStep; onCl
             <button
               type="submit"
               disabled={!complete || submit.isPending}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 font-semibold text-white disabled:opacity-40"
+              className="btn btn-primary min-h-12 w-full disabled:opacity-40"
             >
               {submit.isPending && <Loader2 className="size-5 animate-spin" aria-hidden />}
               Отправить отзыв

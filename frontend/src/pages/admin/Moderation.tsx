@@ -32,7 +32,7 @@ function Sources() {
       </p>
       <ul className="space-y-2">
         {sources.data.map((s) => (
-          <li key={s.id} className="rounded-2xl border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+          <li key={s.id} className="card p-3 text-xs">
             <p className="text-sm font-medium">{s.name}</p>
             <p className="mt-0.5 text-slate-500">
               {s.last_run
@@ -48,7 +48,7 @@ function Sources() {
               <ul className="mt-1.5 space-y-0.5">
                 {s.recent.map((p) => (
                   <li key={p.url} className="truncate text-slate-500">
-                    <span className="font-medium text-slate-700 dark:text-slate-300">{OUTCOME_LABEL[p.outcome] ?? p.outcome}</span>
+                    <span className="font-medium text-slate-700">{OUTCOME_LABEL[p.outcome] ?? p.outcome}</span>
                     {p.reason && ` — ${p.reason}`} · <a href={p.url} target="_blank" rel="noreferrer" className="underline">{new URL(p.url).pathname}</a>
                   </li>
                 ))}
@@ -72,9 +72,9 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
   })
 
   return (
-    <li className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
+    <li className="space-y-2 card p-4 text-sm">
       {o.origin === 'collected' && (
-        <p className="flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300">
+        <p className="flex items-center gap-1.5 text-xs font-medium text-indigo-700">
           <Bot className="size-4" aria-hidden /> Найдено автоматически
           {o.extracted_by && <span className="font-normal text-slate-500">· {o.extracted_by === 'rules' ? 'по правилам' : 'с помощью ИИ'}</span>}
         </p>
@@ -83,7 +83,7 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
         {o.organization} · {FORMAT_LABEL[o.format]} · стадия «{STAGE_LABEL[o.stage]}»
       </p>
       <p className="font-semibold">{o.title}</p>
-      <p className="text-slate-600 dark:text-slate-300">{o.description}</p>
+      <p className="text-slate-600">{o.description}</p>
       <p className="text-xs text-slate-500">
         {o.grade_min}–{o.grade_max} класс · {o.online ? 'онлайн' : o.municipality.name}
         {o.starts_on && ` · с ${new Date(o.starts_on).toLocaleDateString('ru-RU')}`}
@@ -94,8 +94,8 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
         {o.professions.map((p) => p.name).join(', ')}
       </p>
       {o.source_url && (
-        <div className="space-y-1.5 rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-950">
-          <a href={o.source_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 break-all font-medium text-brand-700 dark:text-brand-500">
+        <div className="space-y-1.5 rounded-xl bg-slate-50 p-3 text-xs">
+          <a href={o.source_url} target="_blank" rel="noreferrer" className="flex items-center gap-1 break-all font-medium text-brand-700">
             {o.source_url} <ExternalLink className="size-3 shrink-0" aria-hidden />
           </a>
           {Object.entries(o.evidence).map(([field, quote]) => (
@@ -110,7 +110,7 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Что исправить партнёру"
-          className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-900"
+          className="w-full field text-base"
           aria-label="Комментарий модератора"
         />
       )}
@@ -128,7 +128,7 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
             type="button"
             disabled={decide.isPending}
             onClick={() => decide.mutate(true)}
-            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-700 font-medium text-white"
+            className="btn btn-primary flex-1"
           >
             <Check className="size-4" aria-hidden /> Опубликовать
           </button>
@@ -137,7 +137,7 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
           type="button"
           disabled={decide.isPending || (rejecting && !comment.trim())}
           onClick={() => (rejecting ? decide.mutate(false) : setRejecting(true))}
-          className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-red-300 font-medium text-red-700 disabled:opacity-40 dark:border-red-800 dark:text-red-300"
+          className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-red-300 font-medium text-red-700 disabled:opacity-40"
         >
           <X className="size-4" aria-hidden /> {rejecting ? 'Отклонить с комментарием' : 'Отклонить'}
         </button>
@@ -148,13 +148,13 @@ function QueueItem({ o }: { o: PartnerOpportunity }) {
 
 export default function Moderation() {
   const queue = useQuery({ queryKey: ['moderation'], queryFn: () => api<PartnerOpportunity[]>('/moderation/queue') })
-  if (queue.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+  if (queue.isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-slate-400" aria-label="Загрузка" />
   if (queue.isError || !queue.data) return <p role="alert">Не удалось загрузить очередь.</p>
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-xl font-bold">Модерация</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="display text-[2rem] leading-[1.1] sm:text-[2.5rem]">Модерация</h1>
+        <p className="muted mt-3 text-[0.9375rem] leading-relaxed">
           События партнёров попадают в маршруты школьников только после проверки. В очереди: {queue.data.length}.
         </p>
       </header>

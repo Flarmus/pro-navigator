@@ -22,7 +22,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
   if (loading)
     return (
       <div className="flex min-h-dvh items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-brand-700" aria-label="Загрузка" />
+        <Loader2 className="size-6 animate-spin text-slate-400" aria-label="Загрузка" />
       </div>
     )
   return user ? children : <Navigate to="/" replace />
