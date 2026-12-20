@@ -19,7 +19,7 @@ function isRole(value: string | null): value is Role {
 }
 
 export default function Login() {
-  const { login } = useAuth()
+  const { login, verifyCode } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const role = isRole(params.get('role')) ? (params.get('role') as Role) : null
@@ -28,16 +28,31 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
+  // Шаг с кодом из письма (вход администратора)
+  const [codeToken, setCodeToken] = useState<string | null>(null)
+  const [code, setCode] = useState('')
+  const notice = params.get('notice')
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setPending(true)
     setError(null)
     try {
-      await login(email.trim(), password)
+      if (codeToken) {
+        await verifyCode(codeToken, code)
+      } else {
+        const step = await login(email.trim(), password)
+        if (step) {
+          setCodeToken(step.codeToken)
+          return
+        }
+      }
       navigate('/app', { replace: true })
     } catch (err) {
+      if (codeToken && err instanceof ApiError && err.message.includes('Войдите заново')) {
+        setCodeToken(null)
+        setCode('')
+      }
       setError(
         err instanceof ApiError && err.status === 422
           ? 'Проверьте адрес почты'
@@ -67,37 +82,62 @@ export default function Login() {
           <h1 className="display text-[2rem] sm:text-[2.5rem]">{role ? ROLES[role].title : 'Вход'}</h1>
           <p className="muted mt-2">{role ? ROLES[role].hint : 'Войдите, чтобы открыть свой кабинет'}</p>
 
-          <form onSubmit={submit} className="mt-8 space-y-4">
-            <label className="block">
-              <span className="mb-1 block text-sm font-medium">Почта</span>
-              <input
-                type="email"
-                name="email"
-                autoComplete="username"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="field"
-                placeholder="name@school.ru"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1 block text-sm font-medium">Пароль</span>
-              <input
-                type="password"
-                name="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="field"
-              />
-            </label>
-            <p className="-mt-1 text-right text-sm">
-              <Link to="/forgot-password" className="text-slate-500 underline underline-offset-4 hover:text-slate-900">
-                Забыли пароль?
-              </Link>
+          {notice === 'password-set' && !codeToken && (
+            <p role="status" className="mt-6 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+              Пароль сохранён. Войдите с ним, и на почту придёт код подтверждения.
             </p>
+          )}
+          <form onSubmit={submit} className="mt-8 space-y-4">
+            {codeToken ? (
+              <label className="block">
+                <span className="mb-1 block text-sm font-medium">Код из письма</span>
+                <input
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  required
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                  className="field text-center font-mono text-xl tracking-[0.5em]"
+                />
+                <span className="mt-1 block text-xs text-slate-500">
+                  Отправили на {email.trim()}. Код действует 10 минут.
+                </span>
+              </label>
+            ) : (
+              <>
+              <label className="block">
+                <span className="mb-1 block text-sm font-medium">Почта</span>
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="username"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="field"
+                  placeholder="name@school.ru"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-sm font-medium">Пароль</span>
+                <input
+                  type="password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="field"
+                />
+              </label>
+              <p className="-mt-1 text-right text-sm">
+                <Link to="/forgot-password" className="text-slate-500 underline underline-offset-4 hover:text-slate-900">
+                  Забыли пароль?
+                </Link>
+              </p>
+              </>
+            )}
             {error && (
               <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
                 {error}
@@ -105,8 +145,29 @@ export default function Login() {
             )}
             <button type="submit" disabled={pending} className="btn btn-primary w-full">
               {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-              Войти
+              {codeToken ? 'Подтвердить' : 'Войти'}
             </button>
+            {codeToken && (
+              <button
+                type="button"
+                disabled={pending}
+                onClick={async () => {
+                  // Пароль ещё в форме: повторный вход отправляет новый код, прежний гаснет
+                  setError(null)
+                  setCode('')
+                  try {
+                    const step = await login(email.trim(), password)
+                    if (step) setCodeToken(step.codeToken)
+                  } catch (err) {
+                    setCodeToken(null)
+                    setError(err instanceof Error ? err.message : 'Не удалось отправить код')
+                  }
+                }}
+                className="btn btn-outline w-full"
+              >
+                Отправить код заново
+              </button>
+            )}
           </form>
 
           {role !== 'admin' && (

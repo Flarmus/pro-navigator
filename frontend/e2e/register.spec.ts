@@ -56,7 +56,7 @@ test('партнёр отправляет заявку, администрато
 
   await page.goto('/')
   await loginAs(page, 'admin')
-  await page.getByRole('link', { name: 'Заявки' }).click()
+  await page.getByRole('link', { name: 'Люди' }).click()
   const card = page.getByRole('listitem').filter({ hasText: email })
   await card.getByRole('button', { name: 'Одобрить' }).click()
   await expect(card).toHaveCount(0)

@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     smtp_starttls: bool = True
 
     password_reset_minutes: int = 60
+    login_code_minutes: int = 10
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 

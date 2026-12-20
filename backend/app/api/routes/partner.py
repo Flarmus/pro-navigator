@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import DbSession, require_roles
 from app.collect.sources import load_sources
+from app.core import audit
 from app.core.security import API_SCOPE, create_access_token
 from app.models.collect import CollectorRun, SeenPage
 from app.models.graph import Opportunity, Organization, PublicationStatus
@@ -260,6 +261,11 @@ def decide(
     except service.PartnerError as exc:
         raise HTTPException(409, str(exc)) from exc
     db.commit()
+    audit.record(
+        "moderation.approve" if body.approve else "moderation.reject",
+        user,
+        detail={"opportunity_id": opp.id},
+    )
     return _reload(db, opp.id)
 
 

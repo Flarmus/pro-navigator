@@ -100,6 +100,7 @@ export function ResetPassword() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const token = params.get('token') ?? ''
+  const invite = params.get('invite') === '1'
   const [password, setPassword] = useState('')
   const [repeat, setRepeat] = useState('')
   const [pending, setPending] = useState(false)
@@ -114,12 +115,17 @@ export function ResetPassword() {
     setPending(true)
     setError(null)
     try {
-      const res = await api<{ access_token: string }>('/auth/password/reset', {
+      const res = await api<{ access_token: string | null }>('/auth/password/reset', {
         method: 'POST',
         body: JSON.stringify({ token, password }),
       })
-      await acceptToken(res.access_token)
-      navigate('/app', { replace: true })
+      if (res.access_token) {
+        await acceptToken(res.access_token)
+        navigate('/app', { replace: true })
+      } else {
+        // Администратор входит заново: пароль, затем код из письма
+        navigate('/login?role=admin&notice=password-set', { replace: true })
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Не удалось сменить пароль')
     } finally {
@@ -129,8 +135,12 @@ export function ResetPassword() {
 
   return (
     <Layout>
-      <h1 className="display text-[2rem] sm:text-[2.5rem]">Новый пароль</h1>
-      <p className="muted mt-2">После смены пароля входы на других устройствах закроются</p>
+      <h1 className="display text-[2rem] sm:text-[2.5rem]">{invite ? 'Добро пожаловать' : 'Новый пароль'}</h1>
+      <p className="muted mt-2">
+        {invite
+          ? 'Задайте пароль администратора. Для администратора он должен быть не короче 12 символов'
+          : 'После смены пароля входы на других устройствах закроются'}
+      </p>
       {!token ? (
         <p role="alert" className="mt-8 rounded-lg bg-red-50 p-3 text-sm text-red-700">
           В ссылке нет кода. Откройте ссылку из письма целиком или{' '}
@@ -146,7 +156,7 @@ export function ResetPassword() {
             <input
               type="password"
               required
-              minLength={8}
+              minLength={invite ? 12 : 8}
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
