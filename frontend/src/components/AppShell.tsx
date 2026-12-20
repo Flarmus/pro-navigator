@@ -8,7 +8,9 @@ import {
   Map,
   MessageSquareText,
   Network,
+  ScrollText,
   ShieldCheck,
+  UserCheck,
   Users,
 } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
@@ -35,6 +37,8 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof Compass }[]> =
   admin: [
     { to: '/app', label: 'Качество', icon: ShieldCheck },
     { to: '/app/moderation', label: 'Модерация', icon: ClipboardCheck },
+    { to: '/app/applications', label: 'Заявки', icon: UserCheck },
+    { to: '/app/audit', label: 'Журнал', icon: ScrollText },
     { to: '/app/graph', label: 'Граф', icon: Network },
   ],
 }
@@ -68,7 +72,11 @@ export default function AppShell() {
             <Wordmark />
           </Link>
           <div className="flex min-w-0 items-center gap-2">
-            <div className="hidden items-center gap-2.5 rounded-full bg-slate-100 py-1 pl-1 pr-4 sm:flex">
+            <Link
+              to="/app/profile"
+              aria-label="Профиль и мои данные"
+              className="hidden items-center gap-2.5 rounded-full bg-slate-100 py-1 pl-1 pr-4 transition-colors hover:bg-slate-200 sm:flex"
+            >
               <span className="flex size-8 items-center justify-center rounded-full bg-white text-xs font-medium shadow-xs">
                 {initials(user.full_name)}
               </span>
@@ -76,11 +84,11 @@ export default function AppShell() {
                 <span className="block text-[0.8125rem] font-medium">{user.full_name}</span>
                 <span className="block text-[0.6875rem] text-slate-500">{ROLE_LABEL[user.role]}</span>
               </span>
-            </div>
-            <div className="min-w-0 text-right leading-tight sm:hidden">
+            </Link>
+            <Link to="/app/profile" aria-label="Профиль и мои данные" className="min-w-0 text-right leading-tight sm:hidden">
               <p className="text-[0.6875rem] text-slate-500">{ROLE_LABEL[user.role]}</p>
               <p className="truncate text-sm font-medium">{user.full_name}</p>
-            </div>
+            </Link>
             <button
               type="button"
               onClick={logout}

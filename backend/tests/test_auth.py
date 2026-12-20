@@ -1,7 +1,9 @@
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.api.routes.auth import login_limiter
+from app.core.config import get_settings
 from app.models.user import Role
 from app.seed.users import DEMO_PASSWORD, seed_users
 
@@ -59,3 +61,13 @@ def test_me_requires_token(client: TestClient) -> None:
     assert client.get("/api/auth/me").status_code == 401
     bad = client.get("/api/auth/me", headers={"Authorization": "Bearer nonsense"})
     assert bad.status_code == 401
+
+
+def test_demo_accounts_closed_when_demo_disabled(
+    client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _seed(db)
+    monkeypatch.setattr(get_settings(), "demo_login_enabled", False)
+    body = {"email": "admin@demo.navigator", "password": DEMO_PASSWORD}
+    assert client.post("/api/auth/login", json=body).status_code == 401
+    assert client.post("/api/auth/demo/admin").status_code == 404

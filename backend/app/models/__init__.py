@@ -1,6 +1,7 @@
 """Все модели импортируются здесь, чтобы Alembic видел полную схему."""
 
 from app.models.ai import LLMCache
+from app.models.audit import AccessLog, PasswordResetToken
 from app.models.collect import CollectorRun, SeenPage
 from app.models.graph import (
     DataOrigin,
@@ -32,9 +33,11 @@ from app.models.journey import (
     StepOrigin,
     StepStatus,
 )
-from app.models.user import Role, User
+from app.models.user import AccountStatus, Role, User
 
 __all__ = [
+    "AccessLog",
+    "AccountStatus",
     "CollectorRun",
     "Comment",
     "DataOrigin",
@@ -52,6 +55,7 @@ __all__ = [
     "OpportunityFormat",
     "OrgKind",
     "Organization",
+    "PasswordResetToken",
     "Profession",
     "ProgramLevel",
     "PublicationStatus",

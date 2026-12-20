@@ -10,6 +10,38 @@ export interface User {
   school: string | null
 }
 
+export type OrgKind = 'university' | 'college' | 'extra_education' | 'enterprise'
+
+export const ORG_KIND_LABEL: Record<OrgKind, string> = {
+  extra_education: 'Дополнительное образование',
+  college: 'Колледж или техникум',
+  university: 'Вуз',
+  enterprise: 'Предприятие',
+}
+
+export interface RegisterBody {
+  role: Exclude<Role, 'admin'>
+  email: string
+  password: string
+  full_name: string
+  municipality: string
+  school?: string
+  grade?: number
+  class_code?: string
+  position?: string
+  organization_id?: string
+  organization_name?: string
+  organization_kind?: OrgKind
+  consent_personal_data: boolean
+  guardian_consent: boolean
+}
+
+export interface RegisterResult {
+  status: 'active' | 'pending' | 'rejected'
+  message: string
+  access_token: string | null
+}
+
 const TOKEN_KEY = 'navigator.token'
 
 export const tokenStore = {
