@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { clsx } from 'clsx'
-import { ChevronRight, Cpu, Factory, MapPin, Plane, Sparkles, Stethoscope } from 'lucide-react'
+import { Cpu, Factory, MapPin, Plane, Sparkles, Stethoscope } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -321,14 +321,6 @@ export default function Landing() {
               результаты диагностики с реальными возможностями региона: от экскурсии в колледж до стажировки на
               предприятии. Объяснения формулирует языковая модель, а факты берутся только из проверенного графа.
             </p>
-            <a
-              href="https://github.com/Flarmus/pro-navigator"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-1 text-[0.9375rem] font-medium hover:underline"
-            >
-              Исходный код на GitHub <ChevronRight className="size-4" aria-hidden />
-            </a>
           </div>
         </div>
       </section>
