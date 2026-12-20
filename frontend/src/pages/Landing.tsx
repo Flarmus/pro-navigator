@@ -1,13 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { clsx } from 'clsx'
-import { ChevronRight, Cpu, Factory, Loader2, MapPin, Plane, Sparkles, Stethoscope } from 'lucide-react'
+import { ChevronRight, Cpu, Factory, MapPin, Plane, Sparkles, Stethoscope } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { AcceptDemo, ChatDemo, CounselorMock, FeatureCard, FeedbackDemo, StudentMock } from '../components/landing/Mockups'
 import { Confetti, Wordmark } from '../components/ui'
 import { api, type Role } from '../lib/api'
-import { useAuth } from '../lib/auth'
 
 const AUDIENCES = {
   student: {
@@ -99,10 +98,7 @@ const SECTORS = ['IT', 'Машиностроение', 'Медицина', 'Ме
 /* ───────────────────────── страница ───────────────────────── */
 
 export default function Landing() {
-  const { demoLogin } = useAuth()
   const navigate = useNavigate()
-  const [pending, setPending] = useState<Role | null>(null)
-  const [error, setError] = useState<string | null>(null)
   const [audience, setAudience] = useState<Audience>('student')
   const a = AUDIENCES[audience]
 
@@ -113,22 +109,9 @@ export default function Landing() {
   })
   const c = stats.data?.counts
 
-  async function enter(role: Role) {
-    setPending(role)
-    setError(null)
-    try {
-      await demoLogin(role)
-      navigate('/app')
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Не удалось войти')
-    } finally {
-      setPending(null)
-    }
-  }
-
+  // Кнопка роли ведёт на экран входа: роль подставляется в заголовок и демо-подсказку.
   const RoleButton = ({ role, label, className }: { role: Role; label: string; className?: string }) => (
-    <button type="button" onClick={() => enter(role)} disabled={pending !== null} className={clsx('btn shrink-0 whitespace-nowrap', className)}>
-      {pending === role && <Loader2 className="size-4 animate-spin" aria-hidden />}
+    <button type="button" onClick={() => navigate(`/login?role=${role}`)} className={clsx('btn shrink-0 whitespace-nowrap', className)}>
       {label}
     </button>
   )
@@ -151,17 +134,12 @@ export default function Landing() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#demo" className="btn btn-secondary min-h-10 px-4 text-[0.9375rem]">
+          <Link to="/login" className="btn btn-secondary min-h-10 px-4 text-[0.9375rem]">
             Войти
-          </a>
-          <button
-            type="button"
-            onClick={() => enter('student')}
-            disabled={pending !== null}
-            className="btn btn-primary min-h-10 px-4 text-[0.9375rem]"
-          >
+          </Link>
+          <Link to="/login?role=student" className="btn btn-primary min-h-10 px-4 text-[0.9375rem]">
             Начать
-          </button>
+          </Link>
         </div>
       </header>
 
@@ -203,11 +181,6 @@ export default function Landing() {
             <RoleButton role="admin" label="Администратор" className="btn-outline" />
           </div>
         </div>
-        {error && (
-          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700 lg:col-span-2">
-            {error}
-          </p>
-        )}
       </section>
 
       {/* Полоса отраслей */}

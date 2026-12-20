@@ -15,6 +15,7 @@ def test_health(client: TestClient) -> None:
     resp = client.get("/api/health")
     assert resp.status_code == 200
     assert resp.json()["status"] == "ok"
+    assert resp.json()["demo_login"] is True
 
 
 def test_demo_login_for_every_role(client: TestClient, db: Session) -> None:

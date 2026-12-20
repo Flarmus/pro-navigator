@@ -12,7 +12,16 @@ for (const role of ['student', 'counselor', 'partner', 'admin'] as const) {
     }
     // после выхода защищённые страницы недоступны, а вход под другой ролью работает
     await page.goto('/app')
-    await expect(page).toHaveURL(/\/$/)
+    await expect(page).toHaveURL(/\/login$/)
     await loginAs(page, role === 'student' ? 'counselor' : 'student')
   })
 }
+
+test('неверный пароль не пускает в кабинет', async ({ page }) => {
+  await page.goto('/login?role=student')
+  await page.getByLabel('Почта').fill('student@demo.navigator')
+  await page.getByLabel('Пароль').fill('не-тот-пароль')
+  await page.getByRole('button', { name: 'Войти', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Неверный email или пароль')
+  await expect(page).toHaveURL(/\/login/)
+})
