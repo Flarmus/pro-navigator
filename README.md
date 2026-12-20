@@ -36,7 +36,7 @@
 
 <img src="docs/screenshots/landing.jpg" alt="Главная страница">
 
-Светлый «бумажный» интерфейс: тёплые нейтральные цвета, чернильные кнопки-капсулы и единственный акцент — спокойный голубой. Шрифт — открытый редакционный гротеск [Wix Madefor](https://fonts.google.com/specimen/Wix+Madefor+Display) с полной кириллицей: начертание Display для заголовков и цифр, Text для интерфейса. Шрифты подключаются из npm, без внешних CDN. Дизайн-токены и компоненты (`btn`, `card`, `seg`, `pill`, `field`, `display`) описаны в [`frontend/src/index.css`](frontend/src/index.css).
+Интерфейс построен как маршрутная схема: бумага `#F3F1EC`, чернила и линейки, без скруглений и теней. Единственный сигнальный цвет — красный `#D8341E` («вы здесь», главное действие, фокус). Пять цветов этапов (узнать → попробовать → углубиться → выбрать → встретиться) появляются только на схеме маршрута и в метках этапов. Шрифты: [Golos Text](https://fonts.google.com/specimen/Golos+Text) для текста с контрастом весов 400/600/800 и [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) для данных — кодов, дат, процентов. Шрифты подключаются из npm, без внешних CDN. Токены и утилиты (`btn`, `card`, `seg`, `pill`, `field`, `display`, `mono`, `eyebrow`) описаны в [`frontend/src/index.css`](frontend/src/index.css), компоненты схемы (`RouteLine`, `Meter`, `StageTag`) — в [`frontend/src/components/ui.tsx`](frontend/src/components/ui.tsx).
 
 ## Быстрый старт
 

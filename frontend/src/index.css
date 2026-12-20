@@ -1,70 +1,88 @@
-@import '@fontsource-variable/wix-madefor-display';
-@import '@fontsource-variable/wix-madefor-text';
+@import '@fontsource-variable/golos-text';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 @import 'tailwindcss';
 
 /*
- * Дизайн-система «Навигатора».
- * Тёплый бумажный нейтральный фон, чернильный текст и редакционный гротеск
- * Wix Madefor: Display — для заголовков и цифр, Text — для интерфейса.
- * Единственный яркий акцент — спокойный голубой; цветные «конфетти» служат
- * декоративной подписью бренда.
+ * Дизайн-система «Навигатора»: маршрутная схема.
+ * Бумага, чернила и линейки; углов и теней нет. Единственный сигнальный цвет —
+ * красный («вы здесь», главное действие, фокус). Пять цветов этапов появляются
+ * только на схеме маршрута и в метках этапов.
+ * Golos Text — весь текст с контрастом весов 400/600/800,
+ * IBM Plex Mono — данные: коды этапов, даты, проценты, счётчики.
  */
 
 /* Приложение светлое по замыслу: тёмные варианты включаются только классом .dark. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Wix Madefor Text Variable', 'Wix Madefor Text', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Wix Madefor Display Variable', 'Wix Madefor Display', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Golos Text Variable', 'Golos Text', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* Тёплые «бумажные» нейтральные вместо холодного slate */
-  --color-slate-50: #f8f8f5;
-  --color-slate-100: #f1efe9;
-  --color-slate-200: #ebe9e1;
-  --color-slate-300: #dcd9ce;
-  --color-slate-400: #a9a69c;
-  --color-slate-500: #706d66;
-  --color-slate-600: #57554f;
-  --color-slate-700: #3b3a36;
-  --color-slate-800: #262523;
-  --color-slate-900: #100f0f;
-  --color-slate-950: #0a0909;
+  /* Нейтральная шкала от бумаги к чернилам */
+  --color-slate-50: #f3f1ec;
+  --color-slate-100: #eae7e0;
+  --color-slate-200: #d9d5cc;
+  --color-slate-300: #c2bdb2;
+  --color-slate-400: #8f8b83;
+  --color-slate-500: #5c5a55;
+  --color-slate-600: #4a4844;
+  --color-slate-700: #353431;
+  --color-slate-800: #232220;
+  --color-slate-900: #141414;
+  --color-slate-950: #0a0a0a;
 
-  --color-ink: #100f0f;
-  --color-paper: #f8f8f5;
-  --color-line: #ebe9e1;
+  --color-ink: #141414;
+  --color-graphite: #5c5a55;
+  --color-paper: #f3f1ec;
+  --color-line: #d9d5cc;
+  --color-signal: #d8341e;
+  --color-signal-dark: #b02a17;
 
-  /* Акцент — голубой «подтверждения» */
-  --color-brand-50: #eef5fe;
-  --color-brand-100: #dbe9fc;
-  --color-brand-300: #9cc4f7;
-  --color-brand-500: #5a9ff4;
-  --color-brand-600: #3a8bef;
-  --color-brand-700: #2470d6;
-  --color-brand-900: #123b73;
+  /*
+   * Временные алиасы старого голубого акцента для экранов ролей:
+   * спокойный графит и сигнальный красный. Убираются во втором заходе.
+   */
+  --color-brand-50: #f3f1ec;
+  --color-brand-100: #eae7e0;
+  --color-brand-300: #c2bdb2;
+  --color-brand-500: #353431;
+  --color-brand-600: #141414;
+  --color-brand-700: #b02a17;
+  --color-brand-900: #141414;
+  --color-accent-400: #c08a1e;
 
-  /* Конфетти */
-  --color-confetti-orange: #ff8a5b;
-  --color-confetti-cyan: #1fc8f2;
-  --color-confetti-green: #2fd27a;
-  --color-confetti-pink: #ff7ad9;
-  --color-confetti-yellow: #ffd84d;
-  --color-confetti-violet: #8fa2ff;
-  --color-accent-400: #ffc53d;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.625rem;
-  --radius-2xl: 0.75rem;
-  --radius-3xl: 1rem;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
-  --font-weight-semibold: 500;
-  --font-weight-bold: 560;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
 
-  --shadow-xs: 0 1px 2px 0 rgb(16 15 15 / 0.04);
-  --shadow-sm: 0 1px 2px 0 rgb(16 15 15 / 0.05), 0 0 0 1px rgb(16 15 15 / 0.04);
-  --shadow-lg: 0 12px 32px -12px rgb(16 15 15 / 0.18), 0 0 0 1px rgb(16 15 15 / 0.05);
+/* Используются через var() в разметке, поэтому выводятся всегда */
+@theme static {
+  /* Линии этапов: только схема маршрута и метки этапов */
+  --color-stage-1: #c08a1e;
+  --color-stage-2: #b3532f;
+  --color-stage-3: #2e6b57;
+  --color-stage-4: #2b4c9b;
+  --color-stage-5: #6e3f6b;
+
+  /* Статусы */
+  --color-status-done: #2e6b57;
+  --color-status-current: #d8341e;
+  --color-status-attention: #9a6a10;
+  --color-status-skipped: #8f8b83;
 }
 
 @layer base {
@@ -74,24 +92,24 @@
   }
 
   body {
-    @apply bg-white font-sans text-slate-900 antialiased;
-      letter-spacing: -0.005em;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'tnum';
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: var(--color-brand-100);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-signal);
     outline-offset: 2px;
   }
 
@@ -100,27 +118,35 @@
   }
 }
 
-/* Крупные заголовки и цифры: плотный гротеск с узким трекингом */
+/* Крупные заголовки: плотный жирный гротеск с узким трекингом */
 @utility display {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
-/* Мелкая подпись капителью, как метки в карточках */
+/* Данные: коды, даты, проценты, счётчики */
+@utility mono {
+  font-family: var(--font-mono);
+  font-feature-settings: normal;
+  letter-spacing: 0;
+}
+
+/* Подпись-метка: моноширинная, как маркировка на схеме */
 @utility eyebrow {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-slate-400);
+  color: var(--color-graphite);
 }
 
-/* Приглушённый вторичный текст: тот же чернильный цвет с прозрачностью */
+/* Вторичный текст */
 @utility muted {
-  color: rgb(16 15 15 / 0.62);
+  color: var(--color-graphite);
 }
 
 @utility btn {
@@ -129,21 +155,16 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
+  border-radius: 0;
   padding-inline: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9375rem;
-  letter-spacing: -0.01em;
   text-align: center;
   line-height: 1.25;
   transition:
-    background-color 150ms,
-    color 150ms,
-    box-shadow 150ms,
-    transform 150ms;
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
+    background-color 120ms,
+    color 120ms,
+    border-color 120ms;
   &:disabled {
     opacity: 0.4;
     cursor: not-allowed;
@@ -152,9 +173,17 @@
 
 @utility btn-primary {
   background: var(--color-ink);
+  color: var(--color-paper);
+  &:hover:not(:disabled) {
+    background: var(--color-slate-700);
+  }
+}
+
+@utility btn-accent {
+  background: var(--color-signal);
   color: white;
   &:hover:not(:disabled) {
-    background: #2d2b29;
+    background: var(--color-signal-dark);
   }
 }
 
@@ -162,147 +191,104 @@
   background: var(--color-slate-100);
   color: var(--color-ink);
   &:hover:not(:disabled) {
-    background: var(--color-slate-200);
+    background: var(--color-line);
   }
 }
 
 @utility btn-outline {
-  background: white;
-  color: rgb(16 15 15 / 0.8);
-  box-shadow:
-    inset 0 0 0 1px rgb(16 15 15 / 0.12),
-    var(--shadow-xs);
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
   &:hover:not(:disabled) {
-    color: var(--color-ink);
-    box-shadow:
-      inset 0 0 0 1px rgb(16 15 15 / 0.24),
-      var(--shadow-xs);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 }
 
-@utility btn-accent {
-  background: var(--color-brand-600);
-  color: white;
-  &:hover:not(:disabled) {
-    background: var(--color-brand-700);
-  }
-}
-
-/* Белая карточка на бумажном фоне */
+/* Блок на бумаге: линейка вместо тени */
 @utility card {
   background: white;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-xl);
 }
 
-/* Бумажная подложка */
 @utility panel {
-  background: var(--color-paper);
-  border-radius: var(--radius-xl);
+  background: var(--color-slate-100);
 }
 
-/* Поле ввода */
 @utility field {
   width: 100%;
   min-height: 2.75rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgb(16 15 15 / 0.12);
+  border-radius: 2px;
+  border: 1px solid var(--color-slate-300);
   background: white;
   padding: 0.625rem 0.875rem;
   font-size: 1rem;
-  box-shadow: var(--shadow-xs);
-  transition:
-    border-color 150ms,
-    box-shadow 150ms;
+  transition: border-color 120ms;
   &::placeholder {
     color: var(--color-slate-400);
   }
   &:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgb(16 15 15 / 0.06);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
   }
 }
 
-/* Сегментированный переключатель: бумажная капсула, активный пункт белый */
+/* Сегментированный переключатель: вкладки с линейкой снизу */
 @utility seg {
   display: inline-flex;
-  gap: 0.25rem;
-  border-radius: 9999px;
-  background: var(--color-slate-100);
-  padding: 0.25rem;
+  border-bottom: 1px solid var(--color-line);
 }
 
 @utility seg-item {
   display: inline-flex;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  border-radius: 9999px;
+  margin-bottom: -1px;
   padding-inline: 1rem;
+  border-bottom: 2px solid transparent;
   font-size: 0.875rem;
   font-weight: 500;
-  color: rgb(16 15 15 / 0.62);
+  color: var(--color-graphite);
   transition:
-    background-color 150ms,
-    color 150ms;
+    color 120ms,
+    border-color 120ms;
+  &:hover {
+    color: var(--color-ink);
+  }
   &[aria-selected='true'],
   &[aria-pressed='true'] {
-    background: white;
     color: var(--color-ink);
-    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    border-bottom-color: var(--color-signal);
   }
 }
 
-/* Таблетка-фильтр */
+/* Фильтр: прямоугольная метка */
 @utility pill {
   display: inline-flex;
   min-height: 2.5rem;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 9999px;
-  padding-inline: 1rem;
+  padding-inline: 0.875rem;
   font-size: 0.875rem;
   font-weight: 500;
-  background: white;
-  color: rgb(16 15 15 / 0.75);
-  box-shadow: inset 0 0 0 1px rgb(16 15 15 / 0.12);
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-slate-300);
   transition:
-    background-color 150ms,
-    color 150ms;
+    background-color 120ms,
+    color 120ms;
   &[aria-selected='true'],
   &[aria-pressed='true'] {
     background: var(--color-ink);
-    color: white;
+    color: var(--color-paper);
     box-shadow: none;
   }
 }
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
-}
-
-/* Конфетти — декоративная полоса внизу секций */
-.confetti {
-  position: relative;
-  height: 3rem;
-  pointer-events: none;
-}
-.confetti i {
-  position: absolute;
-  width: 10px;
-  height: 14px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-  }
 }
