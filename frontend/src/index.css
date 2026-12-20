@@ -1,11 +1,11 @@
-@import '@fontsource-variable/onest';
-@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/wix-madefor-display';
+@import '@fontsource-variable/wix-madefor-text';
 @import 'tailwindcss';
 
 /*
  * Дизайн-система «Навигатора».
- * Тёплый бумажный нейтральный фон, чернильный текст, гротеск для интерфейса
- * и книжная антиква с оптическими размерами для крупных заголовков и цифр.
+ * Тёплый бумажный нейтральный фон, чернильный текст и редакционный гротеск
+ * Wix Madefor: Display — для заголовков и цифр, Text — для интерфейса.
  * Единственный яркий акцент — спокойный голубой; цветные «конфетти» служат
  * декоративной подписью бренда.
  */
@@ -14,8 +14,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Literata Variable', 'Literata', ui-serif, Georgia, serif;
+  --font-sans: 'Wix Madefor Text Variable', 'Wix Madefor Text', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Wix Madefor Display Variable', 'Wix Madefor Display', ui-sans-serif, system-ui, sans-serif;
 
   /* Тёплые «бумажные» нейтральные вместо холодного slate */
   --color-slate-50: #f8f8f5;
@@ -75,14 +75,14 @@
 
   body {
     @apply bg-white font-sans text-slate-900 antialiased;
-    font-feature-settings: 'ss01', 'cv11';
-    letter-spacing: -0.005em;
+      letter-spacing: -0.005em;
   }
 
   h1,
   h2,
   h3,
   h4 {
+    font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
 
@@ -100,14 +100,12 @@
   }
 }
 
-/* Крупная антиква: заголовки экранов, цифры, акценты */
+/* Крупные заголовки и цифры: плотный гротеск с узким трекингом */
 @utility display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  /* Средний оптический размер: спокойный контраст штрихов, как у книжной антиквы */
-  font-variation-settings: 'opsz' 30;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
 }
 
 /* Мелкая подпись капителью, как метки в карточках */
