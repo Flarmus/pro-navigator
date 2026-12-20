@@ -46,6 +46,9 @@ class User(TimestampMixin, Base):
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     guardian_consent: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
+    # Токены, выданные раньше этого момента, недействительны: смена пароля, «выйти везде».
+    sessions_valid_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     # Данные заявки на регистрацию (организация партнёра, должность) для администратора.
     application: Mapped[dict[str, Any]] = mapped_column(
         JSONB, default=dict, server_default=text("'{}'::jsonb")

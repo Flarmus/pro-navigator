@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.api.deps import DbSession, can_view, require_roles
 from app.api.routes.admin import unique_class_code
 from app.api.routes.routes import accessible_hypothesis, as_route, route_options
+from app.core import audit
 from app.diagnostics.service import latest_diagnostic
 from app.models.journey import (
     Comment,
@@ -104,6 +105,7 @@ def class_code(db: DbSession, user: User = Depends(require_roles(Role.COUNSELOR)
 
 @router.get("/students", response_model=list[StudentSummary])
 def students(db: DbSession, user: User = Staff) -> list[StudentSummary]:
+    audit.record("student.list", user)
     now = datetime.now(UTC)
     result = []
     for st in _students(db, user):

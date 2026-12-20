@@ -11,6 +11,8 @@ interface AuthState {
   /** Регистрация. Школьник сразу входит; заявка профориентолога или партнёра ждёт одобрения. */
   register: (body: RegisterBody) => Promise<RegisterResult>
   logout: () => void
+  /** Принять новый токен (после «выйти на всех устройствах» или смены пароля). */
+  acceptToken: (token: string) => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -80,8 +82,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       register,
       logout,
+      acceptToken,
     }),
-    [token, me.data, me.isError, me.isLoading, login, register, logout],
+    [token, me.data, me.isError, me.isLoading, login, register, logout, acceptToken],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

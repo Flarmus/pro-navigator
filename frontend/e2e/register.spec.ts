@@ -5,13 +5,15 @@ import { expectNoHorizontalScroll, loginAs } from './helpers'
 const PASSWORD = 'uralskiy2027'
 
 test('школьник регистрируется по коду класса и попадает к профориентологу', async ({ page }) => {
-  const email = `e2e-student-${Date.now()}@school.ru`
+  const stamp = Date.now()
+  const email = `e2e-student-${stamp}@school.ru`
+  const name = `Полина Сидорова ${stamp}`
   await page.goto('/')
   await page.getByRole('link', { name: 'Регистрация' }).click()
   await expect(page).toHaveURL(/\/register/)
   await expectNoHorizontalScroll(page)
 
-  await page.getByLabel('Фамилия, имя, отчество').fill('Полина Е2Е Сидорова')
+  await page.getByLabel('Фамилия, имя, отчество').fill(name)
   await page.getByLabel('Почта').fill(email)
   await page.getByLabel('Пароль').fill(PASSWORD)
   await page.getByLabel('Муниципалитет').selectOption('Екатеринбург')
@@ -23,12 +25,12 @@ test('школьник регистрируется по коду класса �
   await page.getByRole('button', { name: 'Зарегистрироваться' }).click()
 
   await expect(page).toHaveURL(/\/app/)
-  await expect(page.getByText('Полина Е2Е Сидорова').filter({ visible: true })).toBeVisible()
+  await expect(page.getByText(name).filter({ visible: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Выйти' }).click()
   await loginAs(page, 'counselor')
   await expect(page.getByText('Код класса')).toBeVisible()
-  await expect(page.getByText('Полина Е2Е Сидорова')).toBeVisible()
+  await expect(page.getByText(name)).toBeVisible()
 })
 
 test('партнёр отправляет заявку, администратор одобряет, партнёр входит', async ({ page }) => {

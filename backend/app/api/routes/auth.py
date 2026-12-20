@@ -1,32 +1,36 @@
-import logging
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import CurrentUser, DbSession
+from app.core import audit
 from app.core.config import get_settings
+from app.core.mail import send_mail
 from app.core.ratelimit import RateLimiter
 from app.core.security import (
     create_access_token,
     hash_password,
+    hash_reset_token,
+    new_reset_token,
     password_problem,
     verify_password,
 )
+from app.models.audit import PasswordResetToken
 from app.models.graph import Municipality, Organization
 from app.models.user import AccountStatus, Role, User
 from app.schemas.auth import (
+    ForgotRequest,
     LoginRequest,
     OptionOut,
     RegisterOptions,
     RegisterRequest,
     RegisterResponse,
+    ResetRequest,
     TokenResponse,
     UserOut,
 )
-
-log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -43,6 +47,8 @@ DEMO_ACCOUNTS: dict[Role, str] = {
 login_limiter = RateLimiter(limit=10, window=300)
 # 5 регистраций в час с одного адреса: защита от массового создания аккаунтов.
 register_limiter = RateLimiter(limit=5, window=3600)
+# 5 писем восстановления в час на пару «адрес + email»: не даём заваливать ящик письмами.
+forgot_limiter = RateLimiter(limit=5, window=3600)
 
 PENDING_MESSAGE = "Заявка отправлена. Администратор проверит её и откроет доступ"
 BLOCKED_MESSAGE = {
@@ -67,6 +73,7 @@ def login(body: LoginRequest, db: DbSession, request: Request) -> TokenResponse:
         user = None
     password_ok = verify_password(body.password, user.password_hash if user else None)
     if user is None or not password_ok:
+        audit.record("auth.login_failed", actor=user, actor_email=None if user else email)
         if not login_limiter.hit(key):
             raise HTTPException(
                 status.HTTP_429_TOO_MANY_REQUESTS, "Слишком много попыток входа, подождите 5 минут"
@@ -74,6 +81,7 @@ def login(body: LoginRequest, db: DbSession, request: Request) -> TokenResponse:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Неверный email или пароль")
     if user.status is not AccountStatus.ACTIVE:
         raise HTTPException(status.HTTP_403_FORBIDDEN, BLOCKED_MESSAGE[user.status])
+    audit.record("auth.login", user)
     return _token_for(user)
 
 
@@ -182,7 +190,7 @@ def register(
     )
     db.add(user)
     db.commit()
-    log.info("registration role=%s status=%s user=%s", role.value, user.status.value, user.id)
+    audit.record("auth.register", user, detail={"status": user.status.value})
 
     if user.status is AccountStatus.ACTIVE:
         return RegisterResponse(
@@ -207,3 +215,92 @@ def demo_login(role: Role, db: DbSession) -> TokenResponse:
 @router.get("/me", response_model=UserOut)
 def me(user: CurrentUser) -> User:
     return user
+
+
+FORGOT_MESSAGE = "Если адрес зарегистрирован, на него придёт письмо со ссылкой для смены пароля"
+
+
+@router.post("/password/forgot", status_code=status.HTTP_202_ACCEPTED)
+def forgot_password(
+    body: ForgotRequest, db: DbSession, request: Request, tasks: BackgroundTasks
+) -> dict[str, str]:
+    """Письмо со ссылкой на смену пароля. Ответ одинаковый, есть адрес в системе или нет."""
+    email = str(body.email).lower()
+    client = request.client.host if request.client else "unknown"
+    if not forgot_limiter.hit(f"{client}|{email}"):
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS, "Слишком много запросов, попробуйте через час"
+        )
+    user = db.scalar(select(User).where(User.email == email))
+    demo_closed = email in DEMO_ACCOUNTS.values()
+    if user is None or user.status is not AccountStatus.ACTIVE or demo_closed:
+        return {"detail": FORGOT_MESSAGE}
+
+    settings = get_settings()
+    token, token_hash = new_reset_token()
+    db.add(
+        PasswordResetToken(
+            user_id=user.id,
+            token_hash=token_hash,
+            expires_at=datetime.now(UTC) + timedelta(minutes=settings.password_reset_minutes),
+        )
+    )
+    db.commit()
+    audit.record("auth.password_reset_requested", user)
+    link = f"{settings.public_url.rstrip('/')}/reset-password?token={token}"
+    tasks.add_task(
+        send_mail,
+        user.email,
+        "Смена пароля в «Профессиональном навигаторе»",
+        f"Здравствуйте, {user.full_name}!\n\n"
+        f"Чтобы задать новый пароль, откройте ссылку:\n{link}\n\n"
+        f"Ссылка действует {settings.password_reset_minutes} минут и работает один раз. "
+        "Если вы не запрашивали смену пароля, просто удалите это письмо.",
+    )
+    return {"detail": FORGOT_MESSAGE}
+
+
+@router.post("/password/reset", response_model=TokenResponse)
+def reset_password(body: ResetRequest, db: DbSession) -> TokenResponse:
+    """Новый пароль по ссылке из письма. Все прежние входы на других устройствах закрываются."""
+    now = datetime.now(UTC)
+    record = db.scalar(
+        select(PasswordResetToken).where(
+            PasswordResetToken.token_hash == hash_reset_token(body.token)
+        )
+    )
+    user = db.get(User, record.user_id) if record else None
+    if (
+        record is None
+        or user is None
+        or record.used_at is not None
+        or record.expires_at < now
+        or user.status is not AccountStatus.ACTIVE
+    ):
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST, "Ссылка устарела или уже использована. Запросите новую"
+        )
+    if problem := password_problem(body.password, user.email):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, problem)
+
+    user.password_hash = hash_password(body.password)
+    user.sessions_valid_after = now
+    # Остальные непогашенные ссылки этого пользователя тоже перестают работать
+    for other in db.scalars(
+        select(PasswordResetToken).where(
+            PasswordResetToken.user_id == user.id, PasswordResetToken.used_at.is_(None)
+        )
+    ):
+        other.used_at = now
+    db.commit()
+    audit.record("auth.password_reset", user)
+    return _token_for(user)
+
+
+@router.post("/logout-all", response_model=TokenResponse)
+def logout_all(user: CurrentUser, db: DbSession) -> TokenResponse:
+    """Закрыть входы на всех устройствах. Текущее устройство получает новый токен."""
+    user.sessions_valid_after = datetime.now(UTC)
+    db.commit()
+    audit.record("auth.logout_all", user)
+    return _token_for(user)

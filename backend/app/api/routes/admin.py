@@ -1,19 +1,19 @@
 """Заявки на регистрацию профориентологов и партнёров: одобрение администратором."""
 
-import logging
 import uuid
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import DbSession, require_roles
+from app.core import audit
 from app.core.security import generate_class_code
+from app.models.audit import AccessLog
 from app.models.graph import Municipality, Organization, OrgKind
 from app.models.user import AccountStatus, Role, User
-from app.schemas.auth import ApplicationOut, ApproveIn
-
-log = logging.getLogger(__name__)
+from app.schemas.auth import AccessLogOut, ApplicationOut, ApproveIn
 
 router = APIRouter(prefix="/admin/applications", tags=["admin"])
 Admin = Depends(require_roles(Role.ADMIN))
@@ -103,7 +103,7 @@ def approve(
         user.class_code = unique_class_code(db)
     user.status = AccountStatus.ACTIVE
     db.commit()
-    log.info("application approved user=%s by admin=%s", user.id, admin.id)
+    audit.record("application.approve", admin, user.id)
     return _out(user)
 
 
@@ -112,5 +112,49 @@ def reject(user_id: uuid.UUID, db: DbSession, admin: User = Admin) -> Applicatio
     user = _pending(db, user_id)
     user.status = AccountStatus.REJECTED
     db.commit()
-    log.info("application rejected user=%s by admin=%s", user.id, admin.id)
+    audit.record("application.reject", admin, user.id)
     return _out(user)
+
+
+audit_router = APIRouter(prefix="/admin/audit", tags=["admin"])
+
+
+@audit_router.get("", response_model=list[AccessLogOut])
+def access_log(
+    db: DbSession,
+    user: User = Admin,
+    actor: str | None = None,
+    subject_id: uuid.UUID | None = None,
+    action: str | None = None,
+    before: datetime | None = None,
+    limit: int = 100,
+) -> list[AccessLogOut]:
+    """Журнал доступа, новые записи первыми. actor — часть почты сотрудника."""
+    q = select(AccessLog).order_by(AccessLog.at.desc(), AccessLog.id.desc())
+    if actor:
+        q = q.where(AccessLog.actor_email.ilike(f"%{actor.strip()}%"))
+    if subject_id:
+        q = q.where(AccessLog.subject_id == subject_id)
+    if action:
+        q = q.where(AccessLog.action.startswith(action))
+    if before:
+        q = q.where(AccessLog.at < before)
+    rows = list(db.scalars(q.limit(max(1, min(limit, 500)))))
+    names = {
+        u.id: u.full_name
+        for u in db.scalars(select(User).where(User.id.in_({r.subject_id for r in rows})))
+    }
+    return [
+        AccessLogOut(
+            id=r.id,
+            at=r.at,
+            actor_email=r.actor_email,
+            actor_role=r.actor_role,
+            action=r.action,
+            subject_id=r.subject_id,
+            subject_name=names.get(r.subject_id) if r.subject_id else None,
+            ip=r.ip,
+            path=r.path,
+        )
+        for r in rows
+    ]

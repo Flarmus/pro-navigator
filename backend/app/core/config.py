@@ -23,6 +23,19 @@ class Settings(BaseSettings):
     # Демо-входы по ролям без пароля: удобно для защиты, выключается в продакшене.
     demo_login_enabled: bool = True
 
+    # Адрес сайта для ссылок в письмах (восстановление пароля).
+    public_url: str = "http://localhost:5173"
+
+    # Почта оператора. Пустой SMTP_HOST в разработке: ссылка пишется в лог вместо письма.
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = "navigator@localhost"
+    smtp_starttls: bool = True
+
+    password_reset_minutes: int = 60
+
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     # Учебный набор возможностей с придуманными датами. В боевом режиме выключается:

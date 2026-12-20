@@ -13,6 +13,15 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class ForgotRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetRequest(BaseModel):
+    token: str = Field(min_length=10, max_length=200)
+    password: str = Field(min_length=8, max_length=128)
+
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
@@ -99,3 +108,19 @@ class ApproveIn(BaseModel):
 
 class ClassCodeOut(BaseModel):
     code: str
+
+
+class AccessLogOut(BaseModel):
+    id: int
+    at: datetime
+    actor_email: str | None
+    actor_role: str | None
+    action: str
+    subject_id: uuid.UUID | None
+    subject_name: str | None
+    ip: str | None
+    path: str | None
+
+
+class DeleteAccountIn(BaseModel):
+    password: str

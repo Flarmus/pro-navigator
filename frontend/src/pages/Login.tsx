@@ -109,6 +109,11 @@ export default function Login() {
                 className="field"
               />
             </label>
+            <p className="-mt-1 text-right text-sm">
+              <Link to="/forgot-password" className="text-slate-500 underline underline-offset-4 hover:text-slate-900">
+                Забыли пароль?
+              </Link>
+            </p>
             {error && (
               <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
                 {error}
