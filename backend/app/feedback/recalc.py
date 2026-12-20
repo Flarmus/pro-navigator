@@ -219,16 +219,20 @@ def submit_feedback(
         select(Hypothesis).where(
             Hypothesis.diagnostic_id == hyp.diagnostic_id, Hypothesis.id != hyp.id
         )
-    )
+    ).all()
     names = dict(db.execute(select(Skill.id, Skill.name).where(Skill.id.in_(step_skills))).all())
+    # Веса навыков всех соседних профессий — одним запросом, а не по запросу на гипотезу.
+    weights_by_prof: dict[str, dict[str, float]] = {}
+    for pid, sid, w in db.execute(
+        select(
+            profession_skills.c.profession_id,
+            profession_skills.c.skill_id,
+            profession_skills.c.weight,
+        ).where(profession_skills.c.profession_id.in_({h.profession_id for h in siblings}))
+    ):
+        weights_by_prof.setdefault(pid, {})[sid] = w
     for other in siblings:
-        weights = dict(
-            db.execute(
-                select(profession_skills.c.skill_id, profession_skills.c.weight).where(
-                    profession_skills.c.profession_id == other.profession_id
-                )
-            ).all()
-        )
+        weights = weights_by_prof.get(other.profession_id, {})
         shared = {sid: v for sid, v in step_skills.items() if sid in weights}
         if not shared:
             continue
