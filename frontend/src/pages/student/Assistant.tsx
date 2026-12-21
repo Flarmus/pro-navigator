@@ -156,7 +156,7 @@ export default function Assistant() {
       </div>
 
       <form
-        className="sticky bottom-20 mt-4 flex gap-2 bg-paper py-2 md:bottom-4"
+        className="sticky bottom-20 mt-4 flex gap-2 bg-paper py-2 lg:bottom-4"
         onSubmit={(e) => {
           e.preventDefault()
           send(question)

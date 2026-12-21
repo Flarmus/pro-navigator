@@ -6,23 +6,20 @@ import { Confetti, Wordmark } from '../components/ui'
 import { ApiError, type Role } from '../lib/api'
 import { useAuth } from '../lib/auth'
 
-const ROLES: Record<Role, { title: string; hint: string }> = {
-  student: { title: 'Вход для школьника', hint: 'Гипотезы профессий, маршруты и профпробы' },
-  counselor: { title: 'Вход для профориентолога', hint: 'Ученики, их маршруты и отзывы после проб' },
-  partner: { title: 'Вход для партнёра', hint: 'События и профпробы вашей организации' },
-  admin: { title: 'Вход для администратора', hint: 'Качество графа возможностей и модерация' },
-}
+// Страница входа одна для всех: роль берётся из аккаунта после входа.
+// ?role= из кнопок на главной нужен только, чтобы открыть нужную вкладку регистрации.
+const REGISTER_ROLES: Role[] = ['student', 'counselor', 'partner']
 
-
-function isRole(value: string | null): value is Role {
-  return value !== null && value in ROLES
+function isRegisterRole(value: string | null): value is Role {
+  return value !== null && (REGISTER_ROLES as string[]).includes(value)
 }
 
 export default function Login() {
   const { login, verifyCode } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const role = isRole(params.get('role')) ? (params.get('role') as Role) : null
+  const roleParam = params.get('role')
+  const registerHref = isRegisterRole(roleParam) ? `/register?role=${roleParam}` : '/register'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -79,8 +76,8 @@ export default function Login() {
 
       <main className="flex flex-1 items-start justify-center px-5 pt-10 pb-16 sm:items-center sm:pt-0">
         <div className="w-full max-w-sm">
-          <h1 className="display text-[2rem] sm:text-[2.5rem]">{role ? ROLES[role].title : 'Вход'}</h1>
-          <p className="muted mt-2">{role ? ROLES[role].hint : 'Войдите, чтобы открыть свой кабинет'}</p>
+          <h1 className="display text-[2rem] sm:text-[2.5rem]">Вход</h1>
+          <p className="muted mt-2">Войдите, чтобы открыть свой кабинет</p>
 
           {notice === 'password-set' && !codeToken && (
             <p role="status" className="mt-6 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
@@ -170,13 +167,10 @@ export default function Login() {
             )}
           </form>
 
-          {role !== 'admin' && (
+          {!codeToken && (
             <p className="mt-6 text-center text-[0.9375rem] text-slate-500">
               Нет аккаунта?{' '}
-              <Link
-                to={role ? `/register?role=${role}` : '/register'}
-                className="font-medium text-slate-900 underline underline-offset-4"
-              >
+              <Link to={registerHref} className="font-medium text-slate-900 underline underline-offset-4">
                 Зарегистрироваться
               </Link>
             </p>
