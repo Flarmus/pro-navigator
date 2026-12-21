@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import AppShell from './components/AppShell'
+import ScrollToTop from './components/ScrollToTop'
 import { useAuth } from './lib/auth'
 import AuditLog from './pages/admin/AuditLog'
 import GraphQuality from './pages/admin/GraphQuality'
@@ -52,35 +53,38 @@ function RoleHome() {
 export default function App() {
   const { user } = useAuth()
   return (
-    <Routes>
-      <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
-      <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login />} />
-      <Route path="/register" element={user ? <Navigate to="/app" replace /> : <Register />} />
-      <Route path="/privacy" element={<Privacy />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password" element={<ResetPassword />} />
-      <Route
-        path="/app"
-        element={
-          <RequireAuth>
-            <AppShell />
-          </RequireAuth>
-        }
-      >
-        <Route index element={<RoleHome />} />
-        <Route path="routes" element={<StudentRoutes />} />
-        <Route path="assistant" element={<Assistant />} />
-        <Route path="graph" element={<GraphExplorer />} />
-        <Route path="students/:id" element={<StudentDetail />} />
-        <Route path="opportunities/new" element={<OpportunityForm />} />
-        <Route path="opportunities/:id" element={<OpportunityForm />} />
-        <Route path="import" element={<PartnerImport />} />
-        <Route path="moderation" element={<Moderation />} />
-        <Route path="users" element={<Users />} />
-        <Route path="audit" element={<AuditLog />} />
-        <Route path="profile" element={<Profile />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
+        <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login />} />
+        <Route path="/register" element={user ? <Navigate to="/app" replace /> : <Register />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route
+          path="/app"
+          element={
+            <RequireAuth>
+              <AppShell />
+            </RequireAuth>
+          }
+        >
+          <Route index element={<RoleHome />} />
+          <Route path="routes" element={<StudentRoutes />} />
+          <Route path="assistant" element={<Assistant />} />
+          <Route path="graph" element={<GraphExplorer />} />
+          <Route path="students/:id" element={<StudentDetail />} />
+          <Route path="opportunities/new" element={<OpportunityForm />} />
+          <Route path="opportunities/:id" element={<OpportunityForm />} />
+          <Route path="import" element={<PartnerImport />} />
+          <Route path="moderation" element={<Moderation />} />
+          <Route path="users" element={<Users />} />
+          <Route path="audit" element={<AuditLog />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   )
 }
