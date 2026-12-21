@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = "navigator@localhost"
     smtp_starttls: bool = True
+    # Шифрованное соединение с первой секунды (SMTPS). None — по порту: 465 → SSL, иначе STARTTLS.
+    smtp_ssl: bool | None = None
 
     password_reset_minutes: int = 60
     login_code_minutes: int = 10
