@@ -306,3 +306,10 @@
     }
   }
 }
+
+/* Плавная прокрутка к разделам главной из шапки */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

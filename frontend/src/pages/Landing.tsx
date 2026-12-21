@@ -109,7 +109,7 @@ export default function Landing() {
   })
   const c = stats.data?.counts
 
-  // Кнопка роли ведёт на экран входа: роль подставляется в заголовок и демо-подсказку.
+  // Кнопка роли ведёт на общий экран входа; роль нужна только для вкладки регистрации.
   const RoleButton = ({ role, label, className }: { role: Role; label: string; className?: string }) => (
     <button type="button" onClick={() => navigate(`/login?role=${role}`)} className={clsx('btn shrink-0 whitespace-nowrap', className)}>
       {label}
@@ -122,9 +122,18 @@ export default function Landing() {
       <header className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-5 sm:h-[4.5rem] sm:px-10 lg:px-20">
         <Wordmark />
         <nav aria-label="Разделы" className="hidden items-center gap-1 text-[0.9375rem] text-slate-500 lg:flex">
+          {/* Вкладки аудиторий прокручивают к блоку «Для всех…» и сразу открывают нужную роль */}
+          {(Object.keys(AUDIENCES) as Audience[]).map((k) => (
+            <a
+              key={k}
+              href="#for"
+              onClick={() => setAudience(k)}
+              className="rounded-md px-3 py-2 transition-colors hover:text-slate-900"
+            >
+              {AUDIENCES[k].tab}
+            </a>
+          ))}
           {[
-            ['#for', 'Школьникам'],
-            ['#for', 'Профориентологам'],
             ['#how', 'Как это работает'],
             ['#about', 'О проекте'],
           ].map(([href, label]) => (
